@@ -44,7 +44,7 @@ struct OudsCardIllustration: View {
 
     var body: some View {
         VStack(alignment: .center, spacing: theme.spaces.fixedNone) {
-            OUDSCard(style: .elevated(useDefaultBackground: false)) {
+            OUDSCard(style: .elevated(onBackground: .primary)) {
                 Rectangle().fill(theme.colors.surfaceStatusInfoMuted.color(for: colorScheme))
             }
         }

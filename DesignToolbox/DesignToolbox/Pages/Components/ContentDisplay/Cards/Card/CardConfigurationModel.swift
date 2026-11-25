@@ -13,14 +13,12 @@
 
 /// The model shared between `CardPageConfiguration` view and `ActionCardPage` views.
 /// Used to overwide the code snipet generation
-final class ActionCardConfigurationModel: CardConfigurationModel {
+final class CardConfigurationModel: CommonCardConfigurationModel {
 
     override func updateCode() {
         code = """
-        OUDSActionCard(\(super.stylePattern)) {
-           // Do some staff
-         } content: {
-           CardContent()
+        OUDSCard(\(super.stylePattern)) {
+             CardContent()
          }
          \(disabledPattern)
          \(skeletonPattern)

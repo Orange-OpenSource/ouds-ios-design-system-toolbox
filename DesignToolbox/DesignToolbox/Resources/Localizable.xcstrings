@@ -2343,6 +2343,31 @@
       },
       "shouldTranslate" : false
     },
+    "app_components_card_alternativeBackground_tech" : {
+      "comment" : "Component - Card",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Alternative background"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Alternative background"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Alternative background"
+          }
+        }
+      },
+      "shouldTranslate" : false
+    },
     "app_components_card_card_description_text" : {
       "comment" : "Component - Card",
       "extractionState" : "manual",
@@ -2387,6 +2412,31 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Card"
+          }
+        }
+      },
+      "shouldTranslate" : false
+    },
+    "app_components_card_onBackgroundColor_tech" : {
+      "comment" : "Component - Card",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "On background color"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "On background color"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "On background color"
           }
         }
       },
@@ -3277,31 +3327,6 @@
       },
       "shouldTranslate" : false
     },
-    "app_components_common_content_example_tech" : {
-      "comment" : "Component - Common",
-      "extractionState" : "manual",
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Content example"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Content example"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Content example"
-          }
-        }
-      },
-      "shouldTranslate" : false
-    },
     "app_components_common_contentAlignment_tech" : {
       "comment" : "Component - Common",
       "extractionState" : "manual",
@@ -3322,6 +3347,31 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Alignment"
+          }
+        }
+      },
+      "shouldTranslate" : false
+    },
+    "app_components_common_contentExample_tech" : {
+      "comment" : "Component - Common",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Content example"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Content example"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Content example"
           }
         }
       },

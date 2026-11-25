@@ -38,14 +38,12 @@ struct CardPage: View {
 struct CardDemo: View {
 
     @StateObject var configurationModel: CardConfigurationModel
-    @Environment(\.theme) private var theme
-    @Environment(\.colorScheme) private var colorScheme
 
     var body: some View {
-        OUDSCard(style: configurationModel.cardStyle) {
-            CardContent(configurationModel: configurationModel, isInActionCard: false)
+        ComonnCardDemo(configurationModel: configurationModel) {
+            OUDSCard(style: configurationModel.cardStyle) {
+                CardContent(configurationModel: configurationModel, isInActionCard: false)
+            }
         }
-        .disabled(!configurationModel.enabled)
-        .showSkeleton(isVisible: configurationModel.showSkeleton)
     }
 }
