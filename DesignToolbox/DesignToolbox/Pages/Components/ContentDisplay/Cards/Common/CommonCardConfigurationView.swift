@@ -17,7 +17,7 @@ import SwiftUI
 // MARK: - Card Configuration Model
 
 /// The model shared between `CardPageConfiguration` view and `CardPage` views.
-class CardConfigurationModel: ComponentConfiguration {
+class CommonCardConfigurationModel: ComponentConfiguration {
 
     // MARK: Published properties
 
@@ -26,6 +26,14 @@ class CardConfigurationModel: ComponentConfiguration {
     }
 
     @Published var style: CardStyle {
+        didSet { updateCode() }
+    }
+
+    @Published var useAlternativeBackground: Bool {
+        didSet { updateCode() }
+    }
+
+    @Published var elevatedOnBackground: OOUDSElevatedCardOnBackgroundColor {
         didSet { updateCode() }
     }
 
@@ -55,8 +63,10 @@ class CardConfigurationModel: ComponentConfiguration {
         style = .outlined
         hasDivider = true
         useDefaultBackground = true
-        contentExample = .simple
+        contentExample = .useCase
 
+        elevatedOnBackground = .primary
+        useAlternativeBackground = false
         super.init()
     }
 
@@ -69,26 +79,21 @@ class CardConfigurationModel: ComponentConfiguration {
         case .outlined:
             .outlined
         case .elevated:
-            .elevated(useDefaultBackground: useDefaultBackground)
+            .elevated(useAlternativeBackground: useAlternativeBackground,
+                      onBackground: elevatedOnBackground)
         }
     }
 
     // MARK: Component Configuration
 
-    override func updateCode() {
-        code = """
-        OUDSCard(\(stylePattern)) {
-             CardContent()
-        }
-        \(disabledPattern)
-        \(skeletonPattern)
-        """
-    }
+//    override func updateCode() {
+//        code = ""
+//    }
 
     var stylePattern: String {
         switch style {
         case .filled:
-            "style: .filled(divider: \(hasDivider), useDefaultBackground: \(useDefaultBackground)"
+            "style: .filled(divider: \(hasDivider), useDefaultBackground: \(useDefaultBackground), onBackground: \(elevatedOnBackground)"
         case .outlined:
             "style: .outlined"
         case .elevated:
@@ -109,29 +114,35 @@ class CardConfigurationModel: ComponentConfiguration {
 
 struct CardConfigurationView: View {
 
-    @StateObject var configurationModel: CardConfigurationModel
+    @StateObject var configurationModel: CommonCardConfigurationModel
     @Environment(\.theme) private var theme
 
     var body: some View {
         VStack(alignment: .leading, spacing: theme.spaces.fixedMedium) {
             VStack(alignment: .leading, spacing: theme.spaces.fixedNone) {
-                OUDSSwitchItem("app_components_common_skeleton_tech", isOn: $configurationModel.showSkeleton)
-
-                OUDSSwitchItem("app_common_enabled_tech", isOn: $configurationModel.enabled)
-
                 OUDSChipPicker(title: "app_components_common_style_tech",
                                selection: $configurationModel.style,
                                chips: CardStyle.chips)
 
                 if configurationModel.style == .filled {
                     OUDSSwitchItem("app_components_divider_tech", isOn: $configurationModel.hasDivider)
-                }
 
-                if configurationModel.style == .filled || configurationModel.style == .elevated {
                     OUDSSwitchItem("app_components_common_background_tech", isOn: $configurationModel.useDefaultBackground)
                 }
 
-                OUDSChipPicker(title: "app_components_common_content_example_tech",
+                if configurationModel.style == .elevated {
+                    OUDSSwitchItem("app_components_card_alternativeBackground_tech", isOn: $configurationModel.useAlternativeBackground)
+
+                    OUDSChipPicker(title: "app_components_card_onBackgroundColor_tech",
+                                   selection: $configurationModel.elevatedOnBackground,
+                                   chips: OOUDSElevatedCardOnBackgroundColor.chips)
+                }
+
+                OUDSSwitchItem("app_components_common_skeleton_tech", isOn: $configurationModel.showSkeleton)
+
+                OUDSSwitchItem("app_common_enabled_tech", isOn: $configurationModel.enabled)
+
+                OUDSChipPicker(title: "app_components_common_contentExample_tech",
                                selection: $configurationModel.contentExample,
                                chips: ContentExample.chips)
             }
@@ -145,4 +156,10 @@ enum CardStyle: DesignToolboxEnumRepresentable {
 
 enum ContentExample: DesignToolboxEnumRepresentable {
     case simple, useCase
+}
+
+extension OOUDSElevatedCardOnBackgroundColor: @retroactive CaseIterable, DesignToolboxEnumRepresentable {
+    public static let allCases: [OOUDSElevatedCardOnBackgroundColor] = [
+        .primary, .secondary, .tertiary, inverseLow, inverseHigh, modalSheet,
+    ]
 }

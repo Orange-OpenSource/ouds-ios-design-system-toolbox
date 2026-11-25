@@ -19,7 +19,7 @@ struct CardContent: View {
 
     // MARK: Properties
 
-    @StateObject var configurationModel: CardConfigurationModel
+    @StateObject var configurationModel: CommonCardConfigurationModel
     let isInActionCard: Bool
 
     @Environment(\.theme) private var theme
@@ -53,7 +53,6 @@ struct CardContent: View {
                 }
                 .gridMargin()
             }
-            .background(configurationModel.useDefaultBackground ? .clear : theme.colors.bgPrimary.color(for: colorScheme))
         }
     }
 }

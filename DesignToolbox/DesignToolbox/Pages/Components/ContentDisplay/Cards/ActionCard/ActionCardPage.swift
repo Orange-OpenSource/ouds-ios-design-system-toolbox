@@ -37,20 +37,23 @@ struct ActionCardPage: View {
 
 struct ActionCardDemo: View {
 
+    // MARK: Properties
+
     @StateObject var configurationModel: ActionCardConfigurationModel
     @State var isPressed: Bool = false
-    @Environment(\.theme) private var theme
+
+    // MARK: Body
 
     var body: some View {
-        OUDSActionCard(style: configurationModel.cardStyle) {
-            isPressed.toggle()
-        } content: { _ in
-            CardContent(configurationModel: configurationModel, isInActionCard: true)
-        }
-        .disabled(!configurationModel.enabled)
-        .showSkeleton(isVisible: configurationModel.showSkeleton)
-        .alert("Action Pressed", isPresented: $isPressed) {
-            Button("OK") {}
+        ComonnCardDemo(configurationModel: configurationModel) {
+            OUDSActionCard(style: configurationModel.cardStyle) {
+                isPressed.toggle()
+            } content: { _ in
+                CardContent(configurationModel: configurationModel, isInActionCard: true)
+            }
+            .alert("Action Pressed", isPresented: $isPressed) {
+                Button("OK") {}
+            }
         }
     }
 }
