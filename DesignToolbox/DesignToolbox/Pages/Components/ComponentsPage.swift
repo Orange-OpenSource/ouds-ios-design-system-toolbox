@@ -17,7 +17,6 @@ struct ComponentsPage: View {
 
     var body: some View {
         DesignToolboxElementsPage(title: "app_bottomBar_components_label",
-                                  elements: [CardElements()])
-//                                    AllElements.componentElements().sorted(by: { $0.name < $1.name }))
+                                  elements: AllElements.componentElements().sorted(by: { $0.name < $1.name }))
     }
 }

@@ -28,7 +28,7 @@ struct ActionCardPage: View {
         ComponentConfigurationView(configuration: configurationModel) {
             ActionCardDemo(configurationModel: configurationModel)
         } configurationView: {
-            CardConfigurationView(configurationModel: configurationModel)
+            CardConfigurationView(configurationModel: configurationModel, isLoadingStateSupported: true)
         }
     }
 }
@@ -40,19 +40,17 @@ struct ActionCardDemo: View {
     // MARK: Properties
 
     @StateObject var configurationModel: ActionCardConfigurationModel
-    @State var isPressed: Bool = false
 
     // MARK: Body
 
     var body: some View {
         ComonnCardDemo(configurationModel: configurationModel) {
-            OUDSActionCard(style: configurationModel.cardStyle) {
-                isPressed.toggle()
+            OUDSActionCard(style: configurationModel.cardStyle,
+                           loader: configurationModel.loader)
+            {
+                // Do some staff here
             } content: { _ in
-                CardContent(configurationModel: configurationModel, isInActionCard: true)
-            }
-            .alert("Action Pressed", isPresented: $isPressed) {
-                Button("OK") {}
+                CardContent(configurationModel: configurationModel)
             }
         }
     }

@@ -15,17 +15,17 @@
 import OUDSSwiftUI
 import SwiftUI
 
-/// Flags and constants used by the DEBUG-only sandbox mode.
-///
-/// The sandbox is a debug playground surfaced as a dedicated tab at the very
-/// first position of the tab bar. It is only compiled and displayed in `DEBUG`
-/// builds and is gated at runtime by a user preference toggled from the About
-/// page (see ``SandboxUserDefaultsKeys/sandboxEnabled``).
-///
-/// When ``kSandboxContainsThings`` is `false`, the sandbox tab displays a
-/// placeholder view. When set to `true`, the sandbox tab loads
-/// `SandboxTestView`, which is the surface intended to be pimped with
-/// experimentations and debug helpers.
+// Flags and constants used by the DEBUG-only sandbox mode.
+//
+// The sandbox is a debug playground surfaced as a dedicated tab at the very
+// first position of the tab bar. It is only compiled and displayed in `DEBUG`
+// builds and is gated at runtime by a user preference toggled from the About
+// page (see ``SandboxUserDefaultsKeys/sandboxEnabled``).
+//
+// When ``kSandboxContainsThings`` is `false`, the sandbox tab displays a
+// placeholder view. When set to `true`, the sandbox tab loads
+// `SandboxTestView`, which is the surface intended to be pimped with
+// experimentations and debug helpers.
 
 /// Toggle indicating whether the sandbox tab has actual content to display.
 ///
@@ -33,7 +33,7 @@ import SwiftUI
 /// - `true`: the sandbox loads `SandboxTestView` for experimentations.
 ///
 /// Flip this flag when you start populating the sandbox with real content.
-let kSandboxContainsThings: Bool = false
+let kSandboxContainsThings: Bool = true
 
 /// Actual sandbox surface, loaded when ``kSandboxContainsThings`` is `true`.
 ///
@@ -44,9 +44,14 @@ let kSandboxContainsThings: Bool = false
 /// Current experiment: a "call history" list built with `OUDSStaticListItem`,
 /// used to try out the new list item API (overline styling, custom trailing views).
 struct SandboxTestView: View {
+    @Environment(\.theme) private var theme
 
     var body: some View {
-        EmptyView()
+        OUDSColoredSurface(color: theme.colorModes.onBgInverseLow) {
+            OUDSCard(style: .elevated(useAlternativeBackground: false, onBackground: .inverseLow)) {
+                Rectangle().fill(.clear).frame(width: 150, height: 150, alignment: .center)
+            }
+        }
     }
 }
 #endif

@@ -40,14 +40,21 @@ struct CardElements: DesignToolboxElement {
 struct OudsCardIllustration: View {
 
     @Environment(\.theme) private var theme
-    @Environment(\.colorScheme) private var colorScheme
+
+    let cardWidth = 200.0
+    let cardHeight = 60.0
 
     var body: some View {
-        VStack(alignment: .center, spacing: theme.spaces.fixedNone) {
-            OUDSCard(style: .elevated(onBackground: .primary)) {
-                Rectangle().fill(theme.colors.surfaceStatusInfoMuted.color(for: colorScheme))
+        VStack {
+            OUDSCard(style: .filled()) {
+                Rectangle().fill(.clear)
             }
+            .frame(width: cardWidth, height: cardHeight, alignment: .center)
+
+            OUDSCard(style: .outlined) {
+                Rectangle().fill(.clear)
+            }
+            .frame(width: cardWidth, height: cardHeight, alignment: .center)
         }
-        .padding(.all, 50)
     }
 }

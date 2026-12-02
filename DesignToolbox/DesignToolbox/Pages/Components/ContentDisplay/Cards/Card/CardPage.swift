@@ -28,7 +28,7 @@ struct CardPage: View {
         ComponentConfigurationView(configuration: configurationModel) {
             CardDemo(configurationModel: configurationModel)
         } configurationView: {
-            CardConfigurationView(configurationModel: configurationModel)
+            CardConfigurationView(configurationModel: configurationModel, isLoadingStateSupported: false)
         }
     }
 }
@@ -42,7 +42,7 @@ struct CardDemo: View {
     var body: some View {
         ComonnCardDemo(configurationModel: configurationModel) {
             OUDSCard(style: configurationModel.cardStyle) {
-                CardContent(configurationModel: configurationModel, isInActionCard: false)
+                CardContent(configurationModel: configurationModel)
             }
         }
     }
