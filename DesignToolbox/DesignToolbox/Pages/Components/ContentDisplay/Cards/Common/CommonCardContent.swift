@@ -20,36 +20,24 @@ struct CardContent: View {
     // MARK: Properties
 
     @StateObject var configurationModel: CommonCardConfigurationModel
-    let isInActionCard: Bool
-
     @Environment(\.theme) private var theme
-    @Environment(\.colorScheme) private var colorScheme
 
     // MARK: Body
 
     var body: some View {
         switch configurationModel.contentExample {
-        case .simple:
-            Rectangle()
-                .fill(theme.colors.surfaceStatusInfoMuted)
-                .frame(height: 150)
+        case .empty:
+            Rectangle().fill(.clear).frame(height: 150)
 
         case .useCase:
             VStack(alignment: .leading, spacing: theme.spaces.fixedNone) {
                 OUDSTag(label: "New", status: .warning(leading: .none), shape: .square)
 
                 VStack(spacing: 0) {
-                    OUDSHeading(text: "Samsung")
-                    OUDSLabel(text: "Galaxy S26 FE EE", weight: .moderate)
-
-                    Group {
-                        if isInActionCard {
-                            OUDSAlertMessage(label: "Not available anymore", status: .negative)
-                        } else {
-                            OUDSButton(text: "Order", appearance: .strong, isFullWidth: true) {}
-                        }
-                    }
-                    .padding(.top, theme.spaces.fixedLarge)
+                    OUDSHeading(text: "Card content")
+                    OUDSLabel(text: "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore", weight: .moderate)
+                    OUDSButton(text: "Action", appearance: .strong, isFullWidth: true) {}
+                        .padding(.top, theme.spaces.fixedLarge)
                 }
                 .gridMargin()
             }

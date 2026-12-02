@@ -14,12 +14,28 @@
 import OUDSSwiftUI
 import SwiftUI
 
-struct DesignToolboxColorPicker<Content, SelectedColor>: View where Content: View, SelectedColor: View {
+struct DesignToolboxColorPicker<Content: View, SelectedColor: View>: View {
 
+    // MARK: Stored properties
+
+    let title: String?
     let content: () -> Content
     let selectedColor: () -> SelectedColor
     @State private var isExpanded: Bool = false
     @Environment(\.theme) private var theme
+
+    init(title: String? = nil,
+         isExpanded: Bool = false,
+         content: @escaping () -> Content,
+         selectedColor: @escaping () -> SelectedColor)
+    {
+        self.title = title
+        self.content = content
+        self.selectedColor = selectedColor
+        self.isExpanded = isExpanded
+    }
+
+    // MARK: Body
 
     var body: some View {
         DesignToolboxDisclosureGroup(isExpanded: $isExpanded, accessibilityLabel: "app_components_common_color_label_a11y") {
@@ -28,7 +44,7 @@ struct DesignToolboxColorPicker<Content, SelectedColor>: View where Content: Vie
             }
         } label: {
             VStack(alignment: .leading) {
-                OUDSHeading("app_components_common_color_tech", size: .medium)
+                OUDSHeading(text: (title ?? "app_components_common_color_tech").localized(), size: .small)
                     .headingMedium(theme)
                     .foregroundColor(theme.colors.contentDefault)
 
@@ -43,7 +59,7 @@ struct DesignToolboxColorPicker<Content, SelectedColor>: View where Content: Vie
     }
 }
 
-struct DesignToolboxColorEntry<ColorIcon>: View where ColorIcon: View {
+struct DesignToolboxColorEntry<ColorIcon: View>: View {
 
     let colorName: String
     let colorIcon: () -> ColorIcon

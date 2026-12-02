@@ -11,13 +11,16 @@
 // Software description: A SwiftUI components library with code examples for Orange Unified Design System
 //
 
+import Combine
+import OUDSComponents
+
 /// The model shared between `CardPageConfiguration` view and `ActionCardPage` views.
 /// Used to overwide the code snipet generation
 final class ActionCardConfigurationModel: CommonCardConfigurationModel {
 
     override func updateCode() {
         code = """
-        OUDSActionCard(\(super.stylePattern)) {
+        OUDSActionCard(\(super.stylePattern)\(loaderPattern)) {
              // Do some staff
          } content: {
              CardContent()
@@ -25,5 +28,19 @@ final class ActionCardConfigurationModel: CommonCardConfigurationModel {
          \(disabledPattern)
          \(skeletonPattern)
         """
+    }
+
+    private var progessValuePattern: String {
+        progressVariant == .indeterminate ? "nil" : String(format: "%.2f", progressValue)
+    }
+
+    private var loaderPattern: String {
+        isLoading ? ", loader: .init(progress: \(progessValuePattern))" : ""
+    }
+
+    @MainActor
+    var loader: OUDSActionCardLoader? {
+        let progress: Double? = progressVariant == .determinate ? progressValue : nil
+        return isLoading ? OUDSActionCardLoader(progress: progress) : nil
     }
 }
