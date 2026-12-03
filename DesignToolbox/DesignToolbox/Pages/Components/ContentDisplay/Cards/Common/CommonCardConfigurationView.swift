@@ -72,8 +72,8 @@ class CommonCardConfigurationModel: ComponentConfiguration {
     override init() {
         enabled = true
         showSkeleton = false
-        style = .outlined
-        hasDivider = true
+        style = .filled
+        hasDivider = false
         useDefaultBackground = true
         contentExample = .useCase
 
