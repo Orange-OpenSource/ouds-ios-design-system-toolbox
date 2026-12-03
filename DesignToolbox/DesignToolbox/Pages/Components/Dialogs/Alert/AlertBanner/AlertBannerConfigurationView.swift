@@ -19,11 +19,11 @@ import SwiftUI
 /// The model shared between `AlertBannerConfigurationView` view and `AlertBannerDemo` view.
 final class AlertBannerConfigurationModel: AlertConfigurationModel {
 
-    // MARK: Published properties
-
     enum Layout: CaseIterable, DesignToolboxEnumRepresentable {
         case center, start
     }
+
+    // MARK: Published properties
 
     @Published var layout: Layout {
         didSet { updateCode() }
@@ -59,7 +59,7 @@ final class AlertBannerConfigurationModel: AlertConfigurationModel {
 
     let availableStatusIconChips: [OUDSChipPickerData<StatusIcons>]
 
-    // MARK: - Computed properties
+    // MARK: Computed properties
 
     var richDescriptionText: AttributedString {
         do {
@@ -183,6 +183,7 @@ final class AlertBannerConfigurationModel: AlertConfigurationModel {
 struct AlertBannerConfigurationView: View {
 
     @StateObject var configurationModel: AlertBannerConfigurationModel
+
     @Environment(\.theme) private var theme
 
     var body: some View {

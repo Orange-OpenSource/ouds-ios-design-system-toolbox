@@ -14,7 +14,7 @@
 import OUDSSwiftUI
 import SwiftUI
 
-// MARK: Alert Banner page
+// MARK: Alert Banner Page
 
 struct AlertBannerPage: View {
 
@@ -38,6 +38,7 @@ struct AlertBannerPage: View {
 struct AlertBannerDemo: View {
 
     @StateObject var configurationModel: AlertBannerConfigurationModel
+
     @Environment(\.theme) private var theme
 
     var body: some View {
