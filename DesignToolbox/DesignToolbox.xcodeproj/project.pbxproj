@@ -1641,6 +1641,11 @@
 		FC4799D02F48562F005F349B /* WireframeTheme+InlineAlertSnapshotsTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = FC4799CF2F48562F005F349B /* WireframeTheme+InlineAlertSnapshotsTests.swift */; };
 		FC4799D22F485673005F349B /* OrangeTheme+InlineAlertSnapshotsTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = FC4799D12F485673005F349B /* OrangeTheme+InlineAlertSnapshotsTests.swift */; };
 		FC4799D42F485697005F349B /* SoshTheme+InlineAlertSnapshotsTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = FC4799D32F485697005F349B /* SoshTheme+InlineAlertSnapshotsTests.swift */; };
+		FC64496830C06DA20081AB8F /* CardSnapshotsTestsTestCase.swift in Sources */ = {isa = PBXBuildFile; fileRef = FC64496730C06DA20081AB8F /* CardSnapshotsTestsTestCase.swift */; };
+		FC64496A30C07A190081AB8F /* OrangeCompactTheme+CardSnapshotsTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = FC64496930C07A190081AB8F /* OrangeCompactTheme+CardSnapshotsTests.swift */; };
+		FC64497230C07A6C0081AB8F /* OrangeTheme+CardSnapshotsTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = FC64497130C07A6C0081AB8F /* OrangeTheme+CardSnapshotsTests.swift */; };
+		FC64497630C15D110081AB8F /* WireframeTheme+CardSnapshotsTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = FC64497530C15D110081AB8F /* WireframeTheme+CardSnapshotsTests.swift */; };
+		FC64497A30C15D4F0081AB8F /* SoshTheme+CardSnapshotsTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = FC64497930C15D4F0081AB8F /* SoshTheme+CardSnapshotsTests.swift */; };
 		FC70E6722F35EC59009F9155 /* OrangeCompactTheme+PasswordInputSnapshotsTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = FC70E6712F35EC59009F9155 /* OrangeCompactTheme+PasswordInputSnapshotsTests.swift */; };
 		FC736E8C2F3D28810019FC13 /* AlertMessageSnapshotsTestsTestCase.swift in Sources */ = {isa = PBXBuildFile; fileRef = FC736E8B2F3D28810019FC13 /* AlertMessageSnapshotsTestsTestCase.swift */; };
 		FC736E912F3E2DBD0019FC13 /* SoshTheme+AlertMessageSnapshotsTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = FC736E902F3E2DBD0019FC13 /* SoshTheme+AlertMessageSnapshotsTests.swift */; };
@@ -2296,6 +2301,11 @@
 		FC4799CF2F48562F005F349B /* WireframeTheme+InlineAlertSnapshotsTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "WireframeTheme+InlineAlertSnapshotsTests.swift"; sourceTree = "<group>"; };
 		FC4799D12F485673005F349B /* OrangeTheme+InlineAlertSnapshotsTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "OrangeTheme+InlineAlertSnapshotsTests.swift"; sourceTree = "<group>"; };
 		FC4799D32F485697005F349B /* SoshTheme+InlineAlertSnapshotsTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "SoshTheme+InlineAlertSnapshotsTests.swift"; sourceTree = "<group>"; };
+		FC64496730C06DA20081AB8F /* CardSnapshotsTestsTestCase.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CardSnapshotsTestsTestCase.swift; sourceTree = "<group>"; };
+		FC64496930C07A190081AB8F /* OrangeCompactTheme+CardSnapshotsTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "OrangeCompactTheme+CardSnapshotsTests.swift"; sourceTree = "<group>"; };
+		FC64497130C07A6C0081AB8F /* OrangeTheme+CardSnapshotsTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "OrangeTheme+CardSnapshotsTests.swift"; sourceTree = "<group>"; };
+		FC64497530C15D110081AB8F /* WireframeTheme+CardSnapshotsTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "WireframeTheme+CardSnapshotsTests.swift"; sourceTree = "<group>"; };
+		FC64497930C15D4F0081AB8F /* SoshTheme+CardSnapshotsTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "SoshTheme+CardSnapshotsTests.swift"; sourceTree = "<group>"; };
 		FC6AFD382F850344004615AF /* ToolBarBottomConfigurationView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ToolBarBottomConfigurationView.swift; sourceTree = "<group>"; };
 		FC6AFD392F850344004615AF /* ToolBarBottomElement.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ToolBarBottomElement.swift; sourceTree = "<group>"; };
 		FC6AFD3A2F850344004615AF /* ToolBarBottomPage.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ToolBarBottomPage.swift; sourceTree = "<group>"; };
@@ -4699,6 +4709,7 @@
 			isa = PBXGroup;
 			children = (
 				FC8FD1562F3644450002A49B /* OrangeCompactTheme+BulletListSnapshotsTests.swift */,
+				FC64496930C07A190081AB8F /* OrangeCompactTheme+CardSnapshotsTests.swift */,
 			);
 			path = ContentDisplay;
 			sourceTree = "<group>";
@@ -4744,6 +4755,7 @@
 		FCB8B18A2F27916F00ADBAB8 /* ContentDisplay */ = {
 			isa = PBXGroup;
 			children = (
+				FC64496730C06DA20081AB8F /* CardSnapshotsTestsTestCase.swift */,
 				FCB8B18C2F27918E00ADBAB8 /* BulletListSnapshotsTestsTestCase.swift */,
 			);
 			path = ContentDisplay;
@@ -4752,6 +4764,7 @@
 		FCB8B18E2F2791C900ADBAB8 /* ContentDisplay */ = {
 			isa = PBXGroup;
 			children = (
+				FC64497930C15D4F0081AB8F /* SoshTheme+CardSnapshotsTests.swift */,
 				FCB8B1922F2791EC00ADBAB8 /* SoshTheme+BulletListSnapshotsTests.swift */,
 			);
 			path = ContentDisplay;
@@ -4760,6 +4773,7 @@
 		FCB8B18F2F2791DA00ADBAB8 /* ContentDisplay */ = {
 			isa = PBXGroup;
 			children = (
+				FC64497130C07A6C0081AB8F /* OrangeTheme+CardSnapshotsTests.swift */,
 				FCB8B1942F27922C00ADBAB8 /* OrangeTheme+BulletListSnapshotsTests.swift */,
 			);
 			path = ContentDisplay;
@@ -4768,6 +4782,7 @@
 		FCB8B1992F27984B00ADBAB8 /* ContentDisplay */ = {
 			isa = PBXGroup;
 			children = (
+				FC64497530C15D110081AB8F /* WireframeTheme+CardSnapshotsTests.swift */,
 				FCB8B1982F27984B00ADBAB8 /* WireframeTheme+BulletListSnapshotsTests.swift */,
 			);
 			path = ContentDisplay;
@@ -5459,6 +5474,7 @@
 				FCAC159C3088E3580066B438 /* AlertBannerConfigurationView.swift in Sources */,
 				953EDDCE302FCCD40008FEA7 /* TabBarPage.swift in Sources */,
 				953EDDCF302FCCD40008FEA7 /* LinkElement.swift in Sources */,
+				FC64496830C06DA20081AB8F /* CardSnapshotsTestsTestCase.swift in Sources */,
 				953EDDD0302FCCD40008FEA7 /* LinkPage.swift in Sources */,
 				953EDDD1302FCCD40008FEA7 /* ComponentsPage.swift in Sources */,
 				953EDDD2302FCCD40008FEA7 /* TypographyElements.swift in Sources */,
@@ -5507,6 +5523,7 @@
 				953EDD7B302FCC9E0008FEA7 /* NamedSize.swift in Sources */,
 				953EDD7C302FCC9E0008FEA7 /* NamedElevation.swift in Sources */,
 				953EDD7D302FCC9E0008FEA7 /* NamedGrid.swift in Sources */,
+				FC64497A30C15D4F0081AB8F /* SoshTheme+CardSnapshotsTests.swift in Sources */,
 				953EDD7E302FCC9E0008FEA7 /* NamedOpacity.swift in Sources */,
 				953EDD66302FCC870008FEA7 /* CircularProgressIndicatorPage.swift in Sources */,
 				953EDD65302FCC750008FEA7 /* LinearProgressIndicatorPage.swift in Sources */,
@@ -5722,6 +5739,7 @@
 				FCB8B1952F27922C00ADBAB8 /* OrangeTheme+BulletListSnapshotsTests.swift in Sources */,
 				51E015A22E2AA82C00A86512 /* OrangeCompactTheme+TokensFontSnapshotsTests.swift in Sources */,
 				51ABCD2B2E183226006CD6C0 /* SoshTheme+TokensSizeSnapshotsTests.swift in Sources */,
+				FC64497230C07A6C0081AB8F /* OrangeTheme+CardSnapshotsTests.swift in Sources */,
 				51A2176E2E325F7F00562BE0 /* WireframeTheme+BadgeSnapshotsTests.swift in Sources */,
 				51E015A32E2AA82C00A86512 /* OrangeCompactTheme+TokensElevationSnapshotsTests.swift in Sources */,
 				95207BAC2FE2E7630088DCC7 /* ListItemSnapshotsTestsTestCase.swift in Sources */,
@@ -5738,8 +5756,10 @@
 				11F068B2A14A2800E1A8C4C6 /* SoshTheme+CircularProgressIndicatorSnapshotsTests.swift in Sources */,
 				107B588DEEA2948B3631E22B /* WireframeTheme+CircularProgressIndicatorSnapshotsTests.swift in Sources */,
 				3C849DDA46D2B6290F1C6B7C /* LinearProgressIndicatorSnapshotsTestsTestCase.swift in Sources */,
+				FC64497630C15D110081AB8F /* WireframeTheme+CardSnapshotsTests.swift in Sources */,
 				04FF5565DA810A1FB6725090 /* OrangeTheme+LinearProgressIndicatorSnapshotsTests.swift in Sources */,
 				1EFF80BDC50AE60800FDAA4F /* OrangeCompactTheme+LinearProgressIndicatorSnapshotsTests.swift in Sources */,
+				FC64496A30C07A190081AB8F /* OrangeCompactTheme+CardSnapshotsTests.swift in Sources */,
 				9061AE82AB56165BAC08FD12 /* SoshTheme+LinearProgressIndicatorSnapshotsTests.swift in Sources */,
 				1AB82EA26AE43F3BFDCED5EC /* WireframeTheme+LinearProgressIndicatorSnapshotsTests.swift in Sources */,
 				4BE747770D2172B43FAC3973 /* CodeConfigurationView.swift in Sources */,
