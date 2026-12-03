@@ -30,6 +30,8 @@ final class ActionCardConfigurationModel: CommonCardConfigurationModel {
         """
     }
 
+    deinit {}
+
     private var progessValuePattern: String {
         progressVariant == .indeterminate ? "nil" : String(format: "%.2f", progressValue)
     }

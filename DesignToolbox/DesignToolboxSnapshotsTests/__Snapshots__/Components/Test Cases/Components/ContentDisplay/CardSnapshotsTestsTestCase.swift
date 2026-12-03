@@ -114,6 +114,7 @@ open class CardSnapshotsTestsTestCase: XCTestCase {
     private struct CardVariant {
         let styleOption: CardStyle
 
+        // swiftlint:disable switch_case_on_newline
         /// Number of columns according to style
         var columns: Int {
             switch styleOption {
@@ -122,6 +123,8 @@ open class CardSnapshotsTestsTestCase: XCTestCase {
             case .elevated: OUDSElevatedCardOnBackgroundColor.allCases.count
             }
         }
+
+        // swiftlint:enable switch_case_on_newline
 
         /// The name of the test for the styled card
         var name: String {

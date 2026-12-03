@@ -24,4 +24,6 @@ final class CardConfigurationModel: CommonCardConfigurationModel {
          \(skeletonPattern)
         """
     }
+
+    deinit {}
 }
