@@ -7772,7 +7772,7 @@
 			isa = XCRemoteSwiftPackageReference;
 			repositoryURL = "https://github.com/Orange-OpenSource/ouds-ios";
 			requirement = {
-				branch = develop;
+				branch = "1914-wrong-design-of-disabled-oudsbutton-with-strong-appearance-on-oudscoloredsurface";
 				kind = branch;
 			};
 		};
