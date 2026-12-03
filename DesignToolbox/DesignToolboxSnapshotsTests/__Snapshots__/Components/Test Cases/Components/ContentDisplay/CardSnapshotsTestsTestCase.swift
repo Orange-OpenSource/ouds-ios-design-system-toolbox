@@ -27,9 +27,12 @@ open class CardSnapshotsTestsTestCase: XCTestCase {
     /// Fixed size applied to each cell of the grid, so the resulting image has a stable, reproducible size.
     private static let gridCellSize = CGSize(width: 280, height: 230)
 
+    /// All states available for a card
+    enum CardState: CaseIterable { case enabled, disbled, loading }
+
     /// This function tests all Card configuration for the given theme and color schemes on a standard surface.
     ///
-    /// It iterates through all elements of configuration of a `CardStyle`.
+    /// It iterates through all elements of configuration of a `CardStyle` and the  `CardState`.
     /// For each of these combinations, a single grid image gathers the `OUDSCardStyle` variations.
     ///
     /// - Parameters:
@@ -80,8 +83,8 @@ open class CardSnapshotsTestsTestCase: XCTestCase {
     @MainActor private func testStyledCard(theme: OUDSTheme, interfaceStyle: UIUserInterfaceStyle, styleOption: CardStyle) {
         let variant = CardVariant(styleOption: styleOption)
 
-        let cells = [false, true].flatMap { disabled in
-            variant.cardStyles.map { cardCell(theme: theme, style: $0, disabled: disabled) }
+        let cells = CardState.allCases.flatMap { state in
+            variant.cardStyles.map { cardCell(theme: theme, style: $0, state: state) }
         }
 
         // Create a unique snapshot name based on the current configuration :
@@ -152,9 +155,9 @@ open class CardSnapshotsTestsTestCase: XCTestCase {
     @MainActor private func cardCell(
         theme: OUDSTheme,
         style: OUDSCardStyle,
-        disabled: Bool) -> SnapshotGridCell<AnyView>
+        state: CardState) -> SnapshotGridCell<AnyView>
     {
-        let model = CardConfigurationModel()
+        let model = ActionCardConfigurationModel()
         var components = [String]()
         switch style {
         case let .filled(hasDivider, useDefaultBackground):
@@ -177,13 +180,24 @@ open class CardSnapshotsTestsTestCase: XCTestCase {
             components.append("onBg\(onBackground.technicalDescription)")
         }
 
-        model.enabled = !disabled
-        if disabled {
+        model.enabled = state != .disbled
+        model.isLoading = state == .loading
+        model.progressValue = 0.75
+        model.progressVariant = .determinate
+
+        switch state {
+        case .enabled:
+            break
+        case .disbled:
             components.append("disabled")
+        case .loading:
+            components.append("loading")
         }
 
         return SnapshotGridCell(caption: components.joined(separator: ".")) {
-            AnyView(CardDemo(configurationModel: model))
+            // Reduce motion to see the loader
+            AnyView(ActionCardDemo(configurationModel: model)
+                .environment(\._accessibilityReduceMotion, true))
         }
     }
 }
