@@ -8,6 +8,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- [DesignToolbox] RubyGem transitive dependency `excon` from v1.12.0 to v1.13.0
 - [DesignToolbox] Ruby version from v4.0.9 to v4.0.10
 - [DesignToolbox] GitHub Actions `github/codeql-action/upload-sarif` action from v4.39.3 to v4.39.6
 - [DesignToolbox] GitHub Actions `ossf/scorecard-action` action from v2.5.0 to v2.6.0
