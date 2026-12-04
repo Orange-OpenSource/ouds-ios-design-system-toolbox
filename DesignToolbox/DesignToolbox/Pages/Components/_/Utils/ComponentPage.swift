@@ -64,10 +64,10 @@ open class ComponentConfiguration: ObservableObject {
 
     deinit {}
 
-    // Override this function and update code when configuration changed
+    /// Override this function and update code when configuration changed
     func updateCode() {}
 
-    // Use to registrar sub configuration model
+    /// Use to registrar sub configuration model
     func register(_ model: ComponentConfiguration) {
         model
             .codeDidChange
@@ -83,7 +83,7 @@ open class ComponentConfiguration: ObservableObject {
 
 /// Used to create an area with `Component` updated according to the `configuration`
 /// modified by user using elements presented in `Configuration` view.
-struct ComponentConfigurationView<Component, Configuration>: View where Component: View, Configuration: View {
+struct ComponentConfigurationView<Component: View, Configuration: View>: View {
 
     /// The configuration shared between configuration view and component illustration view.
     @ObservedObject var configuration: ComponentConfiguration
@@ -147,7 +147,7 @@ private struct ComponentEdgeToEdgeModifier: ViewModifier {
 
 /// Used to show the Demo of the `Component` on a colored surface or on
 /// standard background (color background primary)
-private struct ComponentShowcases<ComponentDemo>: View where ComponentDemo: View {
+private struct ComponentShowcases<ComponentDemo: View>: View {
 
     /// Flag to indicates if component is demonstrated on a colored surface
     let onColoredSurface: Bool

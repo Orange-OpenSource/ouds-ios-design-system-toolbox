@@ -52,6 +52,12 @@ private struct ColoredSurfaceDemo: View {
                 OUDSCircularProgressIndicator(helperText: "app_components_common_helperText_tech".localized())
 
                 OUDSLinearProgressIndicator(helperText: "app_components_common_helperText_tech".localized())
+
+                OUDSActionCard(style: .elevated(onBackground: .coloredSurface)) {} content: { _ in
+                    Text("app_components_card_card_tech".localized())
+                        .bodyStrongLarge(theme)
+                        .frame(maxWidth: .infinity, minHeight: 100, alignment: .center)
+                }
             }
             .frame(maxWidth: .infinity, alignment: .center)
             .padding(.all, theme.spaces.fixedMedium)
