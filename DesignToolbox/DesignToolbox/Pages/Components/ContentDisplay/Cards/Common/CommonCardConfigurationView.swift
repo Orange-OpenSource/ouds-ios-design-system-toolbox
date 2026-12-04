@@ -140,8 +140,6 @@ struct CardConfigurationView: View {
                                selection: $configurationModel.style,
                                chips: CardStyle.chips)
 
-                BackgroundColorPicker(selectedColor: $configurationModel.elevatedOnBackground)
-
                 if configurationModel.style == .filled {
                     OUDSSwitchItem("app_components_divider_tech", isOn: $configurationModel.hasDivider)
 
@@ -149,6 +147,8 @@ struct CardConfigurationView: View {
                 }
 
                 if configurationModel.style == .elevated {
+                    ElevatedBackgroundColorPicker(selectedColor: $configurationModel.elevatedOnBackground)
+
                     OUDSSwitchItem("app_components_card_alternativeBackground_tech", isOn: $configurationModel.useAlternativeBackground)
                 }
 
@@ -195,7 +195,7 @@ extension OUDSElevatedCardOnBackgroundColor: @retroactive CaseIterable, DesignTo
     ]
 }
 
-private struct BackgroundColorPicker: View {
+private struct ElevatedBackgroundColorPicker: View {
 
     var selectedColor: Binding<OUDSElevatedCardOnBackgroundColor>
     @Environment(\.theme) private var theme

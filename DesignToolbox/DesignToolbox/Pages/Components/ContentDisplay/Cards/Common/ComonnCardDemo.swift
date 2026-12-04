@@ -45,7 +45,7 @@ struct ComonnCardDemo<Card: View>: View {
     }
 
     private var surfaceColor: MultipleColorModeSemanticToken? {
-        switch configurationModel.elevatedOnBackground {
+        let color: MultipleColorModeSemanticToken? = switch configurationModel.elevatedOnBackground {
         case .primary:
             theme.colorModes.onBgPrimary
         case .secondary:
@@ -61,5 +61,7 @@ struct ComonnCardDemo<Card: View>: View {
         case .coloredSurface:
             nil
         }
+
+        return configurationModel.style == .elevated ? color : nil
     }
 }
