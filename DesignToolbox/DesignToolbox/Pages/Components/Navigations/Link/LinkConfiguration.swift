@@ -71,7 +71,7 @@ final class LinkConfigurationModel: ComponentConfiguration {
     // MARK: Component Configuration
 
     private var coloredSurfaceCodeModifierPattern: String {
-        onColoredSurface ? ".coloredSurface(theme.colorModes.onBrandPrimary)" : ""
+        onColoredSurface ? ".coloredSurface(theme.colorModes.\(selectedColorMode.description))" : ""
     }
 
     private var iconAssetSample: String {
@@ -196,6 +196,10 @@ struct LinkConfiguration: View {
                 OUDSSwitchItem("app_common_enabled_tech", isOn: $configurationModel.enabled)
 
                 OUDSSwitchItem("app_components_common_onColoredSurface_tech", isOn: $configurationModel.onColoredSurface)
+
+                if configurationModel.onColoredSurface {
+                    ComponentColoredSurfacePicker(selection: $configurationModel.selectedColorMode)
+                }
 
                 OUDSChipPicker(title: "app_components_common_size_tech",
                                selection: $configurationModel.size,

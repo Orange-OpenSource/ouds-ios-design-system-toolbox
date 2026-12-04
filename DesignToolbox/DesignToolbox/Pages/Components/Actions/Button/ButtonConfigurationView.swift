@@ -152,7 +152,7 @@ final class ButtonConfigurationModel: ComponentConfiguration {
     }
 
     private var coloredSurfaceCodeModifier: String {
-        onColoredSurface ? ".coloredSurface(theme.colorModes.onBrandPrimary)" : ""
+        onColoredSurface ? ".coloredSurface(theme.colorModes.\(selectedColorMode.description))" : ""
     }
 
     private var flipIconPattern: String {
@@ -234,6 +234,10 @@ struct ButtonConfigurationView: View {
                     .disabled(configurationModel.styleOption != .default)
 
                 OUDSSwitchItem("app_components_common_onColoredSurface_tech", isOn: $configurationModel.onColoredSurface)
+
+                if configurationModel.onColoredSurface {
+                    ComponentColoredSurfacePicker(selection: $configurationModel.selectedColorMode)
+                }
 
                 OUDSChipPicker(title: "app_components_common_appearance_tech",
                                selection: $configurationModel.appearance,

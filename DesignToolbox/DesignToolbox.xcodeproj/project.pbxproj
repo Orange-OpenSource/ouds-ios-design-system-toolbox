@@ -131,6 +131,7 @@
 		0EEAD0E01D8527085F869B89 /* CategoricalTagPage.swift in Sources */ = {isa = PBXBuildFile; fileRef = EB74290D05FE9EF566929F57 /* CategoricalTagPage.swift */; };
 		0EFDBC42F144AC501C0290D7 /* SandboxConfiguration.swift in Sources */ = {isa = PBXBuildFile; fileRef = D1015E6B2253F3774138DB39 /* SandboxConfiguration.swift */; };
 		0F345BEA28F3A1D66EED312F /* OrangeCompactTheme+TypographySnapshotsTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6F1BB01DBFA2E5B3F36F868E /* OrangeCompactTheme+TypographySnapshotsTests.swift */; };
+		0FCCB08EE646084C304BF6DD /* ComponentColoredSurfacePicker.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3912701F2247967A4EF6E46C /* ComponentColoredSurfacePicker.swift */; };
 		107B588DEEA2948B3631E22B /* WireframeTheme+CircularProgressIndicatorSnapshotsTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = FB36D875777FA4E083D44627 /* WireframeTheme+CircularProgressIndicatorSnapshotsTests.swift */; };
 		10839A381526B38DA9A92BBB /* Image+extensions.swift in Sources */ = {isa = PBXBuildFile; fileRef = 95EDFD162EC73BB4006DE593 /* Image+extensions.swift */; };
 		11D8C600CAA34ECCE096A1E0 /* OrangeTheme+CategoricalTagSnapshotsTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = CDDE84BC6C1AC58021A3C47A /* OrangeTheme+CategoricalTagSnapshotsTests.swift */; };
@@ -188,6 +189,7 @@
 		4A3C4C5F24263C7DCF81843E /* ToolBarTopPage.swift in Sources */ = {isa = PBXBuildFile; fileRef = FCFA11662F57259000C8E30D /* ToolBarTopPage.swift */; };
 		4B18B80D8CD0930ABEF821E5 /* AppStoreUpdateService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 95096A232FD310BC00746A5D /* AppStoreUpdateService.swift */; };
 		4BE747770D2172B43FAC3973 /* CodeConfigurationView.swift in Sources */ = {isa = PBXBuildFile; fileRef = EC458A53CC1EA3BCBD60BF00 /* CodeConfigurationView.swift */; };
+		4D2F5C99DD4F2DB06AD09250 /* ComponentColoredSurfacePicker.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3912701F2247967A4EF6E46C /* ComponentColoredSurfacePicker.swift */; };
 		4FCC5A99078E3C09FA2C08C5 /* Bundle+extension.swift in Sources */ = {isa = PBXBuildFile; fileRef = 51087A7A2C46DF9F00160CCF /* Bundle+extension.swift */; };
 		507A982D313DB7249A8274FC /* about_privacy_policy.html in Resources */ = {isa = PBXBuildFile; fileRef = 51BD76172C466FCF0033365D /* about_privacy_policy.html */; };
 		50B2ADF27679048DEB269510 /* HelveticaNeueLTArabic-Light.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 5180A3D42E95951E00664BD0 /* HelveticaNeueLTArabic-Light.ttf */; };
@@ -949,9 +951,9 @@
 		953EDBC2402FC5A60008FEA8 /* ToolBarPrincipalConfiguration.swift in Sources */ = {isa = PBXBuildFile; fileRef = FC95B93D2F855D9800A4F0B8 /* ToolBarPrincipalConfiguration.swift */; };
 		953EDBC2502FC5A60008FEA9 /* ToolBarTrailingConfiguration.swift in Sources */ = {isa = PBXBuildFile; fileRef = FC95B93E2F855D9800A4F0B9 /* ToolBarTrailingConfiguration.swift */; };
 		953EDBC2602FC5A60008FEA0 /* ToolBarItemStyle.swift in Sources */ = {isa = PBXBuildFile; fileRef = FC95B93F2F855D9800A4F0BA /* ToolBarItemStyle.swift */; };
-		953EDBC3302FC5A60008FEA7 /* (null) in Sources */ = {isa = PBXBuildFile; };
-		953EDBC4302FC5A60008FEA7 /* (null) in Sources */ = {isa = PBXBuildFile; };
-		953EDBC5302FC5A60008FEA7 /* (null) in Sources */ = {isa = PBXBuildFile; };
+		953EDBC3302FC5A60008FEA7 /* BuildFile in Sources */ = {isa = PBXBuildFile; };
+		953EDBC4302FC5A60008FEA7 /* BuildFile in Sources */ = {isa = PBXBuildFile; };
+		953EDBC5302FC5A60008FEA7 /* BuildFile in Sources */ = {isa = PBXBuildFile; };
 		953EDBC6302FC5A60008FEA7 /* ToolBarBottomConfigurationView.swift in Sources */ = {isa = PBXBuildFile; fileRef = FC6AFD382F850344004615AF /* ToolBarBottomConfigurationView.swift */; };
 		953EDBC7302FC5A60008FEA7 /* ToolBarBottomElement.swift in Sources */ = {isa = PBXBuildFile; fileRef = FC6AFD392F850344004615AF /* ToolBarBottomElement.swift */; };
 		953EDBC8302FC5A60008FEA7 /* ToolBarBottomPage.swift in Sources */ = {isa = PBXBuildFile; fileRef = FC6AFD3A2F850344004615AF /* ToolBarBottomPage.swift */; };
@@ -1605,6 +1607,7 @@
 		A2AACEEF1AC4DCE1B9F731E4 /* SnapshotGrid.swift in Sources */ = {isa = PBXBuildFile; fileRef = AC6E45E0A92D7AA8CC9E2B9D /* SnapshotGrid.swift */; };
 		A376C025FACDED5D972A3183 /* TypographySnapshotsTestsTestCase.swift in Sources */ = {isa = PBXBuildFile; fileRef = E4290B1CFB4757FCE35AC129 /* TypographySnapshotsTestsTestCase.swift */; };
 		AA835D7064B1A1CB5A4342C2 /* DesignToolboxEnumRepresentable.swift in Sources */ = {isa = PBXBuildFile; fileRef = FC6D5C782FBA6A4700FB013C /* DesignToolboxEnumRepresentable.swift */; };
+		AA86AF6E33BD2D5F465CD8A3 /* ComponentColoredSurfacePicker.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3912701F2247967A4EF6E46C /* ComponentColoredSurfacePicker.swift */; };
 		AASRCH004BUILD00000002 /* SearchPage.swift in Sources */ = {isa = PBXBuildFile; fileRef = AASRCH001FILEREF00000001 /* SearchPage.swift */; };
 		AASRCH005BUILD00000003 /* SearchPage.swift in Sources */ = {isa = PBXBuildFile; fileRef = AASRCH001FILEREF00000001 /* SearchPage.swift */; };
 		AASRCH006BUILD00000004 /* SearchPage.swift in Sources */ = {isa = PBXBuildFile; fileRef = AASRCH001FILEREF00000001 /* SearchPage.swift */; };
@@ -1621,8 +1624,10 @@
 		C6B61FBD09B8C07DE28BCE06 /* DisplayView.swift in Sources */ = {isa = PBXBuildFile; fileRef = E3EDBC30320E0B67EDBD7E9D /* DisplayView.swift */; };
 		CE20DAD212D303544FF91222 /* CategoricalTagSnapshotsTestCase.swift in Sources */ = {isa = PBXBuildFile; fileRef = A425022F5F538288197DB5C1 /* CategoricalTagSnapshotsTestCase.swift */; };
 		CE28E03B5FD5DDABAA76C84D /* DesignToolboxComponentStatus.swift in Sources */ = {isa = PBXBuildFile; fileRef = 433D8F284270AD7443D1B16A /* DesignToolboxComponentStatus.swift */; };
+		D2AB8119ACCDDC418CD7DEAF /* ComponentColoredSurfacePicker.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3912701F2247967A4EF6E46C /* ComponentColoredSurfacePicker.swift */; };
 		D4CCC7B6F856E90132AC152C /* ActionListItemPage.swift in Sources */ = {isa = PBXBuildFile; fileRef = 02389909CA0A2F6EEE0E2CA1 /* ActionListItemPage.swift */; };
 		DAADD131FAE247E05E5036B6 /* CategoricalTagPage.swift in Sources */ = {isa = PBXBuildFile; fileRef = EB74290D05FE9EF566929F57 /* CategoricalTagPage.swift */; };
+		DB61EC05A5F42BC40084B079 /* ComponentColoredSurfacePicker.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3912701F2247967A4EF6E46C /* ComponentColoredSurfacePicker.swift */; };
 		DF419BD28E52FD7C84B4226A /* PasswordInputElement.swift in Sources */ = {isa = PBXBuildFile; fileRef = FCDDFBB42F2B69E700389D8D /* PasswordInputElement.swift */; };
 		E811D1EA6FCCA91C06C1D442 /* SearchPage.swift in Sources */ = {isa = PBXBuildFile; fileRef = AASRCH001FILEREF00000001 /* SearchPage.swift */; };
 		EA9C96CA41C9A29607A7BF23 /* CategoricalTagConfigurationModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 451DA9F7D4CA61D0A129FE7F /* CategoricalTagConfigurationModel.swift */; };
@@ -1915,6 +1920,7 @@
 		316CB8F5AF042D9D5DBE9F8A /* CircularProgressIndicatorSnapshotsTestsTestCase.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = CircularProgressIndicatorSnapshotsTestsTestCase.swift; sourceTree = "<group>"; };
 		322E5E47269CFB6707B06214 /* OrangeTheme+SkeletonSnapshotsTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "OrangeTheme+SkeletonSnapshotsTests.swift"; sourceTree = "<group>"; };
 		38E7BBBAA90AC3AAADB45035 /* LinearProgressIndicatorElement.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = LinearProgressIndicatorElement.swift; sourceTree = "<group>"; };
+		3912701F2247967A4EF6E46C /* ComponentColoredSurfacePicker.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = ComponentColoredSurfacePicker.swift; sourceTree = "<group>"; };
 		3C184D57B1FA9DF91CB69AFA /* DisplayPage.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = DisplayPage.swift; sourceTree = "<group>"; };
 		433D8F284270AD7443D1B16A /* DesignToolboxComponentStatus.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DesignToolboxComponentStatus.swift; sourceTree = "<group>"; };
 		451DA9F7D4CA61D0A129FE7F /* CategoricalTagConfigurationModel.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = CategoricalTagConfigurationModel.swift; sourceTree = "<group>"; };
@@ -2750,7 +2756,6 @@
 		07D3DBF02DA5084500D8A57F /* ColoredSurface */ = {
 			isa = PBXGroup;
 			children = (
-				51B8D5A02DA7F5DF00A28BAC /* NamedColorMode.swift */,
 				07D3DBED2DA5084500D8A57F /* ColoredSurfaceConfiguration.swift */,
 				07D3DBEE2DA5084500D8A57F /* ColoredSurfaceElement.swift */,
 				07D3DBEF2DA5084500D8A57F /* ColoredSurfacePage.swift */,
@@ -2775,6 +2780,8 @@
 				9564DF592FE92A2E00E2BC7D /* StatusIcons.swift */,
 				95C5A7D32F978284002F6D8A /* TextualContentMode.swift */,
 				07F0AFD62CFDB3C300D334DD /* ComponentPage.swift */,
+				51B8D5A02DA7F5DF00A28BAC /* NamedColorMode.swift */,
+				3912701F2247967A4EF6E46C /* ComponentColoredSurfacePicker.swift */,
 			);
 			path = Utils;
 			sourceTree = "<group>";
@@ -5635,6 +5642,7 @@
 				87E6CE81B249AFC209C81DA4 /* OrangeCompactTheme+CategoricalTagSnapshotsTests.swift in Sources */,
 				9BE4501DA005F5355EE516BA /* WireframeTheme+CategoricalTagSnapshotsTests.swift in Sources */,
 				8965C6A5369D744B482BAD87 /* SoshTheme+CategoricalTagSnapshotsTests.swift in Sources */,
+				D2AB8119ACCDDC418CD7DEAF /* ComponentColoredSurfacePicker.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -5915,6 +5923,7 @@
 				1804AE8C7E2F3CCF5C059213 /* CategoricalTagConfigurationModel.swift in Sources */,
 				023D463F9FE2AF9B8CB4DF59 /* CategoricalTagPage.swift in Sources */,
 				3B2D47A188AC23C2D2F1761A /* CategoricalTagElement.swift in Sources */,
+				DB61EC05A5F42BC40084B079 /* ComponentColoredSurfacePicker.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -6227,6 +6236,7 @@
 				58903DF8EA0877731FB858C5 /* CategoricalTagConfigurationModel.swift in Sources */,
 				0EEAD0E01D8527085F869B89 /* CategoricalTagPage.swift in Sources */,
 				BD967967C7695AC76D6F60E2 /* CategoricalTagElement.swift in Sources */,
+				AA86AF6E33BD2D5F465CD8A3 /* ComponentColoredSurfacePicker.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -6504,6 +6514,7 @@
 				EA9C96CA41C9A29607A7BF23 /* CategoricalTagConfigurationModel.swift in Sources */,
 				DAADD131FAE247E05E5036B6 /* CategoricalTagPage.swift in Sources */,
 				233C1FFA98DED27E52DE86A9 /* CategoricalTagElement.swift in Sources */,
+				0FCCB08EE646084C304BF6DD /* ComponentColoredSurfacePicker.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -6653,9 +6664,9 @@
 				953EDBC2402FC5A60008FEA8 /* ToolBarPrincipalConfiguration.swift in Sources */,
 				953EDBC2502FC5A60008FEA9 /* ToolBarTrailingConfiguration.swift in Sources */,
 				953EDBC2602FC5A60008FEA0 /* ToolBarItemStyle.swift in Sources */,
-				953EDBC3302FC5A60008FEA7 /* (null) in Sources */,
-				953EDBC4302FC5A60008FEA7 /* (null) in Sources */,
-				953EDBC5302FC5A60008FEA7 /* (null) in Sources */,
+				953EDBC3302FC5A60008FEA7 /* BuildFile in Sources */,
+				953EDBC4302FC5A60008FEA7 /* BuildFile in Sources */,
+				953EDBC5302FC5A60008FEA7 /* BuildFile in Sources */,
 				953EDBC6302FC5A60008FEA7 /* ToolBarBottomConfigurationView.swift in Sources */,
 				953EDBC7302FC5A60008FEA7 /* ToolBarBottomElement.swift in Sources */,
 				953EDBC8302FC5A60008FEA7 /* ToolBarBottomPage.swift in Sources */,
@@ -6784,6 +6795,7 @@
 				0D0F5D4E56D27D2AB7D00227 /* CategoricalTagConfigurationModel.swift in Sources */,
 				99D5F1FCCC6026D78D81FFC5 /* CategoricalTagPage.swift in Sources */,
 				8117AA4E6FB9ED18DC797912 /* CategoricalTagElement.swift in Sources */,
+				4D2F5C99DD4F2DB06AD09250 /* ComponentColoredSurfacePicker.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

@@ -169,7 +169,7 @@ final class CircularProgressIndicatorConfigurationModel: ComponentConfiguration 
     }
 
     private var coloredSurfacePattern: String {
-        onColoredSurface ? "\n    .coloredSurface(theme.colorModes.onBrandPrimary)" : ""
+        onColoredSurface ? "\n    .coloredSurface(theme.colorModes.\(selectedColorMode.description))" : ""
     }
 
     private var accessibilityPattern: String {
@@ -209,6 +209,10 @@ struct CircularProgressIndicatorConfigurationView: View {
 
             OUDSSwitchItem("app_components_common_onColoredSurface_tech",
                            isOn: $configurationModel.onColoredSurface)
+
+            if configurationModel.onColoredSurface {
+                ComponentColoredSurfacePicker(selection: $configurationModel.selectedColorMode)
+            }
 
             if configurationModel.variant == .determinate {
                 DesignToolboxProgressControl(progress: $configurationModel.progress)
