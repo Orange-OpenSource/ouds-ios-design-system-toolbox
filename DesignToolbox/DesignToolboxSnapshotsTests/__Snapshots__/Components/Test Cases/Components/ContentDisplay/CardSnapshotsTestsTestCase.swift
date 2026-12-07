@@ -187,6 +187,7 @@ open class CardSnapshotsTestsTestCase: XCTestCase {
         model.isLoading = state == .loading
         model.progressValue = 0.75
         model.progressVariant = .determinate
+        model.contentExample = .useCase
 
         switch state {
         case .enabled:

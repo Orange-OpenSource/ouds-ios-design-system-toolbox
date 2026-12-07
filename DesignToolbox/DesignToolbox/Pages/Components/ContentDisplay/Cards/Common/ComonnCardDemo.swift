@@ -32,7 +32,7 @@ struct ComonnCardDemo<Card: View>: View {
                 demoCard.padding()
             }
         } else {
-            demoCard
+            demoCard.padding()
         }
     }
 

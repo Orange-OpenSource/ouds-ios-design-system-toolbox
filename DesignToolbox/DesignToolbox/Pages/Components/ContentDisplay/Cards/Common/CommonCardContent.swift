@@ -25,22 +25,26 @@ struct CardContent: View {
     // MARK: Body
 
     var body: some View {
-        switch configurationModel.contentExample {
-        case .empty:
-            Rectangle().fill(.clear).frame(height: 150)
+        Group {
+            switch configurationModel.contentExample {
+            case .empty:
+                Rectangle().fill(.clear).frame(height: 124)
 
-        case .useCase:
-            VStack(alignment: .leading, spacing: theme.spaces.fixedNone) {
-                OUDSTag(label: "New", status: .warning(leading: .none), shape: .square)
+            case .useCase:
+                VStack(alignment: .leading, spacing: theme.spaces.fixedNone) {
+                    OUDSTag(label: "New", status: .warning(leading: .none), shape: .square)
 
-                VStack(spacing: 0) {
-                    OUDSHeading(text: "Card content")
-                    OUDSLabel(text: "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore", weight: .moderate)
-                    OUDSButton(text: "Action", appearance: .strong, isFullWidth: true) {}
-                        .padding(.top, theme.spaces.fixedLarge)
+                    VStack(spacing: 0) {
+                        OUDSHeading(text: "Card content")
+                        OUDSLabel(text: "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore", weight: .moderate)
+                        OUDSButton(text: "Action", appearance: .strong, isFullWidth: true) {}
+                            .padding(.top, theme.spaces.fixedLarge)
+                    }
+                    .gridMargin()
                 }
-                .gridMargin()
             }
         }
+        .accessibilityElement(children: .ignore)
+        .accessibilityLabel(Text("Card content"))
     }
 }

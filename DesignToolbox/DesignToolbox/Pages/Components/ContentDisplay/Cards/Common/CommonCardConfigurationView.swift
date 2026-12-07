@@ -75,7 +75,7 @@ class CommonCardConfigurationModel: ComponentConfiguration {
         style = .filled
         hasDivider = false
         useDefaultBackground = true
-        contentExample = .useCase
+        contentExample = .empty
 
         elevatedOnBackground = .primary
         useAlternativeBackground = false

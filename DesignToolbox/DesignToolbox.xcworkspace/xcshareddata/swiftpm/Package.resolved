@@ -15,8 +15,8 @@
       "kind" : "remoteSourceControl",
       "location" : "https://github.com/Orange-OpenSource/ouds-ios",
       "state" : {
-        "branch" : "develop",
-        "revision" : "f30f7a7bb4cd5733053f1e70bd8767bf286a8bc7"
+        "branch" : "533-in-library-add-content-card-component",
+        "revision" : "b9e5743cc1779b23824d8b9763efc117e01e760e"
       }
     },
     {
