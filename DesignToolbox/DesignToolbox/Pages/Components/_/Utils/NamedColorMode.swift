@@ -25,7 +25,7 @@ enum NamedColorMode: CaseIterable, CustomStringConvertible {
     case onBrandPrimary
     case onBrandSecondary
     case onBrandTertiary
-    case onOverlayModal
+    case onOverlaySurface
     case onOverlayDropdown
     case onOverlayTooltip
     case onStatusAccentEmphasized
@@ -63,8 +63,8 @@ enum NamedColorMode: CaseIterable, CustomStringConvertible {
             theme.colorModes.onBrandSecondary
         case .onBrandTertiary:
             theme.colorModes.onBrandTertiary
-        case .onOverlayModal:
-            theme.colorModes.onOverlayModal
+        case .onOverlaySurface:
+            theme.colorModes.onOverlaySurface
         case .onStatusAccentEmphasized:
             theme.colorModes.onStatusAccentEmphasized
         case .onStatusAccentMuted:
@@ -147,8 +147,8 @@ enum NamedColorMode: CaseIterable, CustomStringConvertible {
             "On Overlay Dropdown"
         case .onOverlayTooltip:
             "On Overlay Tooltip"
-        case .onOverlayModal:
-            "On Overlay Modal"
+        case .onOverlaySurface:
+            "On Overlay Surface"
         case .onSurfacePrimary:
             "On Surface Primary"
         case .onSurfaceSecondary:
@@ -206,8 +206,8 @@ enum NamedColorMode: CaseIterable, CustomStringConvertible {
             "onOverlayDropdown"
         case .onOverlayTooltip:
             "onOverlayTooltip"
-        case .onOverlayModal:
-            "onOverlayModal"
+        case .onOverlaySurface:
+            "onOverlaySurface"
         case .onSurfacePrimary:
             "onSurfacePrimary"
         case .onSurfaceSecondary:

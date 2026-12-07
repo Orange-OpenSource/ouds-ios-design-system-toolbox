@@ -951,9 +951,9 @@
 		953EDBC2402FC5A60008FEA8 /* ToolBarPrincipalConfiguration.swift in Sources */ = {isa = PBXBuildFile; fileRef = FC95B93D2F855D9800A4F0B8 /* ToolBarPrincipalConfiguration.swift */; };
 		953EDBC2502FC5A60008FEA9 /* ToolBarTrailingConfiguration.swift in Sources */ = {isa = PBXBuildFile; fileRef = FC95B93E2F855D9800A4F0B9 /* ToolBarTrailingConfiguration.swift */; };
 		953EDBC2602FC5A60008FEA0 /* ToolBarItemStyle.swift in Sources */ = {isa = PBXBuildFile; fileRef = FC95B93F2F855D9800A4F0BA /* ToolBarItemStyle.swift */; };
-		953EDBC3302FC5A60008FEA7 /* BuildFile in Sources */ = {isa = PBXBuildFile; };
-		953EDBC4302FC5A60008FEA7 /* BuildFile in Sources */ = {isa = PBXBuildFile; };
-		953EDBC5302FC5A60008FEA7 /* BuildFile in Sources */ = {isa = PBXBuildFile; };
+		953EDBC3302FC5A60008FEA7 /* (null) in Sources */ = {isa = PBXBuildFile; };
+		953EDBC4302FC5A60008FEA7 /* (null) in Sources */ = {isa = PBXBuildFile; };
+		953EDBC5302FC5A60008FEA7 /* (null) in Sources */ = {isa = PBXBuildFile; };
 		953EDBC6302FC5A60008FEA7 /* ToolBarBottomConfigurationView.swift in Sources */ = {isa = PBXBuildFile; fileRef = FC6AFD382F850344004615AF /* ToolBarBottomConfigurationView.swift */; };
 		953EDBC7302FC5A60008FEA7 /* ToolBarBottomElement.swift in Sources */ = {isa = PBXBuildFile; fileRef = FC6AFD392F850344004615AF /* ToolBarBottomElement.swift */; };
 		953EDBC8302FC5A60008FEA7 /* ToolBarBottomPage.swift in Sources */ = {isa = PBXBuildFile; fileRef = FC6AFD3A2F850344004615AF /* ToolBarBottomPage.swift */; };
@@ -6664,9 +6664,9 @@
 				953EDBC2402FC5A60008FEA8 /* ToolBarPrincipalConfiguration.swift in Sources */,
 				953EDBC2502FC5A60008FEA9 /* ToolBarTrailingConfiguration.swift in Sources */,
 				953EDBC2602FC5A60008FEA0 /* ToolBarItemStyle.swift in Sources */,
-				953EDBC3302FC5A60008FEA7 /* BuildFile in Sources */,
-				953EDBC4302FC5A60008FEA7 /* BuildFile in Sources */,
-				953EDBC5302FC5A60008FEA7 /* BuildFile in Sources */,
+				953EDBC3302FC5A60008FEA7 /* (null) in Sources */,
+				953EDBC4302FC5A60008FEA7 /* (null) in Sources */,
+				953EDBC5302FC5A60008FEA7 /* (null) in Sources */,
 				953EDBC6302FC5A60008FEA7 /* ToolBarBottomConfigurationView.swift in Sources */,
 				953EDBC7302FC5A60008FEA7 /* ToolBarBottomElement.swift in Sources */,
 				953EDBC8302FC5A60008FEA7 /* ToolBarBottomPage.swift in Sources */,

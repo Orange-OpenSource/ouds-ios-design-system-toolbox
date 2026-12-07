@@ -96,7 +96,7 @@ private struct ToolBarTopDemo: View {
     @ViewBuilder
     private func demo() -> some View {
         ToolBarCommonContentView()
-            .background(theme.colors.overlayModalSheet)
+            .background(theme.colors.overlaySurface)
             .navigationBarBackButtonHidden(configurationModel.hideBackButton)
             .toolBarTop(configurationModel.title,
                         hasLargeTitle: configurationModel.largeTitle,
