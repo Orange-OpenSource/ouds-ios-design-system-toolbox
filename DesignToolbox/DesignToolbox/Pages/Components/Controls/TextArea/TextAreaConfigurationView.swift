@@ -192,9 +192,9 @@ final class TextAreaConfigurationModel: ComponentConfiguration {
         case .enabled:
             .enabled
         case .error:
-            .textualError(message: .raw(errorText))
+            .error(message: .raw(errorText))
         case .richError:
-            .textualError(message: .rich(richErrorText))
+            .error(message: .rich(richErrorText))
         case .loading:
             .loading(progress: progressVariant == .indeterminate ? nil : progressValue)
         case .readOnly:

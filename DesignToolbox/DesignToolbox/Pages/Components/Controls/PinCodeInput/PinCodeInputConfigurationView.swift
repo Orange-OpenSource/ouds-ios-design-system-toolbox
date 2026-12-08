@@ -72,9 +72,7 @@ final class PinCodeInputConfigurationModel: ComponentConfiguration {
         case .enabled:
             .enabled
         case .error:
-            .textualError(message: .raw(errorText))
-        case .richError:
-            .textualError(message: .rich(richErrorText))
+            .error(message: .raw(errorText))
         }
     }
 
@@ -147,9 +145,7 @@ final class PinCodeInputConfigurationModel: ComponentConfiguration {
         case .enabled:
             ""
         case .error:
-            ", status: .textualError(message: .raw(\"\(errorText)\"))"
-        case .richError:
-            ", status: .textualError(message: .rich(yourAttributedString))"
+            ", status: .error(message: .raw(\"\(errorText)\"))"
         }
     }
 }
@@ -180,7 +176,7 @@ struct PinCodeInputConfigurationView: View {
                                selection: $configurationModel.statusKind,
                                chips: PinCodeInputStatusKind.chips)
 
-                if configurationModel.statusKind != .error, configurationModel.statusKind != .richError {
+                if configurationModel.statusKind != .error {
                     OUDSChipPicker(title: "app_components_common_textMode_tech",
                                    selection: $configurationModel.textMode,
                                    chips: TextualContentMode.chips)
@@ -188,7 +184,7 @@ struct PinCodeInputConfigurationView: View {
 
                 DesignToolboxEditContentDisclosure {
                     switch configurationModel.statusKind {
-                    case .error, .richError:
+                    case .error:
                         DesignToolboxTextField(text: $configurationModel.errorText, label: "app_components_pinCodeInput_errorDescription_label")
                     default:
                         DesignToolboxTextField(text: $configurationModel.helperText, label: "app_components_common_helperText_tech")
@@ -213,7 +209,7 @@ extension OUDSPinCodeInput.Length: @retroactive CaseIterable, DesignToolboxEnumR
 /// decoupled from the associated message in `OUDSPinCodeInput.Status`.
 
 enum PinCodeInputStatusKind: DesignToolboxEnumLocalizedRepresentable {
-    case enabled, error, richError
+    case enabled, error
 
     var wordingKey: String {
         switch self {
@@ -221,8 +217,6 @@ enum PinCodeInputStatusKind: DesignToolboxEnumLocalizedRepresentable {
             "app_common_enabled_tech"
         case .error:
             "app_components_common_error_tech"
-        case .richError:
-            "app_components_common_richError_tech"
         }
     }
 }

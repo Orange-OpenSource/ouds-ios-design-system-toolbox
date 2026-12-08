@@ -43,7 +43,6 @@ enum NamedColorMode: CaseIterable, CustomStringConvertible {
     case onSurfaceTertiary
     case onSurfaceInverseHigh
     case onSurfaceInverseLow
-    case navigationBar
 
     func toSurfaceColor(from theme: OUDSTheme) -> OUDSColoredSurface.SurfaceColor {
         switch self {
@@ -99,8 +98,6 @@ enum NamedColorMode: CaseIterable, CustomStringConvertible {
             theme.colorModes.onSurfaceInverseHigh
         case .onSurfaceInverseLow:
             theme.colorModes.onSurfaceInverseLow
-        case .navigationBar:
-            theme.colorModes.navigationBar
         }
     }
 
@@ -159,8 +156,6 @@ enum NamedColorMode: CaseIterable, CustomStringConvertible {
             "On Surface Inverse High"
         case .onSurfaceInverseLow:
             "On Surface Inverse Low"
-        case .navigationBar:
-            "Navigation Bar"
         }
     }
 
@@ -218,8 +213,6 @@ enum NamedColorMode: CaseIterable, CustomStringConvertible {
             "onSurfaceInverseHigh"
         case .onSurfaceInverseLow:
             "onSurfaceInverseLow"
-        case .navigationBar:
-            "navigationBar"
         }
     }
 

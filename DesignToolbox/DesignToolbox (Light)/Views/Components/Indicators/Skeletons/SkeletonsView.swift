@@ -26,15 +26,15 @@ struct SkeletonsView: View {
         Group {
             VStack {
                 Text("Circle").font(.headline)
-                OUDSSkeleton(shape: Circle())
+                OUDSSkeleton(securityMargin: false, shape: Circle())
                     .frame(width: 100, height: 30)
 
                 Text("Rectangle").font(.headline)
-                OUDSSkeleton(shape: Rectangle())
+                OUDSSkeleton(securityMargin: false, shape: Rectangle())
                     .frame(width: 100, height: 30)
 
                 Text("Rounded Rectangle").font(.headline)
-                OUDSSkeleton(shape: RoundedRectangle(cornerRadius: 25.0))
+                OUDSSkeleton(securityMargin: false, shape: RoundedRectangle(cornerRadius: 25.0))
                     .frame(width: 100, height: 30)
             }
         }.showSkeleton(isVisible: true, isAnimated: true)
