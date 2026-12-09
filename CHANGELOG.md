@@ -9,7 +9,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Added
 
 - [Library] `action card` component (Orange-OpenSource/ouds-ios#1868)
-- [Library] `card` component (Orange-OpenSource/ouds-ios#553)
+- [Library] `card` component (Orange-OpenSource/ouds-ios#533)
 - [Library] `alert banner` component (Orange-OpenSource/ouds-ios#1665)
 - [DesignToolbox] Change some initial settings of components (Orange-OpenSource/ouds-ios#1906)
 - [DesignToolbox] Tag and inline alert for draft and WIP status of components (Orange-OpenSource/ouds-ios#1850)
