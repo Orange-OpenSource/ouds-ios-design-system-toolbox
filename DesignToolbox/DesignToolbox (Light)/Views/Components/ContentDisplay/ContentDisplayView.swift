@@ -19,6 +19,7 @@ struct ContentDisplayView: View {
         NavigationView {
             List {
                 NavigationLink("Bullet List", destination: BulletListsView())
+                NavigationLink("Cards", destination: CardsView())
             }
         }
     }

@@ -1588,6 +1588,7 @@
 		95DAED0B306EC1E700C61004 /* CategoricalTagConfigurationModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 451DA9F7D4CA61D0A129FE7F /* CategoricalTagConfigurationModel.swift */; };
 		95DAED0C306EC47900C61004 /* CategoricalTagElement.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2E05490E10A52322245B9D90 /* CategoricalTagElement.swift */; };
 		95E348A830AF4A9D00BBDFA3 /* NavigationListItemView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 95E348A730AF4A9D00BBDFA3 /* NavigationListItemView.swift */; };
+		95F3B72B30C9CB4300C33893 /* CardsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 95F3B72A30C9CB4300C33893 /* CardsView.swift */; };
 		95F840D32EB8FAA200CE1FE6 /* OUDSSwiftUI in Frameworks */ = {isa = PBXBuildFile; productRef = 95F840D22EB8FAA200CE1FE6 /* OUDSSwiftUI */; };
 		95FD9E7A306A555600CD830B /* White Label Theme Example.swift in Sources */ = {isa = PBXBuildFile; fileRef = 95FD9E78306A555600CD830B /* White Label Theme Example.swift */; };
 		95FD9E7B306A555600CD830B /* White Label Theme Example.swift in Sources */ = {isa = PBXBuildFile; fileRef = 95FD9E78306A555600CD830B /* White Label Theme Example.swift */; };
@@ -2257,6 +2258,7 @@
 		95D713EB2EB36B0B00EBB7C2 /* View+extensions.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "View+extensions.swift"; sourceTree = "<group>"; };
 		95E348A730AF4A9D00BBDFA3 /* NavigationListItemView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NavigationListItemView.swift; sourceTree = "<group>"; };
 		95EDFD162EC73BB4006DE593 /* Image+extensions.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Image+extensions.swift"; sourceTree = "<group>"; };
+		95F3B72A30C9CB4300C33893 /* CardsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CardsView.swift; sourceTree = "<group>"; };
 		95FD9E78306A555600CD830B /* White Label Theme Example.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "White Label Theme Example.swift"; sourceTree = "<group>"; };
 		98CE5076DA51C0E1BCB32AF0 /* CircularProgressIndicatorElement.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = CircularProgressIndicatorElement.swift; sourceTree = "<group>"; };
 		9995F0D41039283E1AE29FB8 /* OrangeCompactTheme+CircularProgressIndicatorSnapshotsTests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = "OrangeCompactTheme+CircularProgressIndicatorSnapshotsTests.swift"; sourceTree = "<group>"; };
@@ -4079,6 +4081,7 @@
 		957D5EDF2F2BB2660055128A /* ContentDisplay */ = {
 			isa = PBXGroup;
 			children = (
+				95F3B72930C9CB3900C33893 /* Cards */,
 				957D5EE42F2BB2940055128A /* ContentDisplayView.swift */,
 				957D5EE32F2BB28B0055128A /* BulletLists */,
 			);
@@ -4468,6 +4471,14 @@
 				951BE8F03098CD5D00CB7B8C /* AlertBannerView.swift */,
 			);
 			path = Alerts;
+			sourceTree = "<group>";
+		};
+		95F3B72930C9CB3900C33893 /* Cards */ = {
+			isa = PBXGroup;
+			children = (
+				95F3B72A30C9CB4300C33893 /* CardsView.swift */,
+			);
+			path = Cards;
 			sourceTree = "<group>";
 		};
 		95FD9E79306A555600CD830B /* White Label Example */ = {
@@ -7038,6 +7049,7 @@
 				950EA6D32EBDFFA50009414A /* SwitchesOnlyView.swift in Sources */,
 				957D5EE12F2BB27D0055128A /* BulletListsView.swift in Sources */,
 				950EA6D72EBE053B0009414A /* TagsView.swift in Sources */,
+				95F3B72B30C9CB4300C33893 /* CardsView.swift in Sources */,
 				959800702EBCC714007BE0EA /* ComponentsView.swift in Sources */,
 				959390162EC1F268000DBE95 /* TokensView.swift in Sources */,
 				9593900A2EC125C3000DBE95 /* WatchScrollLayoutView.swift in Sources */,
