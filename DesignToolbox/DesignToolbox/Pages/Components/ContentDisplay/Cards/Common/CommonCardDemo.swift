@@ -16,15 +16,16 @@ import OUDSThemesContract
 import OUDSTokensSemantic
 import SwiftUI
 
-struct ComonnCardDemo<Card: View>: View {
+struct CommonCardDemo<Card: View>: View {
 
     // MARK: Properties
 
     @ObservedObject var configurationModel: CommonCardConfigurationModel
     let card: () -> Card
+
     @Environment(\.theme) private var theme
 
-    // MARK: body
+    // MARK: Body
 
     var body: some View {
         if let surfaceColor {
@@ -45,23 +46,7 @@ struct ComonnCardDemo<Card: View>: View {
     }
 
     private var surfaceColor: MultipleColorModeSemanticToken? {
-        let color: MultipleColorModeSemanticToken? = switch configurationModel.elevatedOnBackground {
-        case .primary:
-            theme.colorModes.onBgPrimary
-        case .secondary:
-            theme.colorModes.onBgSecondary
-        case .tertiary:
-            theme.colorModes.onBgTertiary
-        case .inverseLow:
-            theme.colorModes.onBgInverseLow
-        case .inverseHigh:
-            theme.colorModes.onBgInverseHigh
-        case .modalSheet:
-            theme.colorModes.onOverlayModal
-        case .coloredSurface:
-            nil
-        }
-
-        return configurationModel.style == .elevated ? color : nil
+        guard configurationModel.style == .elevated else { return nil }
+        return configurationModel.elevatedOnBackground.surfaceColorMode?.toSurfaceColor(from: theme)
     }
 }

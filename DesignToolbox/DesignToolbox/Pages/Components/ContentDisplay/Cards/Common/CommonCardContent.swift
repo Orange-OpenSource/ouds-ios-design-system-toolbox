@@ -15,36 +15,44 @@ import OUDSSwiftUI
 import SwiftUI
 
 /// Content used by CardDemo and ActionCardDemo
-struct CardContent: View {
+struct CommonCardContent: View {
+
+    static let title = "Card content"
+    static let tagLabel = "New"
+    static let bodyText = "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore"
+    static let actionLabel = "Action"
 
     // MARK: Properties
 
     @StateObject var configurationModel: CommonCardConfigurationModel
+    var buttonAllowsHitTesting = true
+
     @Environment(\.theme) private var theme
 
     // MARK: Body
 
     var body: some View {
-        Group {
-            switch configurationModel.contentExample {
-            case .empty:
-                Rectangle().fill(.clear).frame(height: 124)
+        switch configurationModel.contentExample {
+        case .empty:
+            Rectangle().fill(.clear).frame(height: 124)
 
-            case .useCase:
+        case .useCase:
+            VStack(alignment: .leading, spacing: theme.spaces.fixedNone) {
+                OUDSTag(label: Self.tagLabel, status: .warning(leading: .none), shape: .square)
+                    .accessibilitySortPriority(2)
+
                 VStack(alignment: .leading, spacing: theme.spaces.fixedNone) {
-                    OUDSTag(label: "New", status: .warning(leading: .none), shape: .square)
-
-                    VStack(spacing: 0) {
-                        OUDSHeading(text: "Card content")
-                        OUDSLabel(text: "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore", weight: .moderate)
-                        OUDSButton(text: "Action", appearance: .strong, isFullWidth: true) {}
-                            .padding(.top, theme.spaces.fixedLarge)
-                    }
-                    .gridMargin()
+                    // VoiceOver reads the heading before the tag, even though the tag is visually above it.
+                    OUDSHeading(text: Self.title)
+                        .accessibilitySortPriority(3)
+                    OUDSLabel(text: Self.bodyText, weight: .moderate)
+                        .accessibilitySortPriority(1)
+                    OUDSButton(text: Self.actionLabel, appearance: .strong, isFullWidth: true) {}
+                        .allowsHitTesting(buttonAllowsHitTesting)
+                        .padding(.top, theme.spaces.fixedLarge)
                 }
+                .gridMargin()
             }
         }
-        .accessibilityElement(children: .ignore)
-        .accessibilityLabel(Text("Card content"))
     }
 }

@@ -14,15 +14,20 @@
 import OUDSSwiftUI
 import SwiftUI
 
+// MARK: - Design Toolbox Color Picker
+
 struct DesignToolboxColorPicker<Content: View, SelectedColor: View>: View {
 
-    // MARK: Stored properties
+    // MARK: Properties
 
     let title: String?
     let content: () -> Content
     let selectedColor: () -> SelectedColor
     @State private var isExpanded: Bool = false
+
     @Environment(\.theme) private var theme
+
+    // MARK: Initializer
 
     init(title: String? = nil,
          isExpanded: Bool = false,
@@ -59,10 +64,13 @@ struct DesignToolboxColorPicker<Content: View, SelectedColor: View>: View {
     }
 }
 
+// MARK: Design Toolbox Color Entry
+
 struct DesignToolboxColorEntry<ColorIcon: View>: View {
 
     let colorName: String
     let colorIcon: () -> ColorIcon
+
     @Environment(\.theme) private var theme
 
     var body: some View {

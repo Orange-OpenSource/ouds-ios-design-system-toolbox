@@ -33,7 +33,7 @@ import SwiftUI
 /// - `true`: the sandbox loads `SandboxTestView` for experimentations.
 ///
 /// Flip this flag when you start populating the sandbox with real content.
-let kSandboxContainsThings: Bool = true
+let kSandboxContainsThings: Bool = false
 
 /// Actual sandbox surface, loaded when ``kSandboxContainsThings`` is `true`.
 ///
@@ -44,14 +44,9 @@ let kSandboxContainsThings: Bool = true
 /// Current experiment: a "call history" list built with `OUDSStaticListItem`,
 /// used to try out the new list item API (overline styling, custom trailing views).
 struct SandboxTestView: View {
-    @Environment(\.theme) private var theme
 
     var body: some View {
-        OUDSColoredSurface(color: theme.colorModes.onBgInverseLow) {
-            OUDSCard(style: .elevated(useAlternativeBackground: false, onBackground: .inverseLow)) {
-                Rectangle().fill(.clear).frame(width: 150, height: 150, alignment: .center)
-            }
-        }
+        EmptyView()
     }
 }
 #endif

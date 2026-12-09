@@ -14,7 +14,7 @@
 import OUDSSwiftUI
 import SwiftUI
 
-// MARK: Card page
+// MARK: Card Page
 
 struct CardPage: View {
 
@@ -40,9 +40,11 @@ struct CardDemo: View {
     @StateObject var configurationModel: CardConfigurationModel
 
     var body: some View {
-        ComonnCardDemo(configurationModel: configurationModel) {
+        CommonCardDemo(configurationModel: configurationModel) {
             OUDSCard(style: configurationModel.cardStyle) {
-                CardContent(configurationModel: configurationModel)
+                CommonCardContent(configurationModel: configurationModel)
+                    .accessibilityElement(children: .contain)
+                    .accessibilityHidden(configurationModel.contentExample == .empty)
             }
         }
     }

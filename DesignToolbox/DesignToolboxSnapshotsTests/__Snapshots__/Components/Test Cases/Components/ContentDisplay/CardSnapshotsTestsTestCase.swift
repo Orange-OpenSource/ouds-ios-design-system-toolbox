@@ -28,7 +28,7 @@ open class CardSnapshotsTestsTestCase: XCTestCase {
     private static let gridCellSize = CGSize(width: 280, height: 230)
 
     /// All states available for a card
-    enum CardState: CaseIterable { case enabled, disbled, loading }
+    enum CardState: CaseIterable { case enabled, disabled, loading }
 
     /// This function tests all Card configuration for the given theme and color schemes on a standard surface.
     ///
@@ -140,10 +140,8 @@ open class CardSnapshotsTestsTestCase: XCTestCase {
                         .filled(hasDivider: hasDivider, useDefaultBackground: useDefaultBackground)
                     }
                 }
-
             case .outlined:
                 [.outlined]
-
             case .elevated:
                 [false, true].flatMap { alternativeBackground in
                     OUDSElevatedCardOnBackgroundColor.allCases.map { onBackground in
@@ -183,7 +181,7 @@ open class CardSnapshotsTestsTestCase: XCTestCase {
             components.append("onBg\(onBackground.technicalDescription)")
         }
 
-        model.enabled = state != .disbled
+        model.enabled = state != .disabled
         model.isLoading = state == .loading
         model.progressValue = 0.75
         model.progressVariant = .determinate
@@ -192,7 +190,7 @@ open class CardSnapshotsTestsTestCase: XCTestCase {
         switch state {
         case .enabled:
             break
-        case .disbled:
+        case .disabled:
             components.append("disabled")
         case .loading:
             components.append("loading")

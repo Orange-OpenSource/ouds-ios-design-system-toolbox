@@ -11,38 +11,30 @@
 // Software description: A SwiftUI components library with code examples for Orange Unified Design System
 //
 
-import Combine
 import OUDSComponents
 
-/// The model shared between `CardPageConfiguration` view and `ActionCardPage` views.
-/// Used to overwide the code snipet generation
+/// Generates the code sample for `ActionCardPage`.
 final class ActionCardConfigurationModel: CommonCardConfigurationModel {
-
-    override func updateCode() {
-        code = """
-        OUDSActionCard(\(super.stylePattern)\(loaderPattern)) {
-             // Do some staff
-         } content: {
-             CardContent()
-         }
-         \(disabledPattern)
-         \(skeletonPattern)
-        """
-    }
-
-    deinit {}
-
-    private var progessValuePattern: String {
-        progressVariant == .indeterminate ? "nil" : String(format: "%.2f", progressValue)
-    }
-
-    private var loaderPattern: String {
-        isLoading ? ", loader: .init(progress: \(progessValuePattern))" : ""
-    }
 
     @MainActor
     var loader: OUDSActionCardLoader? {
         let progress: Double? = progressVariant == .determinate ? progressValue : nil
         return isLoading ? OUDSActionCardLoader(progress: progress) : nil
+    }
+
+    deinit {}
+
+    override func updateCode() {
+        code = cardCode(openingLines: [
+            "OUDSActionCard(style: \(stylePattern)\(loaderPattern)) {",
+            "    // Handle the card action.",
+            "} content: { _ in",
+        ])
+    }
+
+    private var loaderPattern: String {
+        guard isLoading else { return "" }
+        let progress = progressVariant == .determinate ? String(progressValue) : "nil"
+        return ", loader: .init(progress: \(progress))"
     }
 }

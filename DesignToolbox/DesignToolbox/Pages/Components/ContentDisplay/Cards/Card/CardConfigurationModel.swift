@@ -11,19 +11,12 @@
 // Software description: A SwiftUI components library with code examples for Orange Unified Design System
 //
 
-/// The model shared between `CardPageConfiguration` view and `ActionCardPage` views.
-/// Used to overwide the code snipet generation
+/// Generates the code sample for `CardPage`.
 final class CardConfigurationModel: CommonCardConfigurationModel {
 
-    override func updateCode() {
-        code = """
-        OUDSCard(\(super.stylePattern)) {
-             CardContent()
-         }
-         \(disabledPattern)
-         \(skeletonPattern)
-        """
-    }
-
     deinit {}
+
+    override func updateCode() {
+        code = cardCode(openingLines: ["OUDSCard(style: \(stylePattern)) {"])
+    }
 }

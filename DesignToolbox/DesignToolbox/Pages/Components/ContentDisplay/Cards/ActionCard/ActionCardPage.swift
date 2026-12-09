@@ -14,7 +14,7 @@
 import OUDSSwiftUI
 import SwiftUI
 
-// MARK: ActionCard page
+// MARK: - Action Card Page
 
 struct ActionCardPage: View {
 
@@ -33,7 +33,7 @@ struct ActionCardPage: View {
     }
 }
 
-// MARK: - ActionCard Demo
+// MARK: - Action Card Demo
 
 struct ActionCardDemo: View {
 
@@ -44,14 +44,43 @@ struct ActionCardDemo: View {
     // MARK: Body
 
     var body: some View {
-        ComonnCardDemo(configurationModel: configurationModel) {
-            OUDSActionCard(style: configurationModel.cardStyle,
-                           loader: configurationModel.loader)
-            {
-                // Do some staff here
-            } content: { _ in
-                CardContent(configurationModel: configurationModel)
-            }
+        CommonCardDemo(configurationModel: configurationModel) {
+            accessibleCard
         }
     }
+
+    @ViewBuilder
+    private var accessibleCard: some View {
+        if configurationModel.contentExample == .useCase, !configurationModel.isLoading, !configurationModel.showSkeleton {
+            // Replace the card's single button in VoiceOver without changing the visual layout.
+            card.accessibilityRepresentation {
+                VStack {
+                    Text(verbatim: CommonCardContent.title)
+                        .accessibilityAddTraits(.isHeader)
+                    Text(verbatim: CommonCardContent.tagLabel)
+                    Text(verbatim: CommonCardContent.bodyText)
+                    Button(action: performCardAction) {
+                        Text(verbatim: CommonCardContent.actionLabel)
+                    }
+                }
+                .accessibilityElement(children: .contain)
+            }
+        } else {
+            card
+        }
+    }
+
+    private var card: some View {
+        OUDSActionCard(style: configurationModel.cardStyle,
+                       loader: configurationModel.loader,
+                       action: performCardAction)
+        { _ in
+            // Taps on the visual CTA belong to the enclosing card, not to the sample button.
+            CommonCardContent(configurationModel: configurationModel, buttonAllowsHitTesting: false)
+                .accessibilityElement(children: .ignore)
+                .accessibilityLabel(Text(verbatim: "Card content"))
+        }
+    }
+
+    private func performCardAction() {}
 }

@@ -39,22 +39,12 @@ struct CardElements: DesignToolboxElement {
 
 struct OudsCardIllustration: View {
 
-    @Environment(\.theme) private var theme
-
-    let cardWidth = 200.0
-    let cardHeight = 60.0
-
     var body: some View {
         VStack {
             OUDSCard(style: .filled()) {
                 Rectangle().fill(.clear)
             }
-            .frame(width: cardWidth, height: cardHeight, alignment: .center)
-
-            OUDSCard(style: .outlined) {
-                Rectangle().fill(.clear)
-            }
-            .frame(width: cardWidth, height: cardHeight, alignment: .center)
+            .frame(width: 200.0, height: 60.0, alignment: .center)
         }
     }
 }

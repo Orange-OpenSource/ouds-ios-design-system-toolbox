@@ -14,7 +14,7 @@
 import OUDSSwiftUI
 import SwiftUI
 
-// MARK: - ActionCard Element
+// MARK: - Action Card Element
 
 struct ActionCardElement: DesignToolboxElement {
     let name: String
