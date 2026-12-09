@@ -8,6 +8,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- [DesignToolbox] GitHub Actions `github/codeql-action/upload-sarif` action from v4.39.3 to v4.39.6
 - [DesignToolbox] GitHub Actions `ossf/scorecard-action` action from v2.5.0 to v2.6.0
 - [DesignToolbox] GitHub Actions `ruby/setup-ruby` action from v1.338.0 to v1.349.0
 - [DesignToolbox] GitHub Actions `actions/dependency-review-action` from v5.0.0 to v5.0.1
