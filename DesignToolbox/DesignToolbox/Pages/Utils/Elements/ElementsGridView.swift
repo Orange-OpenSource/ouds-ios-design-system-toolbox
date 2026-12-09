@@ -14,7 +14,7 @@
 import OUDSSwiftUI
 import SwiftUI
 
-/// A single-column lazy grid that renders a list of `DesignToolboxElement` items as `Card` views.
+/// A single-column lazy grid that renders a list of `DesignToolboxElement` items as `OUDSActionCard` views.
 ///
 /// Used by both `DesignToolboxElementsPage` (Tokens / Components tabs) and `SearchPage`
 /// so the grid layout is defined in one place only.
@@ -31,35 +31,57 @@ struct ElementsGridView: View {
     @AccessibilityFocusState private var requestFocus: AccessibilityFocusable?
     @Environment(\.theme) private var theme
 
-    // MARK: - macOS selection binding
+    // MARK: - Navigation
 
-    #if !os(iOS) && !os(tvOS)
-    /// On macOS there is no `NavigationLink`; tapping a card updates this binding
-    /// so the parent `NavigationSplitView` can display the detail pane.
+    #if os(iOS) || os(tvOS)
+    @State private var selectedElement: DesignToolboxElement?
+
+    private var isShowingDetail: Binding<Bool> {
+        Binding(get: { selectedElement != nil }, set: { isPresented in
+            if !isPresented {
+                selectedElement = nil
+            }
+        })
+    }
+    #else
+    /// On macOS, selection updates the parent `NavigationSplitView` detail pane.
     var onSelect: ((DesignToolboxElement) -> Void)?
     #endif
 
     // MARK: - Body
 
     var body: some View {
+        #if os(iOS) || os(tvOS)
+        if #available(iOS 16, tvOS 16, *) {
+            grid.navigationDestination(isPresented: isShowingDetail) {
+                selectedElement?.pageDescription
+            }
+        } else {
+            // OUDSNavigationStack uses NavigationView on iOS 15.
+            grid.background {
+                NavigationLink(isActive: isShowingDetail) {
+                    selectedElement?.pageDescription
+                } label: {
+                    EmptyView()
+                }
+                .hidden()
+                .accessibilityHidden(true)
+            }
+        }
+        #else
+        grid
+        #endif
+    }
+
+    // MARK: - Private
+
+    private var grid: some View {
         LazyVGrid(
             columns: [GridItem(.flexible(), alignment: .topLeading)],
             spacing: theme.spaces.fixedMedium)
         {
             ForEach(elements, id: \.id) { element in
-                #if os(iOS) || os(tvOS)
-                NavigationLink {
-                    element.pageDescription
-                } label: {
-                    cardView(for: element)
-                }
-                #else // macOS
-                Button {
-                    onSelect?(element)
-                } label: {
-                    cardView(for: element)
-                }
-                #endif
+                cardView(for: element)
             }
         }
         .gridMargin(.horizontal)
@@ -71,14 +93,25 @@ struct ElementsGridView: View {
         #endif
     }
 
-    // MARK: - Private
-
     @ViewBuilder private func cardView(for element: DesignToolboxElement) -> some View {
-        let card = Card(
-            title: LocalizedStringKey(element.name),
-            illustration: element.illustration,
-            status: element.status)
-            .accessibilityFocused($requestFocus, equals: .some(id: element.id))
+        let card = OUDSActionCard(style: .elevated(onBackground: .primary)) {
+            #if os(iOS) || os(tvOS)
+            selectedElement = element
+            #else
+            onSelect?(element)
+            #endif
+        } content: { _ in
+            VStack(alignment: .leading, spacing: theme.spaces.fixedNone) {
+                CardIllustration(illustration: element.illustration, status: element.status)
+                OUDSHeading(LocalizedStringKey(element.name), size: .medium)
+                    .multilineTextAlignment(.leading)
+                    .padding(theme.spaces.fixedMedium)
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                    .foregroundStyle(theme.colors.contentDefault)
+            }
+        }
+        .accessibilityHint(element.status.accessibilityKey?.localized() ?? "")
+        .accessibilityFocused($requestFocus, equals: .some(id: element.id))
         if let firstElementID = elements.first?.id {
             card.requestAccessibleFocus(_requestFocus, for: .some(id: firstElementID))
         } else {
