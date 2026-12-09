@@ -395,7 +395,9 @@ platform :ios do
 
         # Beta app must point to OUDS iOS develop branch
         if check_package_version_for_beta_app
-            build_distribution(type: BuildType::BETA, detailSymbol: params[:commitHash])
+            built = build_distribution(type: BuildType::BETA, detailSymbol: params[:commitHash])
+            next unless built
+
             if params[:upload].to_s.downcase == "true"
                 upload_distribution(type: BuildType::BETA, detailSymbol: params[:commitHash])
             else
@@ -469,8 +471,11 @@ platform :ios do
             else
                 puts "ℹ️ Nothing new to build today, a CI tag for commit '#{detailSymbol}' already exists"
                 publish_mattermost_notification("⚙️ 🤔 Nothing new to build today, a CI tag for commit '#{detailSymbol}' already exists")
+                next false
             end
         end
+
+        true
     end
 
     desc "Upload an alpha or beta build to TestFlight and notify GitHub issues"
