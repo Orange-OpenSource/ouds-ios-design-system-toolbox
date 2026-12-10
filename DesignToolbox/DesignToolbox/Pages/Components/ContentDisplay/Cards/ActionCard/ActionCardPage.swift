@@ -75,10 +75,9 @@ struct ActionCardDemo: View {
                        loader: configurationModel.loader,
                        action: performCardAction)
         { _ in
-            // Taps on the visual CTA belong to the enclosing card, not to the sample button.
-            CommonCardContent(configurationModel: configurationModel, buttonAllowsHitTesting: false)
+            CommonCardContent(configurationModel: configurationModel)
                 .accessibilityElement(children: .ignore)
-                .accessibilityLabel(Text(verbatim: "Card content"))
+                .accessibilityLabel(Text(verbatim: CommonCardContent.title))
         }
     }
 

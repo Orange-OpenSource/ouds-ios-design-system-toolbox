@@ -25,8 +25,6 @@ struct CommonCardContent: View {
     // MARK: Properties
 
     @StateObject var configurationModel: CommonCardConfigurationModel
-    var buttonAllowsHitTesting = true
-
     @Environment(\.theme) private var theme
 
     // MARK: Body
@@ -38,7 +36,7 @@ struct CommonCardContent: View {
 
         case .useCase:
             VStack(alignment: .leading, spacing: theme.spaces.fixedNone) {
-                OUDSTag(label: Self.tagLabel, status: .warning(leading: .none), shape: .square)
+                OUDSTag(label: Self.tagLabel, status: .warning(leading: .none), appearance: .emphasized, shape: .square)
                     .accessibilitySortPriority(2)
 
                 VStack(alignment: .leading, spacing: theme.spaces.fixedNone) {
@@ -48,7 +46,6 @@ struct CommonCardContent: View {
                     OUDSLabel(text: Self.bodyText, weight: .moderate)
                         .accessibilitySortPriority(1)
                     OUDSButton(text: Self.actionLabel, appearance: .strong, isFullWidth: true) {}
-                        .allowsHitTesting(buttonAllowsHitTesting)
                         .padding(.top, theme.spaces.fixedLarge)
                 }
                 .gridMargin()
