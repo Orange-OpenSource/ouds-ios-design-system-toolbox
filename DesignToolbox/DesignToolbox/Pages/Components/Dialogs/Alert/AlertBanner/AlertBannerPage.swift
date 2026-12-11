@@ -42,17 +42,17 @@ struct AlertBannerDemo: View {
     @Environment(\.theme) private var theme
 
     var body: some View {
-        switch configurationModel.layout {
+        switch configurationModel.horizontalAlignment {
         case .center:
             OUDSAlertBanner(layout: .center(label: configurationModel.labelContent,
                                             status: configurationModel.status(from: theme),
-                                            action: configurationModel.centerLayoutAction))
+                                            action: configurationModel.centerAction))
         case .start:
             OUDSAlertBanner(layout: .start(label: configurationModel.labelContent,
                                            status: configurationModel.status(from: theme),
                                            description: configurationModel.descriptionContent,
-                                           actionLink: configurationModel.startLayoutActionLink,
-                                           alignment: configurationModel.containersAlignment,
+                                           actionLink: configurationModel.startActionLink,
+                                           alignment: configurationModel.verticalAlignment,
                                            onClose: configurationModel.onClose))
         }
     }

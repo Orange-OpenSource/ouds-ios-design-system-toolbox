@@ -18,6 +18,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- [DesignToolbox] Update the `alert banner` configuration labels and use the renamed alignment types (Orange-OpenSource/ouds-ios#1929)
 - [DesignToolbox] Display available surface colors for `progress indicator`, `button` and `link` pages
 - [DesignToolbox] Display of `progress indicators` in `colored background` page
 - [Library] Embed tokens library v2.9 (Orange-OpenSource/ouds-ios#1870)

@@ -1379,6 +1379,31 @@
         }
       }
     },
+    "app_components_alert_alertBanner_horizontalAlignment_tech" : {
+      "comment" : "Component - Alert Banner",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Horizontal alignment"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Horizontal alignment"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Horizontal alignment"
+          }
+        }
+      },
+      "shouldTranslate" : false
+    },
     "app_components_alert_alertBanner_tech" : {
       "comment" : "Component - Alert Banner",
       "extractionState" : "manual",
@@ -1399,6 +1424,31 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Alert banner"
+          }
+        }
+      },
+      "shouldTranslate" : false
+    },
+    "app_components_alert_alertBanner_verticalAlignment_tech" : {
+      "comment" : "Component - Alert Banner",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vertical alignment"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vertical alignment"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vertical alignment"
           }
         }
       },

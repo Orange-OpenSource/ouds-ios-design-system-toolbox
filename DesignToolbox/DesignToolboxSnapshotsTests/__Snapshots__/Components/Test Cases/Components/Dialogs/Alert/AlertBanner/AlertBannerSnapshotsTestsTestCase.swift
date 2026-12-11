@@ -65,16 +65,16 @@ open class AlertBannerSnapshotsTestsTestCase: XCTestCase {
 
     /// Builds the grid cell for a given `layout` variant.
     @MainActor private func layoutCell(
-        layout: AlertBannerConfigurationModel.Layout,
+        layout: AlertBannerConfigurationModel.HorizontalAlignment,
         theme: OUDSTheme,
         status: AlertStatus,
-        alignemnt: OUDSAlertBanner.Alignment?) -> SnapshotGridCell<AnyView>
+        alignemnt: OUDSAlertBanner.VerticalAlignment?) -> SnapshotGridCell<AnyView>
     {
         let model = AlertBannerConfigurationModel()
-        model.layout = layout
+        model.horizontalAlignment = layout
         model.status = status
         model.descriptionText = "Here is a long description that need two lines to be displayed"
-        model.containersAlignment = alignemnt ?? .center
+        model.verticalAlignment = alignemnt ?? .center
         model.actionPosition = .topTrailing
         model.hasActionLink = alignemnt != nil
         model.closeButton = true
@@ -101,11 +101,11 @@ open class AlertBannerSnapshotsTestsTestCase: XCTestCase {
         theme: OUDSTheme,
         interfaceStyle: UIUserInterfaceStyle,
         status: AlertStatus,
-        layout: AlertBannerConfigurationModel.Layout)
+        layout: AlertBannerConfigurationModel.HorizontalAlignment)
     {
         // Alignment set to nil means no action link
         // Filter .center alignment for .center layout (because always on top)
-        let actionAlignemnt: [OUDSAlertBanner.Alignment?] = [nil, .center, .top].filter {
+        let actionAlignemnt: [OUDSAlertBanner.VerticalAlignment?] = [nil, .center, .top].filter {
             !(layout == .center && $0 == .center)
         }
 

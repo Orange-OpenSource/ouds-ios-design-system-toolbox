@@ -19,13 +19,13 @@ import SwiftUI
 /// The model shared between `AlertBannerConfigurationView` view and `AlertBannerDemo` view.
 final class AlertBannerConfigurationModel: AlertConfigurationModel {
 
-    enum Layout: CaseIterable, DesignToolboxEnumRepresentable {
+    enum HorizontalAlignment: CaseIterable, DesignToolboxEnumRepresentable {
         case center, start
     }
 
     // MARK: Published properties
 
-    @Published var layout: Layout {
+    @Published var horizontalAlignment: HorizontalAlignment {
         didSet { updateCode() }
     }
 
@@ -49,7 +49,7 @@ final class AlertBannerConfigurationModel: AlertConfigurationModel {
         didSet { updateCode() }
     }
 
-    @Published var containersAlignment: OUDSAlertBanner.Alignment {
+    @Published var verticalAlignment: OUDSAlertBanner.VerticalAlignment {
         didSet { updateCode() }
     }
 
@@ -80,11 +80,11 @@ final class AlertBannerConfigurationModel: AlertConfigurationModel {
     // MARK: Initializer
 
     override init() {
-        layout = .start
+        horizontalAlignment = .start
 
         actionPosition = .topTrailing
         closeButton = false
-        containersAlignment = .center
+        verticalAlignment = .center
 
         descriptionText = ""
         textMode = .raw
@@ -105,11 +105,11 @@ final class AlertBannerConfigurationModel: AlertConfigurationModel {
 
     // MARK: Component Configuration
 
-    var centerLayoutAction: (label: String, onClick: () -> Void)? {
+    var centerAction: (label: String, onClick: () -> Void)? {
         hasActionLink ? (label: actionLinkText, onClick: {}) : nil
     }
 
-    var startLayoutActionLink: OUDSAlertBanner.ActionLink? {
+    var startActionLink: OUDSAlertBanner.ActionLink? {
         hasActionLink ? .init(text: actionLinkText, position: actionPosition, action: {}) : nil
     }
 
@@ -137,42 +137,60 @@ final class AlertBannerConfigurationModel: AlertConfigurationModel {
 
     // MARK: Component Code snippet
 
+    private func textualContentPattern(for value: String) -> String {
+        let literal = String(reflecting: value)
+        switch textMode {
+        case .raw:
+            return ".raw(\(literal))"
+        case .rich:
+            return ".rich((try? AttributedString(markdown: \(literal))) ?? AttributedString(\"Supposed to be valid Markdown\"))"
+        }
+    }
+
+    private var bannerStatusPattern: String {
+        if iconPattern.isEmpty, status == .neutral || status == .accent {
+            return "\(statusPattern)()"
+        }
+        return statusPattern
+    }
+
     private var descriptionPattern: String {
         if descriptionText.isEmpty {
             return ""
         }
 
-        return ", description: \(textMode.technicalDescription)(\"\(descriptionText)\")"
+        return ", description: \(textualContentPattern(for: descriptionText))"
     }
 
     private var actionLinkPattern: String {
-        hasActionLink ? ", actionLink: .init(text: \"Action\", position: \(actionPosition.technicalDescription), action: {})" : ""
+        hasActionLink ? ", actionLink: .init(text: \(String(reflecting: actionLinkText)), position: \(actionPosition.technicalDescription), action: {})" : ""
     }
 
-    private var centerLayoutActionPattern: String {
-        hasActionLink ? "(label: \"Action\", onClick: {})" : "nil"
+    private var centerActionPattern: String {
+        hasActionLink ? ", action: (label: \(String(reflecting: actionLinkText)), onClick: {})" : ""
     }
 
     private var onClosePattern: String {
         closeButton ? ", onClose: {}" : ""
     }
 
-    private var alignmentPattern: String {
-        ", alignment: \(containersAlignment.technicalDescription)"
+    private var verticalAlignmentPattern: String {
+        ", alignment: \(verticalAlignment.technicalDescription)"
     }
 
     override func updateCode() {
-        switch layout {
+        let labelAndStatus = "label: \(textualContentPattern(for: text))\(bannerStatusPattern)"
+        switch horizontalAlignment {
         case .center:
             code =
                 """
-                OUDSAlertBanner(label: \"\(text)\"\(statusPattern), action: \(centerLayoutActionPattern))
+                OUDSAlertBanner(layout: .center(\(labelAndStatus)\(centerActionPattern)))
                 """
 
         case .start:
             code =
                 """
-                OUDSAlertBanner(label: \(textMode.technicalDescription)(\"\(text)\")\(statusPattern)\(descriptionPattern)\(actionLinkPattern)\(alignmentPattern)\(onClosePattern))
+                OUDSAlertBanner(layout: .start(\(labelAndStatus)\(descriptionPattern)\(actionLinkPattern)\(verticalAlignmentPattern)\(onClosePattern)))
                 """
         }
     }
@@ -189,11 +207,26 @@ struct AlertBannerConfigurationView: View {
     var body: some View {
         VStack(alignment: .leading, spacing: theme.spaces.fixedMedium) {
             VStack(alignment: .leading, spacing: theme.spaces.fixedNone) {
-                OUDSChipPicker(title: "app_components_common_layout_tech",
-                               selection: $configurationModel.layout,
-                               chips: AlertBannerConfigurationModel.Layout.chips)
+                OUDSChipPicker(title: "app_components_alert_alertBanner_horizontalAlignment_tech",
+                               selection: $configurationModel.horizontalAlignment,
+                               chips: AlertBannerConfigurationModel.HorizontalAlignment.chips)
 
-                Divider().horizontal()
+                if configurationModel.horizontalAlignment == .start {
+                    OUDSChipPicker(title: "app_components_alert_actionLinkPosition_tech",
+                                   selection: $configurationModel.actionPosition,
+                                   chips: OUDSAlertBanner.ActionLink.Position.chips)
+                        .disabled(!configurationModel.hasActionLink)
+
+                    OUDSSwitchItem("app_components_common_closeButton_tech", isOn: $configurationModel.closeButton)
+
+                    OUDSChipPicker(title: "app_components_alert_alertBanner_verticalAlignment_tech",
+                                   selection: $configurationModel.verticalAlignment,
+                                   chips: OUDSAlertBanner.VerticalAlignment.chips)
+
+                    OUDSChipPicker(title: "app_components_common_textMode_tech",
+                                   selection: $configurationModel.textMode,
+                                   chips: TextualContentMode.chips)
+                }
 
                 OUDSChipPicker(title: "app_components_common_status_tech",
                                selection: $configurationModel.status,
@@ -208,29 +241,12 @@ struct AlertBannerConfigurationView: View {
                     .disabled(!configurationModel.enableFlipIcon)
 
                 OUDSSwitchItem("app_components_alert_actionLink_tech", isOn: $configurationModel.hasActionLink)
-
-                if configurationModel.layout == .start {
-                    OUDSChipPicker(title: "app_components_alert_actionLinkPosition_tech",
-                                   selection: $configurationModel.actionPosition,
-                                   chips: OUDSAlertBanner.ActionLink.Position.chips)
-                        .disabled(!configurationModel.hasActionLink)
-
-                    OUDSSwitchItem("app_components_common_closeButton_tech", isOn: $configurationModel.closeButton)
-
-                    OUDSChipPicker(title: "app_components_common_contentAlignment_tech".localized(),
-                                   selection: $configurationModel.containersAlignment,
-                                   chips: OUDSAlertBanner.Alignment.chips)
-
-                    OUDSChipPicker(title: "app_components_common_textMode_tech",
-                                   selection: $configurationModel.textMode,
-                                   chips: TextualContentMode.chips)
-                }
             }
 
             DesignToolboxEditContentDisclosure {
                 DesignToolboxTextField(text: $configurationModel.text, label: "app_components_common_label_tech")
 
-                if configurationModel.layout == .start {
+                if configurationModel.horizontalAlignment == .start {
                     DesignToolboxTextField(text: $configurationModel.descriptionText, label: "app_components_common_description_tech")
                 }
 
@@ -248,6 +264,6 @@ extension OUDSAlertBanner.ActionLink.Position: @retroactive CaseIterable, Design
     public static let allCases: [OUDSAlertBanner.ActionLink.Position] = [.bottom, .topTrailing]
 }
 
-extension OUDSAlertBanner.Alignment: @retroactive CaseIterable, DesignToolboxEnumRepresentable {
-    public static let allCases: [OUDSAlertBanner.Alignment] = [.center, .top]
+extension OUDSAlertBanner.VerticalAlignment: @retroactive CaseIterable, DesignToolboxEnumRepresentable {
+    public static let allCases: [OUDSAlertBanner.VerticalAlignment] = [.center, .top]
 }
