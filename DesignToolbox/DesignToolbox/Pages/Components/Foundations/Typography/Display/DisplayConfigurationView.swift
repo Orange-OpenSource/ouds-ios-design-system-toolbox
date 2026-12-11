@@ -25,6 +25,10 @@ final class DisplayConfigurationModel: ComponentConfiguration {
         didSet { updateCode() }
     }
 
+    @Published var isEnabled = true {
+        didSet { updateCode() }
+    }
+
     @Published var size: OUDSDisplay.Size {
         didSet { updateCode() }
     }
@@ -45,9 +49,13 @@ final class DisplayConfigurationModel: ComponentConfiguration {
         "size: \(size.technicalDescription)"
     }
 
+    private var isEnabledPattern: String {
+        isEnabled ? "" : ".disabled(true)"
+    }
+
     override func updateCode() {
         code = """
-        OUDSDisplay(text: "\(text)", \(sizePattern))
+        OUDSDisplay(text: "\(text)", \(sizePattern))\(isEnabledPattern)
         """
     }
 }
@@ -66,6 +74,8 @@ struct DisplayConfigurationView: View {
     var body: some View {
         VStack(alignment: .leading, spacing: theme.spaces.fixedMedium) {
             VStack(alignment: .leading, spacing: theme.spaces.fixedNone) {
+                OUDSSwitchItem("app_common_enabled_tech", isOn: $configurationModel.isEnabled)
+
                 OUDSChipPicker(title: "app_components_common_size_tech",
                                selection: $configurationModel.size,
                                chips: OUDSDisplay.Size.chips)

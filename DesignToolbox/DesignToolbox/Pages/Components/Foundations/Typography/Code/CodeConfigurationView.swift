@@ -18,13 +18,16 @@ import SwiftUI
 
 /// The model shared between `CodePage` and `CodeConfigurationView` views.
 ///
-/// `OUDSCode` only defines a single (medium) typography style, so the only configurable
-/// parameter here is the text content itself.
+/// `OUDSCode` only defines a single (medium) typography style.
 final class CodeConfigurationModel: ComponentConfiguration {
 
     // MARK: Published properties
 
     @Published var text: String {
+        didSet { updateCode() }
+    }
+
+    @Published var isEnabled = true {
         didSet { updateCode() }
     }
 
@@ -39,9 +42,13 @@ final class CodeConfigurationModel: ComponentConfiguration {
 
     // MARK: Component Configuration
 
+    private var isEnabledPattern: String {
+        isEnabled ? "" : ".disabled(true)"
+    }
+
     override func updateCode() {
         code = """
-        OUDSCode(text: "\(text)")
+        OUDSCode(text: "\(text)")\(isEnabledPattern)
         """
     }
 }
@@ -59,6 +66,8 @@ struct CodeConfigurationView: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: theme.spaces.fixedMedium) {
+            OUDSSwitchItem("app_common_enabled_tech", isOn: $configurationModel.isEnabled)
+
             DesignToolboxEditContentDisclosure {
                 DesignToolboxTextField(text: $configurationModel.text, label: "app_components_common_label_tech")
             }

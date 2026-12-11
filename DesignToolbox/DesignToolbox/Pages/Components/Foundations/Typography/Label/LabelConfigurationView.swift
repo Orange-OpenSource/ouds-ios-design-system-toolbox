@@ -25,6 +25,10 @@ final class LabelConfigurationModel: ComponentConfiguration {
         didSet { updateCode() }
     }
 
+    @Published var isEnabled = true {
+        didSet { updateCode() }
+    }
+
     @Published var size: OUDSLabel.Size {
         didSet { updateCode() }
     }
@@ -54,9 +58,13 @@ final class LabelConfigurationModel: ComponentConfiguration {
         "weight: \(weight.technicalDescription)"
     }
 
+    private var isEnabledPattern: String {
+        isEnabled ? "" : ".disabled(true)"
+    }
+
     override func updateCode() {
         code = """
-        OUDSLabel(text: "\(text)", \(sizePattern), \(weightPattern))
+        OUDSLabel(text: "\(text)", \(sizePattern), \(weightPattern))\(isEnabledPattern)
         """
     }
 }
@@ -75,6 +83,8 @@ struct LabelConfigurationView: View {
     var body: some View {
         VStack(alignment: .leading, spacing: theme.spaces.fixedMedium) {
             VStack(alignment: .leading, spacing: theme.spaces.fixedNone) {
+                OUDSSwitchItem("app_common_enabled_tech", isOn: $configurationModel.isEnabled)
+
                 OUDSChipPicker(title: "app_components_common_size_tech",
                                selection: $configurationModel.size,
                                chips: OUDSLabel.Size.chips)

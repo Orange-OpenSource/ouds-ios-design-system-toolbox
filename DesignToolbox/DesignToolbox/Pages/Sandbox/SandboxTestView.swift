@@ -15,17 +15,17 @@
 import OUDSSwiftUI
 import SwiftUI
 
-/// Flags and constants used by the DEBUG-only sandbox mode.
-///
-/// The sandbox is a debug playground surfaced as a dedicated tab at the very
-/// first position of the tab bar. It is only compiled and displayed in `DEBUG`
-/// builds and is gated at runtime by a user preference toggled from the About
-/// page (see ``SandboxUserDefaultsKeys/sandboxEnabled``).
-///
-/// When ``kSandboxContainsThings`` is `false`, the sandbox tab displays a
-/// placeholder view. When set to `true`, the sandbox tab loads
-/// `SandboxTestView`, which is the surface intended to be pimped with
-/// experimentations and debug helpers.
+// Flags and constants used by the DEBUG-only sandbox mode.
+//
+// The sandbox is a debug playground surfaced as a dedicated tab at the very
+// first position of the tab bar. It is only compiled and displayed in `DEBUG`
+// builds and is gated at runtime by a user preference toggled from the About
+// page (see ``SandboxUserDefaultsKeys/sandboxEnabled``).
+//
+// When ``kSandboxContainsThings`` is `false`, the sandbox tab displays a
+// placeholder view. When set to `true`, the sandbox tab loads
+// `SandboxTestView`, which is the surface intended to be pimped with
+// experimentations and debug helpers.
 
 /// Toggle indicating whether the sandbox tab has actual content to display.
 ///
