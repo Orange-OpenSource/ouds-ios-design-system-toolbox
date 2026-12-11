@@ -36,6 +36,10 @@ struct ContentView: View {
     @AppStorage("colorSchemeMode") private var mode: String = ColorSchemeMode.auto.rawValue
     @StateObject private var themeProvider = ThemeProvider()
 
+    #if DEBUG
+    @AppStorage(DebugUserDefaultsKeys.highlightOUDSComponents) private var highlightOUDSComponents = false
+    #endif
+
     #if os(iOS)
     @StateObject private var appStoreUpdateViewModel = AppStoreUpdateViewModel()
     #endif
@@ -57,6 +61,9 @@ struct ContentView: View {
     var body: some View {
         OUDSThemeableView(theme: themeProvider.currentTheme) {
             MainView().environmentObject(themeProvider)
+            #if DEBUG
+                .debugOUDSComponents(highlightOUDSComponents)
+            #endif
         }
         .preferredColorScheme(colorScheme)
         #if os(iOS)
@@ -84,3 +91,9 @@ struct ContentView: View {
         #endif
     }
 }
+
+#if DEBUG
+enum DebugUserDefaultsKeys {
+    static let highlightOUDSComponents = "highlightOUDSComponents"
+}
+#endif

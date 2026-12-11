@@ -339,20 +339,25 @@ private struct AboutDebugSection: View {
 
     /// Also observed by MainView to conditionally insert the sandbox tab.
     @AppStorage(SandboxUserDefaultsKeys.sandboxEnabled) private var sandboxEnabled: Bool = false
+    @AppStorage(DebugUserDefaultsKeys.highlightOUDSComponents) private var highlightOUDSComponents = false
 
+    // swiftlint:disable accessibility_label_for_image
     var body: some View {
         Section(header: OUDSHeading("app_about_debug_title", hasMarker: true)) {
-            // swiftlint:disable accessibility_label_for_image
             OUDSSwitchItem("app_about_sandbox_label",
                            isOn: $sandboxEnabled,
                            description: "app_about_sandbox_description".localized(),
-                           image: .init(asset: Image(systemName: "hammer")))
-            // swiftlint:enable accessibility_label_for_image
+                           image: .init(asset: Image(systemName: "hammer.fill")))
+            OUDSSwitchItem("app_about_debug_title",
+                           isOn: $highlightOUDSComponents,
+                           description: "app_about_debug_highlightOUDSComponents_label",
+                           image: .init(asset: Image(systemName: "paintbrush.fill")))
             OUDSButton("app_about_debug_clearCache_label", appearance: .negative) {
                 OUDSAsyncImageCache.shared.clearCache()
             }
         }
     }
+    // swiftlint:enable accessibility_label_for_image
 }
 #endif
 
