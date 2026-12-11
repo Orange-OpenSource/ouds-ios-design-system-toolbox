@@ -27,6 +27,7 @@ struct BodyPage: View {
     var body: some View {
         ComponentConfigurationView(configuration: configurationModel) {
             BodyDemo(configurationModel: configurationModel)
+                .disabled(!configurationModel.isEnabled)
         } configurationView: {
             BodyConfigurationView(configurationModel: configurationModel)
         }

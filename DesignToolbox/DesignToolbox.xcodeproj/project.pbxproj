@@ -7956,7 +7956,7 @@
 			isa = XCRemoteSwiftPackageReference;
 			repositoryURL = "https://github.com/Orange-OpenSource/ouds-ios";
 			requirement = {
-				branch = "533-in-library-add-content-card-component";
+				branch = develop;
 				kind = branch;
 			};
 		};

@@ -45,39 +45,15 @@ struct ActionCardDemo: View {
 
     var body: some View {
         CommonCardDemo(configurationModel: configurationModel) {
-            accessibleCard
-        }
-    }
-
-    @ViewBuilder
-    private var accessibleCard: some View {
-        if configurationModel.contentExample == .useCase, !configurationModel.isLoading, !configurationModel.showSkeleton {
-            // Replace the card's single button in VoiceOver without changing the visual layout.
-            card.accessibilityRepresentation {
-                VStack {
-                    Text(verbatim: CommonCardContent.title)
-                        .accessibilityAddTraits(.isHeader)
-                    Text(verbatim: CommonCardContent.tagLabel)
-                    Text(verbatim: CommonCardContent.bodyText)
-                    Button(action: performCardAction) {
-                        Text(verbatim: CommonCardContent.actionLabel)
-                    }
-                }
-                .accessibilityElement(children: .contain)
+            OUDSActionCard(style: configurationModel.cardStyle,
+                           loader: configurationModel.loader,
+                           action: performCardAction)
+            { _ in
+                CommonCardContent(configurationModel: configurationModel)
+                    .accessibilityElement(children: .ignore)
+                    .accessibilityLabel(Text(verbatim:
+                        "\(CommonCardContent.title), \(CommonCardContent.tagLabel), \(CommonCardContent.bodyText), \(CommonCardContent.actionLabel)"))
             }
-        } else {
-            card
-        }
-    }
-
-    private var card: some View {
-        OUDSActionCard(style: configurationModel.cardStyle,
-                       loader: configurationModel.loader,
-                       action: performCardAction)
-        { _ in
-            CommonCardContent(configurationModel: configurationModel)
-                .accessibilityElement(children: .ignore)
-                .accessibilityLabel(Text(verbatim: CommonCardContent.title))
         }
     }
 

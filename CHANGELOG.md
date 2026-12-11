@@ -8,6 +8,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- [DesignToolbox] Toggle to enable or disable `typography` components
 - [Library] `action card` component (Orange-OpenSource/ouds-ios#1868)
 - [Library] `card` component (Orange-OpenSource/ouds-ios#533)
 - [Library] `alert banner` component (Orange-OpenSource/ouds-ios#1665)
@@ -24,6 +25,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- [Library] Change color of `typography` components if disabled or enabled
 - [Library] Fix layout of disabled `Button` with strong appearance when on `OUDSColoredSurface` (Orange-OpenSource/ouds-ios#1914)
 
 ## [3.3.0](https://github.com/Orange-OpenSource/ouds-ios/compare/3.2.0...3.3.0) - 2026-11-13
