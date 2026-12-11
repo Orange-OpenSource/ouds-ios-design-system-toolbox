@@ -170,6 +170,30 @@
         }
       }
     },
+    "app_about_debug_highlightOUDSComponents_label" : {
+      "comment" : "About screen - Debug - Highlight OUDS components",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "تمييز مكوّنات OUDS"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Highlight OUDS components if possible"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Surligner les composants OUDS quand c’est possible"
+          }
+        }
+      }
+    },
     "app_about_debug_title" : {
       "comment" : "About screen",
       "extractionState" : "manual",

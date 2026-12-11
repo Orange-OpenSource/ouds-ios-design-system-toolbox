@@ -103,9 +103,7 @@ struct AboutPage: View {
                                 AboutSection("app_about_links_title", coloredText: "utiles") {
                                     linksView
                                 }
-                                #if DEBUG
                                 AboutDebugSection()
-                                #endif
                             }
                             .scrollContentBackground(.hidden)
                             .background(theme.colors.bgPrimary)
@@ -186,9 +184,7 @@ struct AboutPage: View {
                 appSettingsView
                 #endif
             }
-            #if DEBUG
             AboutDebugSection()
-            #endif
         }
         .oudsScreenTitle("app_bottomBar_about_label")
     }
@@ -332,29 +328,36 @@ private struct AboutTechnicalDetails: View {
     }
 }
 
-#if DEBUG
 // MARK: - About Debug Section View
 
 private struct AboutDebugSection: View {
 
+    #if DEBUG
     /// Also observed by MainView to conditionally insert the sandbox tab.
     @AppStorage(SandboxUserDefaultsKeys.sandboxEnabled) private var sandboxEnabled: Bool = false
+    #endif
+    @AppStorage(DebugUserDefaultsKeys.highlightOUDSComponents) private var highlightOUDSComponents = false
 
+    // swiftlint:disable accessibility_label_for_image
     var body: some View {
         Section(header: OUDSHeading("app_about_debug_title", hasMarker: true)) {
-            // swiftlint:disable accessibility_label_for_image
+            OUDSSwitchItem("app_about_debug_title",
+                           isOn: $highlightOUDSComponents,
+                           description: "app_about_debug_highlightOUDSComponents_label",
+                           image: .init(asset: Image(systemName: "paintbrush.fill")))
+            #if DEBUG
             OUDSSwitchItem("app_about_sandbox_label",
                            isOn: $sandboxEnabled,
                            description: "app_about_sandbox_description".localized(),
-                           image: .init(asset: Image(systemName: "hammer")))
-            // swiftlint:enable accessibility_label_for_image
+                           image: .init(asset: Image(systemName: "hammer.fill")))
             OUDSButton("app_about_debug_clearCache_label", appearance: .negative) {
                 OUDSAsyncImageCache.shared.clearCache()
             }
+            #endif
         }
     }
+    // swiftlint:enable accessibility_label_for_image
 }
-#endif
 
 // MARK: - Liquid Glass State Item
 
