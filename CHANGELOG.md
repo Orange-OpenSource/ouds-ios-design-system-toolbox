@@ -8,6 +8,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- [DesignToolbox] RubyGem dependency `fastlane` from v2.241.2 to v2.243.0
 - [DesignToolbox] RubyGem dependency `net-http` from v0.10.0 to v0.11.0
 - [DesignToolbox] RubyGem transitive dependency `uri` from v1.1.2 to v1.1.3g
 - [DesignToolbox] RubyGem transitive dependency `excon` from v1.12.0 to v1.13.0
