@@ -78,6 +78,7 @@ final class CheckboxPickerConfigurationModel: ComponentConfiguration {
         code =
             """
             OUDSCheckboxPicker(selections: $selections, checkboxes: someCheckboxData, placement: \(pickerPlacementPattern)\(hasDividerPattern)\(isReadOnlyPattern)\(isErrorPattern)\(isReversedPattern))\(isEnabledPattern)
+                .isEdgeToEdge(\(isEdgeToEdgeComponent))
                 \(skeletonPattern)
             """
     }

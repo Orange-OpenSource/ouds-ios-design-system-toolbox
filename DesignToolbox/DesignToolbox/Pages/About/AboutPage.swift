@@ -336,6 +336,7 @@ private struct AboutDebugSection: View {
     /// Also observed by MainView to conditionally insert the sandbox tab.
     @AppStorage(SandboxUserDefaultsKeys.sandboxEnabled) private var sandboxEnabled: Bool = false
     #endif
+
     @AppStorage(DebugUserDefaultsKeys.highlightOUDSComponents) private var highlightOUDSComponents = false
 
     // swiftlint:disable accessibility_label_for_image

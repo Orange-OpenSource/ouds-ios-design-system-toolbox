@@ -21,7 +21,9 @@ struct SwitchItemPage: View {
     @StateObject private var configurationModel: BooleanControlItemConfigurationModel
 
     init() {
-        let model = BooleanControlItemConfigurationModel(componentInitCode: "OUDSSwitchItem(", bindingInitCode: "isOn: $isOn")
+        let model = BooleanControlItemConfigurationModel(componentInitCode: "OUDSSwitchItem(",
+                                                         bindingInitCode: "isOn: $isOn",
+                                                         defaultIsReversed: true)
         _configurationModel = StateObject(wrappedValue: model)
     }
 

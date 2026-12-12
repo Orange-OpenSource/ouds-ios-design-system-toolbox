@@ -26,7 +26,7 @@ open class ComponentConfiguration: ObservableObject {
 
     /// Flag to show the component view edge to edge (i.e. no gridMargin is applied)
     @Published var isEdgeToEdgeComponent: Bool {
-        didSet { codeDidChange.send() }
+        didSet { updateCode() }
     }
 
     @Published var code: String = "" {

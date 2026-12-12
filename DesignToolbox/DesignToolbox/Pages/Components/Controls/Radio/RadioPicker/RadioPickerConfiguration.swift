@@ -78,6 +78,7 @@ final class RadioPickerConfigurationModel: ComponentConfiguration {
         code =
             """
             OUDSRadioPicker(selection: $selection, radios: someRadiosData, placement: \(pickerPlacementPattern)\(hasDividerPattern)\(isReadOnlyPattern)\(isErrorPattern)\(isReversedPattern)\(isOutlinedPattern))\(isEnabledPattern)
+                .isEdgeToEdge(\(isEdgeToEdgeComponent))
                 \(skeletonPattern)
             """
     }
