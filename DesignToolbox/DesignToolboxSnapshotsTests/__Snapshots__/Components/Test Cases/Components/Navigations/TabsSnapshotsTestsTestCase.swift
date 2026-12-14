@@ -17,8 +17,8 @@ import XCTest
 
 // swiftlint:disable required_deinit
 
-/// Shared coverage for both justified variants. Four-cell grids cover interaction,
-/// reading direction and trailing indicators without multiplying reference images.
+/// Shared coverage for line and contained tabs. Four-cell grids cover interaction,
+/// distribution, reading direction and trailing indicators.
 open class TabsSnapshotsTestsTestCase: XCTestCase {
     @MainActor func testTabs(theme: OUDSTheme, interfaceStyle: UIUserInterfaceStyle) {
         let layouts: [OUDSTabsLayout] = [.textOnly, .textAndLeadingAsset, .textAndTopAsset, .assetOnly]
@@ -44,10 +44,46 @@ open class TabsSnapshotsTestsTestCase: XCTestCase {
                         gridMargin: index != 1,
                         divider: index != 1,
                         sticky: index == 2)
-                        .showSkeleton(isVisible: index == 3))
+                        .showSkeleton(isVisible: index == 3, isAnimated: false))
                 }
             }
             assertGrid(cells, name: "\(contained ? "Contained" : "Line")_Container", theme: theme, interfaceStyle: interfaceStyle)
+
+            let scrollCells = [
+                SnapshotGridCell(caption: "No scroll buttons") {
+                    AnyView(self.scrollableTabs(contained: contained, previous: false, next: false))
+                },
+                SnapshotGridCell(caption: "Next only") {
+                    AnyView(self.scrollableTabs(contained: contained, previous: false, next: true))
+                },
+                SnapshotGridCell(caption: "Previous disabled / Next enabled") {
+                    AnyView(self.scrollableTabs(contained: contained, previous: true, next: true))
+                },
+                SnapshotGridCell(caption: "RTL / Expanded") {
+                    AnyView(self.scrollableTabs(contained: contained, previous: true, next: true, expanded: true)
+                        .environment(\.layoutDirection, .rightToLeft))
+                },
+            ]
+            assertGrid(scrollCells, name: "\(contained ? "Contained" : "Line")_StartAligned", theme: theme, interfaceStyle: interfaceStyle)
+        }
+    }
+
+    @MainActor @ViewBuilder private func scrollableTabs(
+        contained: Bool,
+        previous: Bool,
+        next: Bool,
+        expanded: Bool = false) -> some View
+    {
+        let distribution = OUDSTabsDistribution.startAligned(showsPreviousButton: previous, showsNextButton: next)
+        let items = (0 ..< 5).map { index in
+            OUDSTabItem(tag: index,
+                        label: .raw("Section \(index + 1)"),
+                        type: index == 0 ? .expand(isExpanded: .constant(expanded)) : .default)
+        }
+        if contained {
+            OUDSContainedTabs(selection: .constant(0), tabs: items, distribution: distribution)
+        } else {
+            OUDSLineTabs(selection: .constant(0), tabs: items, distribution: distribution)
         }
     }
 

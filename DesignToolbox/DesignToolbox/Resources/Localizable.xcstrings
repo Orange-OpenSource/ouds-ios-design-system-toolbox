@@ -7513,6 +7513,76 @@
         }
       }
     },
+    "app_components_tabs_distribution" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Distribution" } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Distribution" } }
+      }
+    },
+    "app_components_tabs_justified" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Justified" } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Justifiée" } }
+      }
+    },
+    "app_components_tabs_startAligned" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Start aligned" } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Alignée au début" } }
+      }
+    },
+    "app_components_tabs_scrollLabel" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Section label %@" } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Libellé de section %@" } }
+      }
+    },
+    "app_components_tabs_showPrevious" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Show Previous button" } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Afficher le bouton Précédent" } }
+      }
+    },
+    "app_components_tabs_showNext" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Show Next button" } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Afficher le bouton Suivant" } }
+      }
+    },
+    "app_components_tabs_itemType" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Last tab type" } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Type du dernier onglet" } }
+      }
+    },
+    "app_components_tabs_defaultType" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Default" } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Par défaut" } }
+      }
+    },
+    "app_components_tabs_expandType" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Expand" } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Dépliable" } }
+      }
+    },
+    "app_components_tabs_expandedContent" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Additional tab content" } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Contenu supplémentaire de l’onglet" } }
+      }
+    },
     "app_components_tabs_details" : {
       "extractionState" : "manual",
       "localizations" : {

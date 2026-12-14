@@ -208,6 +208,7 @@
 		515EE9852E21329B00A60E96 /* ChipLayout.swift in Sources */ = {isa = PBXBuildFile; fileRef = 515EE9752E21329B00A60E96 /* ChipLayout.swift */; };
 		515EE9892E21329B00A60E96 /* ChipPickerConfigurationView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 515EE97B2E21329B00A60E96 /* ChipPickerConfigurationView.swift */; };
 		515EE9A02E2132E300A60E96 /* ChipsPickerUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 515EE99E2E2132E300A60E96 /* ChipsPickerUITests.swift */; };
+		A2191D6822B747AE83A74D74 /* TabsUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = A2191D6922B747AE83A74D74 /* TabsUITests.swift */; };
 		515EE9A22E2133C800A60E96 /* ChipsSnapshotsTestsTestCase.swift in Sources */ = {isa = PBXBuildFile; fileRef = 515EE9A12E2133C800A60E96 /* ChipsSnapshotsTestsTestCase.swift */; };
 		515EE9A42E2133F200A60E96 /* SoshTheme+ChipsSnapshotsTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 515EE9A32E2133F200A60E96 /* SoshTheme+ChipsSnapshotsTests.swift */; };
 		515EE9A62E21347200A60E96 /* OrangeTheme+ChipsSnapshotsTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 515EE9A52E21347200A60E96 /* OrangeTheme+ChipsSnapshotsTests.swift */; };
@@ -2019,6 +2020,7 @@
 		515EE9812E21329B00A60E96 /* SuggestionChipPage.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SuggestionChipPage.swift; sourceTree = "<group>"; };
 		515EE9832E21329B00A60E96 /* ChipElements.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChipElements.swift; sourceTree = "<group>"; };
 		515EE99E2E2132E300A60E96 /* ChipsPickerUITests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChipsPickerUITests.swift; sourceTree = "<group>"; };
+		A2191D6922B747AE83A74D74 /* TabsUITests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TabsUITests.swift; sourceTree = "<group>"; };
 		515EE9A12E2133C800A60E96 /* ChipsSnapshotsTestsTestCase.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChipsSnapshotsTestsTestCase.swift; sourceTree = "<group>"; };
 		515EE9A32E2133F200A60E96 /* SoshTheme+ChipsSnapshotsTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "SoshTheme+ChipsSnapshotsTests.swift"; sourceTree = "<group>"; };
 		515EE9A52E21347200A60E96 /* OrangeTheme+ChipsSnapshotsTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "OrangeTheme+ChipsSnapshotsTests.swift"; sourceTree = "<group>"; };
@@ -3431,8 +3433,17 @@
 			isa = PBXGroup;
 			children = (
 				51F49C872E57444F00D50BC4 /* Controls */,
+				A2191D7022B747AE83A74D74 /* Navigations */,
 			);
 			path = Components;
+			sourceTree = "<group>";
+		};
+		A2191D7022B747AE83A74D74 /* Navigations */ = {
+			isa = PBXGroup;
+			children = (
+				A2191D6922B747AE83A74D74 /* TabsUITests.swift */,
+			);
+			path = Navigations;
 			sourceTree = "<group>";
 		};
 		51F49C812E57434900D50BC4 /* _ */ = {
@@ -6123,6 +6134,7 @@
 				51F676EF2E0D681700C15CB6 /* SwitchItemUITests.swift in Sources */,
 				51F676E42E0D63C100C15CB6 /* CheckboxItemIndeterminateUITests.swift in Sources */,
 				515EE9A02E2132E300A60E96 /* ChipsPickerUITests.swift in Sources */,
+				A2191D6822B747AE83A74D74 /* TabsUITests.swift in Sources */,
 				51F676EA2E0D66EB00C15CB6 /* RadioItemUITests.swift in Sources */,
 				51F676DE2E0D567700C15CB6 /* CheckboxUITests.swift in Sources */,
 				51F676E22E0D61FE00C15CB6 /* CheckboxIndeterminateUITests.swift in Sources */,

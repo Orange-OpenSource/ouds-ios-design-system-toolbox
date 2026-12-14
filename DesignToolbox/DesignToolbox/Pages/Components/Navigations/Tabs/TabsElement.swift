@@ -88,6 +88,10 @@ private final class TabsConfigurationModel: ComponentConfiguration {
     var contained: Bool { variant == .contained }
 
     @Published var layout = TabsDemoLayout.textOnly { didSet { updateCode() } }
+    @Published var distribution = TabsDemoDistribution.justified { didSet { updateCode() } }
+    @Published var showsPreviousButton = false { didSet { updateCode() } }
+    @Published var showsNextButton = false { didSet { updateCode() } }
+    @Published var tabType = TabsDemoItemType.default { didSet { updateCode() } }
     @Published var indicator = TabsDemoIndicator.none { didSet { updateCode() } }
     @Published var showDescription = false { didSet { updateCode() } }
     @Published var richText = false { didSet { updateCode() } }
@@ -95,11 +99,24 @@ private final class TabsConfigurationModel: ComponentConfiguration {
     @Published var gridMargin = true { didSet { updateCode() } }
     @Published var stickyBackground = false { didSet { updateCode() } }
     @Published var enabled = true { didSet { updateCode() } }
+    @Published var disablesSecondTab = false { didSet { updateCode() } }
     @Published var hasDivider = true { didSet { updateCode() } }
     @Published var strongLabel = true { didSet { updateCode() } }
     @Published var count = 4 { didSet { updateCode() } }
 
-    var items: [OUDSTabItem<Int>] {
+    var tabsDistribution: OUDSTabsDistribution {
+        switch distribution {
+        case .justified:
+            .justified
+        case .startAligned:
+            .startAligned(showsPreviousButton: showsPreviousButton, showsNextButton: showsNextButton)
+        }
+    }
+
+    // Keep the scroll example usable on a wide screen and comparable to the 360pt design.
+    var previewWidth: CGFloat { distribution == .startAligned ? 360 : .infinity }
+
+    func items(isExpanded: Binding<Bool>) -> [OUDSTabItem<Int>] {
         (0 ..< count).map { index in
             OUDSTabItem(
                 tag: index,
@@ -107,14 +124,22 @@ private final class TabsConfigurationModel: ComponentConfiguration {
                 description: showDescription && layout.hasText ? .localized("app_components_common_description_tech") : nil,
                 image: layout == .textOnly ? nil : OUDSImage(asset: Image(decorative: "ic_heart")),
                 trailing: index == 0 ? trailing : nil,
+                type: isExpandableTab(at: index) ? .expand(isExpanded: isExpanded) : .default,
+                isEnabled: !isDisabledTab(at: index),
                 accessibilityIdentifier: "tabs_item_\(index)")
         }
     }
 
     private func label(at index: Int) -> OUDSTextualContent {
-        let text = "\("app_components_common_label_label".localized()) \(index + 1)"
+        let text = distribution == .startAligned
+            ? "app_components_tabs_scrollLabel" <- "\(index + 1)"
+            : "\("app_components_common_label_label".localized()) \(index + 1)"
         return richText && layout.hasText ? .rich(AttributedString.from(text: text, foregroundColor: .blue)) : .raw(text)
     }
+
+    private func isExpandableTab(at index: Int) -> Bool { tabType == .expand && index == count - 1 }
+
+    private func isDisabledTab(at index: Int) -> Bool { disablesSecondTab && index == 1 }
 
     private var trailing: OUDSTabItemTrailing? {
         switch indicator {
@@ -145,37 +170,77 @@ private final class TabsConfigurationModel: ComponentConfiguration {
     override func updateCode() {
         let component = contained ? "OUDSContainedTabs" : "OUDSLineTabs"
         let layoutCode = layout == .textOnly ? "" : ", layout: .\(layout.rawValue)"
+        let distributionCode = distribution == .justified
+            ? ""
+            : ", distribution: .startAligned(showsPreviousButton: \(showsPreviousButton), showsNextButton: \(showsNextButton))"
+        let widthCode = distribution == .justified ? "" : ".frame(maxWidth: \(Int(previewWidth)))"
         let divider = hasDivider ? "" : ", hasDivider: false"
         let strong = strongLabel ? "" : ", hasStrongLabel: false"
         let margin = gridMargin ? "" : ", hasGridMargin: false"
         let sticky = stickyBackground ? ", hasStickyBackground: true" : ""
-        let itemLines = (0 ..< count).map { index in
-            let description = showDescription && layout.hasText ? ", description: \"Description\"" : ""
-            let image = layout == .textOnly ? "" : ", image: OUDSImage(asset: Image(decorative: \"ic_heart\"))"
-            let trailing = index == 0 ? trailingCode : ""
-            let label = richText && layout.hasText
-                ? ".rich(AttributedString.from(text: \"Label \(index + 1)\", foregroundColor: .blue))"
-                : "\"Label \(index + 1)\""
-            return "        OUDSTabItem(tag: \(index), label: \(label)\(description)\(image)\(trailing))"
-        }
-        .joined(separator: "\n")
+        let itemLines = (0 ..< count).map(itemCode).joined(separator: "\n")
+        let expansionState = tabType == .expand ? "\n@State private var isExpanded = false" : ""
+        let expandedContent = tabType == .expand ? """
+
+
+            if isExpanded {
+                OUDSInlineAlert(label: "Additional tab content", status: .neutral())
+            }
+        """ : ""
         code = """
-        @State private var selection = 0
+        @State private var selection = 0\(expansionState)
 
         VStack {
-            \(component)(selection: $selection\(layoutCode)\(divider)\(strong)\(margin)\(sticky)) {
+            \(component)(selection: $selection\(layoutCode)\(distributionCode)\(divider)\(strong)\(margin)\(sticky)) {
         \(itemLines)
             }
             \(enabled ? "" : ".disabled(true)")
             \(showSkeleton ? ".showSkeleton(isVisible: true)" : "")
-
+            \(widthCode)\(expandedContent)
             OUDSInlineAlert(label: "Tab \\(selection + 1) displayed", status: .neutral())
                 .id(selection)
         }
         """
     }
 
+    private func itemCode(at index: Int) -> String {
+        let description = showDescription && layout.hasText ? ", description: \"Description\"" : ""
+        let image = layout == .textOnly ? "" : ", image: OUDSImage(asset: Image(decorative: \"ic_heart\"))"
+        let trailing = index == 0 ? trailingCode : ""
+        let type = isExpandableTab(at: index) ? ", type: .expand(isExpanded: $isExpanded)" : ""
+        let enabled = isDisabledTab(at: index) ? ", isEnabled: false" : ""
+        let text = "\(distribution == .startAligned ? "Section label" : "Label") \(index + 1)"
+        let label = richText && layout.hasText ? ".rich(AttributedString.from(text: \"\(text)\", foregroundColor: .blue))" : "\"\(text)\""
+        return "        OUDSTabItem(tag: \(index), label: \(label)\(description)\(image)\(trailing)\(type)\(enabled))"
+    }
+
     deinit {}
+}
+
+private enum TabsDemoDistribution: DesignToolboxEnumLocalizedRepresentable {
+    case justified, startAligned
+
+    var wordingKey: String {
+        switch self {
+        case .justified:
+            "app_components_tabs_justified"
+        case .startAligned:
+            "app_components_tabs_startAligned"
+        }
+    }
+}
+
+private enum TabsDemoItemType: DesignToolboxEnumLocalizedRepresentable {
+    case `default`, expand
+
+    var wordingKey: String {
+        switch self {
+        case .default:
+            "app_components_tabs_defaultType"
+        case .expand:
+            "app_components_tabs_expandType"
+        }
+    }
 }
 
 private enum TabsDemoLayout: String, DesignToolboxEnumRepresentable {
@@ -228,7 +293,18 @@ private struct TabsPage: View {
         } configurationView: {
             VStack {
                 OUDSChipPicker(title: "app_components_common_layout_tech", selection: $configuration.layout, chips: TabsDemoLayout.chips)
+                OUDSChipPicker(title: "app_components_tabs_distribution", selection: $configuration.distribution, chips: TabsDemoDistribution.chips)
+                if configuration.distribution == .startAligned {
+                    OUDSSwitchItem("app_components_tabs_showPrevious", isOn: $configuration.showsPreviousButton)
+                        .accessibilityIdentifier("tabs_config_show_previous")
+                    OUDSSwitchItem("app_components_tabs_showNext", isOn: $configuration.showsNextButton)
+                        .accessibilityIdentifier("tabs_config_show_next")
+                }
+                OUDSChipPicker(title: "app_components_tabs_itemType", selection: $configuration.tabType, chips: TabsDemoItemType.chips)
                 OUDSSwitchItem("app_common_enabled_tech", isOn: $configuration.enabled)
+                if configuration.count > 1 {
+                    OUDSSwitchItem("app_components_tabs_disableSecond", isOn: $configuration.disablesSecondTab)
+                }
                 OUDSSwitchItem("app_components_common_skeleton_tech", isOn: $configuration.showSkeleton)
                 OUDSSwitchItem("app_components_tabs_gridMargin", isOn: $configuration.gridMargin)
                 if configuration.gridMargin {
@@ -260,6 +336,7 @@ private struct TabsPage: View {
 private struct TabsDemo: View {
     @ObservedObject var configuration: TabsConfigurationModel
     @State private var selection = 0
+    @State private var isExpanded = false
     @Environment(\.theme) private var theme
 
     var body: some View {
@@ -269,28 +346,36 @@ private struct TabsDemo: View {
                     OUDSContainedTabs(
                         selection: $selection,
                         layout: configuration.layout.value,
+                        distribution: configuration.tabsDistribution,
                         hasDivider: configuration.hasDivider,
                         hasStrongLabel: configuration.strongLabel,
                         hasGridMargin: configuration.gridMargin,
                         hasStickyBackground: configuration.stickyBackground)
                     {
-                        configuration.items
+                        configuration.items(isExpanded: $isExpanded)
                     }
                 } else {
                     OUDSLineTabs(
                         selection: $selection,
                         layout: configuration.layout.value,
+                        distribution: configuration.tabsDistribution,
                         hasDivider: configuration.hasDivider,
                         hasStrongLabel: configuration.strongLabel,
                         hasGridMargin: configuration.gridMargin,
                         hasStickyBackground: configuration.stickyBackground)
                     {
-                        configuration.items
+                        configuration.items(isExpanded: $isExpanded)
                     }
                 }
             }
             .disabled(!configuration.enabled)
             .showSkeleton(isVisible: configuration.showSkeleton)
+            .frame(maxWidth: configuration.previewWidth)
+
+            if configuration.tabType == .expand, isExpanded {
+                OUDSInlineAlert(label: "app_components_tabs_expandedContent", status: .neutral())
+                    .gridMargin(.horizontal)
+            }
 
             OUDSInlineAlert(label: "app_components_tabs_selected" <- "\(selection + 1)", status: .neutral())
                 .id(selection)
@@ -299,7 +384,9 @@ private struct TabsDemo: View {
         }
         .onReceive(configuration.$count) { count in
             if selection >= count { selection = 0 }
+            isExpanded = false
         }
+        .onReceive(configuration.$tabType) { _ in isExpanded = false }
     }
 }
 #endif
