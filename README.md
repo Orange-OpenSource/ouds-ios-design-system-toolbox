@@ -9,7 +9,7 @@
   <br>
   <a href="https://github.com/Orange-OpenSource/ouds-ios/issues/new?template=bug_report.yml" title="Open an issue on GitHub">Report bug</a>
   ·
-  <a href="https://ios.unified-design-system.orange.com/" title="Swift library technical documentation on GitHub Pages">Swift documentation</a>
+  <a href="https://github.com/Orange-OpenSource/ouds-ios-documentation/" title="Swift library technical documentation on GitHub">Swift documentation</a>
   ·
   <a href="https://unified-design-system.orange.com/" title="Design system global website">Design system</a>
   ·  
