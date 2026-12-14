@@ -133,7 +133,7 @@ open class PasswordInputSnapshotsTestsTestCase: XCTestCase {
         switch status {
         case .enabled:
             "enabled"
-        case .error, .textualError:
+        case .error:
             "error"
         case .loading:
             "loading"
@@ -141,8 +141,6 @@ open class PasswordInputSnapshotsTestsTestCase: XCTestCase {
             "readOnly"
         case .disabled:
             "disabled"
-        default:
-            "other"
         }
     }
 

@@ -4,6 +4,31 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [4.0.0](https://github.com/Orange-OpenSource/ouds-ios/compare/3.3.0...4.0.0) - 2026-12-14
+
+### Added
+
+- [DesignToolbox] Toggle to enable or disable `typography` components
+- [Library] `action card` component (Orange-OpenSource/ouds-ios#1868)
+- [Library] `card` component (Orange-OpenSource/ouds-ios#533)
+- [Library] `alert banner` component (Orange-OpenSource/ouds-ios#1665)
+- [DesignToolbox] Change some initial settings of components (Orange-OpenSource/ouds-ios#1906)
+- [DesignToolbox] Tag and inline alert for draft and WIP status of components (Orange-OpenSource/ouds-ios#1850)
+- [Library] `action list item` component (Orange-OpenSource/ouds-ios#1771)
+
+### Changed
+
+- [DesignToolbox] Update the `alert banner` configuration labels and use the renamed alignment types (Orange-OpenSource/ouds-ios#1929)
+- [DesignToolbox] Display available surface colors for `progress indicator`, `button` and `link` pages
+- [DesignToolbox] Display of `progress indicators` in `colored background` page
+- [Library] Embed tokens library v2.9 (Orange-OpenSource/ouds-ios#1870)
+- [Library] Definition of rounded corners in `tuning` (Orange-OpenSource/ouds-ios#1891)
+
+### Fixed
+
+- [Library] Change color of `typography` components if disabled or enabled
+- [Library] Fix layout of disabled `Button` with strong appearance when on `OUDSColoredSurface` (Orange-OpenSource/ouds-ios#1914)
+
 ## [3.3.0](https://github.com/Orange-OpenSource/ouds-ios/compare/3.2.0...3.3.0) - 2026-11-13
 
 ### Added

@@ -27,6 +27,7 @@ struct HeadingPage: View {
     var body: some View {
         ComponentConfigurationView(configuration: configurationModel) {
             HeadingDemo(configurationModel: configurationModel)
+                .disabled(!configurationModel.isEnabled)
         } configurationView: {
             HeadingConfigurationView(configurationModel: configurationModel)
         }

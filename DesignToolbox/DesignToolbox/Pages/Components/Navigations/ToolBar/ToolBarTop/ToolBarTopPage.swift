@@ -65,42 +65,46 @@ private struct ToolBarTopDemo: View {
     @ViewBuilder
     private var navigationLinkView: some View {
         if #available(iOS 16.0, *) {
-            NavigationStack {
-                OUDSButton("app_components_toolbar_demo_showDemo_label", appearance: .strong) {
-                    handleDemoOption()
-                }
+            // Push onto the stack that already presents the configuration page.
+            demoButton
                 .navigationDestination(isPresented: $configurationModel.showNavigation) {
                     demo()
                 }
-            }
         } else {
-            NavigationLink(destination: demo(), isActive: $configurationModel.showNavigation) {
-                OUDSButton("app_components_toolbar_demo_showDemo_label", appearance: .strong) {
-                    handleDemoOption()
+            demoButton.background {
+                NavigationLink(isActive: $configurationModel.showNavigation) {
+                    demo()
+                } label: {
+                    EmptyView()
                 }
+                .hidden()
+                .accessibilityHidden(true)
             }
         }
     }
 
-    private func handleDemoOption() {
-        switch configurationModel.demoOption {
-        case .navigation:
-            configurationModel.showNavigation = true
-        case .modalSheet:
-            configurationModel.showModalSheet = true
-        case .fullCover:
-            configurationModel.showFullCover = true
+    private var demoButton: some View {
+        OUDSButton("app_components_toolbar_demo_showDemo_label", appearance: .strong) {
+            switch configurationModel.demoOption {
+            case .navigation:
+                configurationModel.showNavigation = true
+            case .modalSheet:
+                configurationModel.showModalSheet = true
+            case .fullCover:
+                configurationModel.showFullCover = true
+            }
         }
     }
 
     @ViewBuilder
     private func demo() -> some View {
         ToolBarCommonContentView()
-            .background(theme.colors.overlayModalSheet)
+            .background(theme.colors.overlaySurface)
             .navigationBarBackButtonHidden(configurationModel.hideBackButton)
             .toolBarTop(configurationModel.title,
                         hasLargeTitle: configurationModel.largeTitle,
                         subtitle: appliedSubtitle,
+                        accessibilityLabel: appliedAccessibilityLabel,
                         leadingItems: {
                             configurationModel.leadingItems(for: theme)
                         },
@@ -112,6 +116,10 @@ private struct ToolBarTopDemo: View {
 
     private var appliedSubtitle: String? {
         configurationModel.subTitle.isEmpty ? nil : configurationModel.subTitle
+    }
+
+    private var appliedAccessibilityLabel: String? {
+        configurationModel.principalType != .none || configurationModel.accessibilityLabel.isEmpty ? nil : configurationModel.accessibilityLabel
     }
 }
 

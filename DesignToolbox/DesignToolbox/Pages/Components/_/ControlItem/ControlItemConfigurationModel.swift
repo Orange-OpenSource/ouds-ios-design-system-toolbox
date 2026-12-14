@@ -29,6 +29,8 @@ class ControlItemConfigurationModel: ComponentConfiguration {
     var extraLabelConfiguration: ExtraLabelConfiguration?
     var outlinedConfiguration: OutlinedConfiguration?
 
+    let defaultIsReversed: Bool
+
     @Published var enabled: Bool {
         didSet { updateCode() }
     }
@@ -113,11 +115,13 @@ class ControlItemConfigurationModel: ComponentConfiguration {
     // NOTE: "unused" false-positive for periphery (https://github.com/peripheryapp/periphery/issues/957)
     init(componentInitCode: String,
          bindingInitCode: String,
+         defaultIsReversed: Bool = false,
          outlinedConfiguration: OutlinedConfiguration? = nil,
          extraLabelConfiguration: ExtraLabelConfiguration? = nil)
     {
         self.componentInitCode = componentInitCode
         self.bindingInitCode = bindingInitCode
+        self.defaultIsReversed = defaultIsReversed
         isError = false
         isReadOnly = false
         enabled = true
@@ -138,8 +142,7 @@ class ControlItemConfigurationModel: ComponentConfiguration {
 
         showSkeleton = false
 
-        super.init()
-        super.isEdgeToEdgeComponent = true
+        super.init(isEdgeToEdgeComponent: true)
     }
 
     deinit {}
@@ -184,7 +187,7 @@ class ControlItemConfigurationModel: ComponentConfiguration {
     }
 
     private var isReversedPattern: String {
-        isReversed ? ", isReversed: true" : ""
+        isReversed ? ", isReversed: \(!defaultIsReversed)" : ""
     }
 
     private var isErrorPattern: String {

@@ -26,7 +26,7 @@ open class ComponentConfiguration: ObservableObject {
 
     /// Flag to show the component view edge to edge (i.e. no gridMargin is applied)
     @Published var isEdgeToEdgeComponent: Bool {
-        didSet { codeDidChange.send() }
+        didSet { updateCode() }
     }
 
     @Published var code: String = "" {
@@ -34,6 +34,10 @@ open class ComponentConfiguration: ObservableObject {
     }
 
     @Published var onColoredSurface: Bool = false {
+        didSet { updateCode() }
+    }
+
+    @Published var selectedColorMode: NamedColorMode = .onBrandPrimary {
         didSet { updateCode() }
     }
 
@@ -60,10 +64,10 @@ open class ComponentConfiguration: ObservableObject {
 
     deinit {}
 
-    // Override this function and update code when configuration changed
+    /// Override this function and update code when configuration changed
     func updateCode() {}
 
-    // Use to registrar sub configuration model
+    /// Use to registrar sub configuration model
     func register(_ model: ComponentConfiguration) {
         model
             .codeDidChange
@@ -79,7 +83,7 @@ open class ComponentConfiguration: ObservableObject {
 
 /// Used to create an area with `Component` updated according to the `configuration`
 /// modified by user using elements presented in `Configuration` view.
-struct ComponentConfigurationView<Component, Configuration>: View where Component: View, Configuration: View {
+struct ComponentConfigurationView<Component: View, Configuration: View>: View {
 
     /// The configuration shared between configuration view and component illustration view.
     @ObservedObject var configuration: ComponentConfiguration
@@ -94,7 +98,10 @@ struct ComponentConfigurationView<Component, Configuration>: View where Componen
 
     var body: some View {
         VStack(alignment: .leading, spacing: theme.spaces.fixedMedium) {
-            ComponentShowcases(onColoredSurface: configuration.onColoredSurface, useOneColorSchemedDemo: configuration.useOneColorSchemedDemo) {
+            ComponentShowcases(onColoredSurface: configuration.onColoredSurface,
+                               selectedColorMode: configuration.selectedColorMode,
+                               useOneColorSchemedDemo: configuration.useOneColorSchemedDemo)
+            {
                 componentView()
                     .frame(maxWidth: .infinity,
                            minHeight: theme.spaces.fixedLarge,
@@ -140,10 +147,13 @@ private struct ComponentEdgeToEdgeModifier: ViewModifier {
 
 /// Used to show the Demo of the `Component` on a colored surface or on
 /// standard background (color background primary)
-private struct ComponentShowcases<ComponentDemo>: View where ComponentDemo: View {
+private struct ComponentShowcases<ComponentDemo: View>: View {
 
     /// Flag to indicates if component is demonstrated on a colored surface
     let onColoredSurface: Bool
+
+    /// The color mode applied to the colored surface when `onColoredSurface` is `true`.
+    let selectedColorMode: NamedColorMode
 
     /// Flag to rise to display only one component without forced color scheme
     let useOneColorSchemedDemo: Bool
@@ -157,18 +167,18 @@ private struct ComponentShowcases<ComponentDemo>: View where ComponentDemo: View
         VStack(alignment: .center, spacing: 0) {
             if onColoredSurface {
                 componentDemo()
-                    .modifier(DesignToolboxColoredSurfaceModifier(coloredSurface: true))
+                    .modifier(DesignToolboxColoredSurfaceModifier(coloredSurface: true, colorMode: selectedColorMode))
             } else {
                 if useOneColorSchemedDemo {
                     componentDemo()
-                        .modifier(DesignToolboxColoredSurfaceModifier(coloredSurface: false))
+                        .modifier(DesignToolboxColoredSurfaceModifier(coloredSurface: false, colorMode: selectedColorMode))
                 } else {
                     componentDemo()
-                        .modifier(DesignToolboxColoredSurfaceModifier(coloredSurface: false))
+                        .modifier(DesignToolboxColoredSurfaceModifier(coloredSurface: false, colorMode: selectedColorMode))
 
-                    // TODO: Build a modifier to inverse colorscheme or force to a colorscheme
+                    // TODO: Build a modifier to inverse color scheme or force to a color scheme
                     componentDemo()
-                        .modifier(DesignToolboxColoredSurfaceModifier(coloredSurface: false))
+                        .modifier(DesignToolboxColoredSurfaceModifier(coloredSurface: false, colorMode: selectedColorMode))
                         .colorScheme(colorScheme == .dark ? .light : .dark)
                 }
             }

@@ -27,6 +27,7 @@ struct CodePage: View {
     var body: some View {
         ComponentConfigurationView(configuration: configurationModel) {
             CodeDemo(configurationModel: configurationModel)
+                .disabled(!configurationModel.isEnabled)
         } configurationView: {
             CodeConfigurationView(configurationModel: configurationModel)
         }

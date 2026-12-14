@@ -112,7 +112,7 @@ Build locally the demo app in debug mode without upload
 [bundle exec] fastlane ios build_alpha
 ```
 
-Build the demo app in alpha mode and upload to TestFlight
+Build the demo app in alpha mode; upload:true enables TestFlight upload (default: false)
 
 ### ios build_beta
 
@@ -120,7 +120,7 @@ Build the demo app in alpha mode and upload to TestFlight
 [bundle exec] fastlane ios build_beta
 ```
 
-Build the demo app in beta mode and upload to TestFlight
+Build the demo app in beta mode; upload:true enables TestFlight upload (default: false)
 
 ### ios build_stable
 

@@ -27,6 +27,7 @@ struct LabelPage: View {
     var body: some View {
         ComponentConfigurationView(configuration: configurationModel) {
             LabelDemo(configurationModel: configurationModel)
+                .disabled(!configurationModel.isEnabled)
         } configurationView: {
             LabelConfigurationView(configurationModel: configurationModel)
         }

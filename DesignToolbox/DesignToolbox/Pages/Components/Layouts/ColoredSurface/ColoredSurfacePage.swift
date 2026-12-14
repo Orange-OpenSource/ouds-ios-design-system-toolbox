@@ -43,14 +43,21 @@ private struct ColoredSurfaceDemo: View {
     var body: some View {
         OUDSColoredSurface(color: configurationModel.selectedColor.toSurfaceColor(from: theme)) {
             VStack(alignment: .center, spacing: theme.spaces.fixedMedium) {
-                Text(configurationModel.selectedColor.formattedName)
-                    .foregroundColor(theme.colors.contentDefault)
-
                 OUDSButton("app_components_button_tech",
                            appearance: .default,
                            style: .default) {}
 
                 OUDSLink("app_components_link_tech", indicator: .next) {}
+
+                OUDSCircularProgressIndicator(helperText: "app_components_common_helperText_tech".localized())
+
+                OUDSLinearProgressIndicator(helperText: "app_components_common_helperText_tech".localized())
+
+                OUDSActionCard(style: .elevated(onBackground: .coloredSurface)) {} content: { _ in
+                    Text("app_components_card_card_tech".localized())
+                        .bodyStrongLarge(theme)
+                        .frame(maxWidth: .infinity, minHeight: 100, alignment: .center)
+                }
             }
             .frame(maxWidth: .infinity, alignment: .center)
             .padding(.all, theme.spaces.fixedMedium)

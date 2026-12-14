@@ -19,9 +19,8 @@ extension NamedColor {
         case overlayDropdown
         case overlayTooltip
         case overlayDrag
-        case overlayModalSheet
+        case overlaySurface
         case overlayBackdrop
-        case overlaySticky
 
         func token(from theme: OUDSTheme) -> MultipleColorSemanticToken {
             switch self {
@@ -31,12 +30,10 @@ extension NamedColor {
                 theme.colors.overlayTooltip
             case .overlayDrag:
                 theme.colors.overlayDrag
-            case .overlayModalSheet:
-                theme.colors.overlayModalSheet
+            case .overlaySurface:
+                theme.colors.overlaySurface
             case .overlayBackdrop:
                 theme.colors.overlayBackdrop
-            case .overlaySticky:
-                theme.colors.overlaySticky
             }
         }
     }

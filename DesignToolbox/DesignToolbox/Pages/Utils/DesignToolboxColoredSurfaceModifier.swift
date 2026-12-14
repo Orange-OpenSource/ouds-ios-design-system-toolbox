@@ -23,11 +23,12 @@ struct DesignToolboxColoredSurfaceModifier: ViewModifier {
     @Environment(\.theme) private var theme
 
     let coloredSurface: Bool
+    var colorMode: NamedColorMode = .onBrandPrimary
 
     func body(content: Content) -> some View {
         if coloredSurface {
             content
-                .coloredSurface(theme.colorModes.onBrandPrimary)
+                .coloredSurface(colorMode.toSurfaceColor(from: theme))
                 .modifier(DebugWCAG21RatiosModifier())
         } else {
             content
@@ -37,8 +38,8 @@ struct DesignToolboxColoredSurfaceModifier: ViewModifier {
 }
 
 extension View {
-    func designToolboxColoredSurface(_ coloredSurface: Bool) -> some View {
-        modifier(DesignToolboxColoredSurfaceModifier(coloredSurface: coloredSurface))
+    func designToolboxColoredSurface(_ coloredSurface: Bool, colorMode: NamedColorMode = .onBrandPrimary) -> some View {
+        modifier(DesignToolboxColoredSurfaceModifier(coloredSurface: coloredSurface, colorMode: colorMode))
     }
 }
 

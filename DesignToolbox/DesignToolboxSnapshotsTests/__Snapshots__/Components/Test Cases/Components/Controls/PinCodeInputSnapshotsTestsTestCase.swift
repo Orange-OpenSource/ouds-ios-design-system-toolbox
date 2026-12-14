@@ -66,8 +66,8 @@ open class PinCodeInputSnapshotsTestsTestCase: XCTestCase {
         let rowAxes: [(status: OUDSPinCodeInput.Status, helperText: String)] = [
             (.enabled, ""),
             (.enabled, "Helper text"),
-            (.textualError(message: .raw("Error message")), ""),
-            (.textualError(message: .raw("Error message")), "Helper text"),
+            (.error(message: .raw("Error message")), ""),
+            (.error(message: .raw("Error message")), "Helper text"),
         ]
 
         var cells: [SnapshotGridCell<AnyView>] = []

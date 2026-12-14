@@ -103,9 +103,7 @@ struct AboutPage: View {
                                 AboutSection("app_about_links_title", coloredText: "utiles") {
                                     linksView
                                 }
-                                #if DEBUG
                                 AboutDebugSection()
-                                #endif
                             }
                             .scrollContentBackground(.hidden)
                             .background(theme.colors.bgPrimary)
@@ -186,9 +184,7 @@ struct AboutPage: View {
                 appSettingsView
                 #endif
             }
-            #if DEBUG
             AboutDebugSection()
-            #endif
         }
         .oudsScreenTitle("app_bottomBar_about_label")
     }
@@ -304,8 +300,6 @@ private struct AboutTechnicalDetails: View {
             VersionItem(title: "app_about_details_appVersion", version: Bundle.main.marketingVersion)
         }
 
-        VersionItem(title: "app_about_details_buildNumber", version: Bundle.main.buildNumber)
-
         OpenableText("app_about_details_buildType" <- Bundle.main.fullBuildType, anchor: Bundle.main.fullBuildType, type: .githubBuild)
             .modifier(CopyableTextViewModifier(Bundle.main.fullBuildType))
 
@@ -318,6 +312,8 @@ private struct AboutTechnicalDetails: View {
             OpenableText("app_about_details_sdkVersion" <- sdkVersion, anchor: sdkVersion, type: .githubVersion)
                 .modifier(CopyableTextViewModifier(sdkVersion))
         }
+
+        VersionItem(title: "app_about_details_buildNumber", version: Bundle.main.buildNumber)
 
         LiquidGlassStateItem()
 
@@ -332,29 +328,37 @@ private struct AboutTechnicalDetails: View {
     }
 }
 
-#if DEBUG
 // MARK: - About Debug Section View
 
 private struct AboutDebugSection: View {
 
+    #if DEBUG
     /// Also observed by MainView to conditionally insert the sandbox tab.
     @AppStorage(SandboxUserDefaultsKeys.sandboxEnabled) private var sandboxEnabled: Bool = false
+    #endif
 
+    @AppStorage(DebugUserDefaultsKeys.highlightOUDSComponents) private var highlightOUDSComponents = false
+
+    // swiftlint:disable accessibility_label_for_image
     var body: some View {
         Section(header: OUDSHeading("app_about_debug_title", hasMarker: true)) {
-            // swiftlint:disable accessibility_label_for_image
+            OUDSSwitchItem("app_about_debug_title",
+                           isOn: $highlightOUDSComponents,
+                           description: "app_about_debug_highlightOUDSComponents_label",
+                           image: .init(asset: Image(systemName: "paintbrush.fill")))
+            #if DEBUG
             OUDSSwitchItem("app_about_sandbox_label",
                            isOn: $sandboxEnabled,
                            description: "app_about_sandbox_description".localized(),
-                           image: .init(asset: Image(systemName: "hammer")))
-            // swiftlint:enable accessibility_label_for_image
+                           image: .init(asset: Image(systemName: "hammer.fill")))
             OUDSButton("app_about_debug_clearCache_label", appearance: .negative) {
                 OUDSAsyncImageCache.shared.clearCache()
             }
+            #endif
         }
     }
+    // swiftlint:enable accessibility_label_for_image
 }
-#endif
 
 // MARK: - Liquid Glass State Item
 

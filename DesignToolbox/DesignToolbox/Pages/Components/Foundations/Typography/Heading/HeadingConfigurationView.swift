@@ -33,11 +33,22 @@ final class HeadingConfigurationModel: ComponentConfiguration {
         didSet { updateCode() }
     }
 
+    @Published var isEnabled = true {
+        didSet { updateCode() }
+    }
+
     @Published var coloredText: String {
         didSet { updateCode() }
     }
 
     @Published var size: OUDSHeading.Size {
+        willSet {
+            if newValue == .large {
+                hasMarker = true
+            } else {
+                hasMarker = false
+            }
+        }
         didSet { updateCode() }
     }
 
@@ -52,9 +63,9 @@ final class HeadingConfigurationModel: ComponentConfiguration {
     // MARK: Initializer
 
     override init() {
-        text = String(localized: "app_components_common_label_label")
+        text = "Heading"
         coloredText = String(localized: "app_components_common_label_label")
-        size = .large
+        size = .xLarge
         hasMarker = false
         hasColoredSubstring = false
         super.init()
@@ -64,14 +75,18 @@ final class HeadingConfigurationModel: ComponentConfiguration {
 
     // MARK: Component Configuration
 
+    private var isEnabledPattern: String {
+        isEnabled ? "" : ".disabled(true)"
+    }
+
     override func updateCode() {
         if hasColoredSubstring {
             code = """
-            OUDSHeading(text: "\(text)", coloredText: "\(coloredText)")
+            OUDSHeading(text: "\(text)", coloredText: "\(coloredText)")\(isEnabledPattern)
             """
         } else {
             code = """
-            OUDSHeading(text: "\(text)", size: \(size.technicalDescription), hasMarker: \(hasMarker))
+            OUDSHeading(text: "\(text)", size: \(size.technicalDescription), hasMarker: \(hasMarker))\(isEnabledPattern)
             """
         }
     }
@@ -100,6 +115,7 @@ struct HeadingConfigurationView: View {
     var body: some View {
         VStack(alignment: .leading, spacing: theme.spaces.fixedMedium) {
             VStack(alignment: .leading, spacing: theme.spaces.fixedNone) {
+                OUDSSwitchItem("app_common_enabled_tech", isOn: $configurationModel.isEnabled)
 
                 if !theme.typography.headingLargeMarker {
                     OUDSSwitchItem("app_components_typography_coloredSubstring_tech", isOn: $configurationModel.hasColoredSubstring)

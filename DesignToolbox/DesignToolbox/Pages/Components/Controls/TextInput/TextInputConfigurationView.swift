@@ -185,9 +185,9 @@ final class TextInputConfigurationModel: ComponentConfiguration {
         case .enabled:
             .enabled
         case .error:
-            .textualError(message: .raw(errorText))
+            .error(message: .raw(errorText))
         case .richError:
-            .textualError(message: .rich(richErrorText))
+            .error(message: .rich(richErrorText))
         case .loading:
             .loading(progress: progressVariant == .indeterminate ? nil : progressValue)
         case .readOnly:
@@ -376,7 +376,7 @@ struct TextInputConfigurationView: View {
                 }
 
                 if configurationModel.status != .error, configurationModel.status != .richError {
-                    OUDSChipPicker(title: "app_components_textMode_tech",
+                    OUDSChipPicker(title: "app_components_common_textMode_tech",
                                    selection: $configurationModel.textMode,
                                    chips: TextualContentMode.chips)
                 }

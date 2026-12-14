@@ -66,7 +66,7 @@ private struct ToolBarBottomIllustration: View {
                 width: theme.borders.widthDefault,
                 radius: theme.borders.radiusDefault,
                 color: theme.colors.borderMinimal)
-        .background(theme.colors.overlayModalSheet)
+        .background(theme.colors.overlaySurface)
     }
 }
 #endif

@@ -41,7 +41,7 @@ final class ColoredSurfaceConfigurationModel: ComponentConfiguration {
             """
             OUDSColoredSurface(color: theme.colorModes.\(selectedColor.description)) {
                Text("\(selectedColor.formattedName)")
-               .foregroundColor(theme.colors.contentDefault)
+               .foregroundColor(theme.colors.contentOnStatusNegativeMuted)
 
                OUDSButton(text: "\("app_components_button_tech".localized())") {}
 
@@ -56,36 +56,8 @@ final class ColoredSurfaceConfigurationModel: ComponentConfiguration {
 struct ColoredSurfaceConfiguration: View {
 
     @StateObject var configurationModel: ColoredSurfaceConfigurationModel
-    @Environment(\.theme) private var theme
 
     var body: some View {
-        DesignToolboxColorPicker {
-            ForEach(NamedColorMode.allCases, id: \.id) { color in
-                if !color.toSurfaceColor(from: theme).hasUndefinedValue() {
-                    Button {
-                        configurationModel.selectedColor = color
-                    } label: {
-                        ColorEntry(color: color)
-                    }
-                }
-            }
-        } selectedColor: {
-            ColorEntry(color: configurationModel.selectedColor)
-        }
-    }
-}
-
-private struct ColorEntry: View {
-
-    @Environment(\.theme) private var theme
-    let color: NamedColorMode
-
-    var body: some View {
-        DesignToolboxColorEntry(colorName: color.formattedName) {
-            OUDSColoredSurface(color: color.toSurfaceColor(from: theme)) {
-                Rectangle()
-                    .fill(Color.clear)
-            }
-        }
+        ComponentColoredSurfacePicker(selection: $configurationModel.selectedColor)
     }
 }

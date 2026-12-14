@@ -38,21 +38,21 @@ struct ListItemGlobalSettingsConfiguration: View {
                                chips: ListItemContentCardStyle.chips)
                 switch configurationModel.contentCardDecorationOption {
                 case .outlined:
-                    if configurationModel is NavigationListItemConfigurationModel {
+                    if configurationModel is NavigationListItemConfigurationModel || configurationModel is ActionListItemConfigurationModel {
                         OUDSSwitchItem("app_components_listItem_outlinedOnInteraction_tech", isOn: $configurationModel.outlinedOnInteractionOnly)
                     }
-                case .strandard:
+                case .standard:
                     OUDSSwitchItem("app_components_controlItem_divider_tech",
                                    isOn: $configurationModel.hasDivider)
 
-                    OUDSSwitchItem("app_components_listItem_background_tech",
+                    OUDSSwitchItem("app_components_common_background_tech",
                                    isOn: $configurationModel.hasBackground,
                                    hasDivider: true)
                 }
             case .item:
                 OUDSSwitchItem("app_components_controlItem_divider_tech", isOn: $configurationModel.hasDivider)
 
-                OUDSSwitchItem("app_components_listItem_background_tech", isOn: $configurationModel.hasBackground)
+                OUDSSwitchItem("app_components_common_background_tech", isOn: $configurationModel.hasBackground)
             }
 
             OUDSChipPicker(title: "app_components_listItem_size_tech".localized(),
