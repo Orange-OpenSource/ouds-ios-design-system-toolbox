@@ -1713,6 +1713,21 @@
 		FCC0BF3330B5D226009859CF /* ActionCardElement.swift in Sources */ = {isa = PBXBuildFile; fileRef = FCC0BF0030B5D226009859CF /* ActionCardElement.swift */; };
 		FCC0BF3430B5D226009859CF /* CommonCardConfigurationView.swift in Sources */ = {isa = PBXBuildFile; fileRef = FCC0BF0630B5D226009859CF /* CommonCardConfigurationView.swift */; };
 		FCC0BF3630B5D226009859CF /* CardElements.swift in Sources */ = {isa = PBXBuildFile; fileRef = FCC0BEFD30B5D226009859CF /* CardElements.swift */; };
+		FCC624CF30C2B68000E459C3 /* ChatInputConfigurationModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = FCC624CE30C2B68000E459C3 /* ChatInputConfigurationModel.swift */; };
+		FCC624D030C2B68000E459C3 /* ChatInputConfigurationModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = FCC624CE30C2B68000E459C3 /* ChatInputConfigurationModel.swift */; };
+		FCC624D130C2B68000E459C3 /* ChatInputConfigurationModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = FCC624CE30C2B68000E459C3 /* ChatInputConfigurationModel.swift */; };
+		FCC624D230C2B68000E459C3 /* ChatInputConfigurationModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = FCC624CE30C2B68000E459C3 /* ChatInputConfigurationModel.swift */; };
+		FCC624D330C2B68000E459C3 /* ChatInputConfigurationModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = FCC624CE30C2B68000E459C3 /* ChatInputConfigurationModel.swift */; };
+		FCC624D530C2B6D900E459C3 /* ChatInputPage.swift in Sources */ = {isa = PBXBuildFile; fileRef = FCC624D430C2B6D900E459C3 /* ChatInputPage.swift */; };
+		FCC624D630C2B6D900E459C3 /* ChatInputPage.swift in Sources */ = {isa = PBXBuildFile; fileRef = FCC624D430C2B6D900E459C3 /* ChatInputPage.swift */; };
+		FCC624D730C2B6D900E459C3 /* ChatInputPage.swift in Sources */ = {isa = PBXBuildFile; fileRef = FCC624D430C2B6D900E459C3 /* ChatInputPage.swift */; };
+		FCC624D830C2B6D900E459C3 /* ChatInputPage.swift in Sources */ = {isa = PBXBuildFile; fileRef = FCC624D430C2B6D900E459C3 /* ChatInputPage.swift */; };
+		FCC624D930C2B6D900E459C3 /* ChatInputPage.swift in Sources */ = {isa = PBXBuildFile; fileRef = FCC624D430C2B6D900E459C3 /* ChatInputPage.swift */; };
+		FCC624E130C2B71E00E459C3 /* ChatInputElement.swift in Sources */ = {isa = PBXBuildFile; fileRef = FCC624E030C2B71E00E459C3 /* ChatInputElement.swift */; };
+		FCC624E230C2B71E00E459C3 /* ChatInputElement.swift in Sources */ = {isa = PBXBuildFile; fileRef = FCC624E030C2B71E00E459C3 /* ChatInputElement.swift */; };
+		FCC624E330C2B71E00E459C3 /* ChatInputElement.swift in Sources */ = {isa = PBXBuildFile; fileRef = FCC624E030C2B71E00E459C3 /* ChatInputElement.swift */; };
+		FCC624E430C2B71E00E459C3 /* ChatInputElement.swift in Sources */ = {isa = PBXBuildFile; fileRef = FCC624E030C2B71E00E459C3 /* ChatInputElement.swift */; };
+		FCC624E530C2B71E00E459C3 /* ChatInputElement.swift in Sources */ = {isa = PBXBuildFile; fileRef = FCC624E030C2B71E00E459C3 /* ChatInputElement.swift */; };
 		FCC9E3BF3076856C00E9E314 /* SkeletonConfigurationView.swift in Sources */ = {isa = PBXBuildFile; fileRef = FCC9E3BB3076856C00E9E314 /* SkeletonConfigurationView.swift */; };
 		FCC9E3C03076856C00E9E314 /* SkeletonElement.swift in Sources */ = {isa = PBXBuildFile; fileRef = FCC9E3BC3076856C00E9E314 /* SkeletonElement.swift */; };
 		FCC9E3C13076856C00E9E314 /* SkeletonPage.swift in Sources */ = {isa = PBXBuildFile; fileRef = FCC9E3BD3076856C00E9E314 /* SkeletonPage.swift */; };
@@ -2342,6 +2357,9 @@
 		FCC0BF0430B5D226009859CF /* CardPage.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CardPage.swift; sourceTree = "<group>"; };
 		FCC0BF0630B5D226009859CF /* CommonCardConfigurationView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CommonCardConfigurationView.swift; sourceTree = "<group>"; };
 		FCC0BF0730B5D226009859CF /* CommonCardContent.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CommonCardContent.swift; sourceTree = "<group>"; };
+		FCC624CE30C2B68000E459C3 /* ChatInputConfigurationModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChatInputConfigurationModel.swift; sourceTree = "<group>"; };
+		FCC624D430C2B6D900E459C3 /* ChatInputPage.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChatInputPage.swift; sourceTree = "<group>"; };
+		FCC624E030C2B71E00E459C3 /* ChatInputElement.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChatInputElement.swift; sourceTree = "<group>"; };
 		FCC9E3BB3076856C00E9E314 /* SkeletonConfigurationView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SkeletonConfigurationView.swift; sourceTree = "<group>"; };
 		FCC9E3BC3076856C00E9E314 /* SkeletonElement.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SkeletonElement.swift; sourceTree = "<group>"; };
 		FCC9E3BD3076856C00E9E314 /* SkeletonPage.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SkeletonPage.swift; sourceTree = "<group>"; };
@@ -3439,6 +3457,7 @@
 		51F49C832E57437E00D50BC4 /* Controls */ = {
 			isa = PBXGroup;
 			children = (
+				FCC624C730C2B60700E459C3 /* ChatInput */,
 				FCDDFBB22F2B69DA00389D8D /* PasswordInput */,
 				953E02432F7D3AE100550DD6 /* PinCodeInput */,
 				513442062D75B880000B5DE4 /* Checkbox */,
@@ -4831,6 +4850,14 @@
 				FCC0BEFD30B5D226009859CF /* CardElements.swift */,
 			);
 			path = Cards;
+		FCC624C730C2B60700E459C3 /* ChatInput */ = {
+			isa = PBXGroup;
+			children = (
+				FCC624E030C2B71E00E459C3 /* ChatInputElement.swift */,
+				FCC624D430C2B6D900E459C3 /* ChatInputPage.swift */,
+				FCC624CE30C2B68000E459C3 /* ChatInputConfigurationModel.swift */,
+			);
+			path = ChatInput;
 			sourceTree = "<group>";
 		};
 		FCC9E3BE3076856C00E9E314 /* Skeleton */ = {
@@ -5365,6 +5392,7 @@
 				953EDDEF302FCCE10008FEA7 /* BorderTokenPage.swift in Sources */,
 				953EDDF0302FCCE10008FEA7 /* ColorTokenElement.swift in Sources */,
 				953EDDF1302FCCE10008FEA7 /* ColorTokenPage.swift in Sources */,
+				FCC624D630C2B6D900E459C3 /* ChatInputPage.swift in Sources */,
 				953EDDF2302FCCE10008FEA7 /* SpaceTokenCommonIllustration.swift in Sources */,
 				953EDDF3302FCCE10008FEA7 /* SpaceBasicTokenIllustrations.swift in Sources */,
 				953EDDF4302FCCE10008FEA7 /* SpaceGapTokenIllustrations.swift in Sources */,
@@ -5640,6 +5668,7 @@
 				0794FCDB2D9155D900A9373A /* UIUserInterfaceStyle+extension.swift in Sources */,
 				079B4A1A2E49C78F0039FC26 /* OrangeCompactTheme+TagSnapshotsTests.swift in Sources */,
 				515EE9A42E2133F200A60E96 /* SoshTheme+ChipsSnapshotsTests.swift in Sources */,
+				FCC624D130C2B68000E459C3 /* ChatInputConfigurationModel.swift in Sources */,
 				51A217612E325ED500562BE0 /* OrangeCompactTheme+LinkSnapshotsTests.swift in Sources */,
 				6D43136D2CEF400D004E6886 /* DesignToolboxCode.swift in Sources */,
 				FC8FD1582F3644450002A49B /* OrangeCompactTheme+BulletListSnapshotsTests.swift in Sources */,
@@ -5750,6 +5779,7 @@
 				0762276C2DA93D62009C3632 /* DesignToolboxColorPicker.swift in Sources */,
 				51A217842E325FE600562BE0 /* WireframeTheme+TokensFontSnapshotsTests.swift in Sources */,
 				FC4799CE2F485617005F349B /* OrangeCompactTheme+InlineAlertSnapshotsTests.swift in Sources */,
+				FCC624E430C2B71E00E459C3 /* ChatInputElement.swift in Sources */,
 				51E015A02E2AA82C00A86512 /* OrangeCompactTheme+TokensOpacitySnapshotsTests.swift in Sources */,
 				FCDECD8F303ED7A40069D50A /* ProgressIndicator+extension.swift in Sources */,
 				51952A8F2D3FA24C0068B807 /* OrangeTheme+TokensOpacitySnapshotsTests.swift in Sources */,
@@ -5874,6 +5904,7 @@
 				953ED9F2302FC3B90008FEA7 /* ListItemLeadingConfiguration.swift in Sources */,
 				953ED9F3302FC3B90008FEA7 /* ListItemTextsConfiguration.swift in Sources */,
 				953ED9F4302FC3B90008FEA7 /* ListItemTrailingConfiguration.swift in Sources */,
+				FCC624D230C2B68000E459C3 /* ChatInputConfigurationModel.swift in Sources */,
 				953ED9F5302FC3B90008FEA7 /* NavigationListItemConfiguration.swift in Sources */,
 				953ED9F6302FC3B90008FEA7 /* NavigationListItemElement.swift in Sources */,
 				877892B8A25D55582AE5D08D /* ActionListItemElement.swift in Sources */,
@@ -6006,6 +6037,7 @@
 				0786A9E22E0AAB6600976098 /* CheckboxItemIndeterminatePage.swift in Sources */,
 				51F676DB2E0D45FA00C15CB6 /* A11YIdentifiers.swift in Sources */,
 				0786A9E32E0AAB6600976098 /* CheckboxItemIndeterminateElement.swift in Sources */,
+				FCC624D930C2B6D900E459C3 /* ChatInputPage.swift in Sources */,
 				0786A9E42E0AAB6600976098 /* OUDSCheckboxIndicatorState+extension.swift in Sources */,
 				07EB47022E1801D000B94EC2 /* BadgeCountConfigurationView.swift in Sources */,
 				07CF42742CA3EC58000BD03E /* CardIllustration.swift in Sources */,
@@ -6051,6 +6083,8 @@
 				07AA1100FF0000000000AB03 /* TextAreaConfigurationView.swift in Sources */,
 				07F75A372CC644C80004F1AD /* NamedSpace+Scaled.swift in Sources */,
 				0765B4A62CC15C9D00E69359 /* NamedColor.swift in Sources */,
+				FCC624E130C2B71E00E459C3 /* ChatInputElement.swift in Sources */,
+				073543112CA154DE001187EA /* Card.swift in Sources */,
 				075C71392CECC50F00B93FC3 /* SpaceBasicTokenIllustrations.swift in Sources */,
 				0784B2732CCB8CC800299C10 /* NamedSize+IconDecorative.swift in Sources */,
 				07F75A432CC654050004F1AD /* NameSpace+PaddingBlock.swift in Sources */,
@@ -6196,6 +6230,7 @@
 				953EDC99302FC69E0008FEA7 /* HeadingConfigurationView.swift in Sources */,
 				953EDC9A302FC69E0008FEA7 /* BodyElement.swift in Sources */,
 				953EDC9B302FC69E0008FEA7 /* BodyPage.swift in Sources */,
+				FCC624CF30C2B68000E459C3 /* ChatInputConfigurationModel.swift in Sources */,
 				953EDC9C302FC69E0008FEA7 /* BodyConfigurationView.swift in Sources */,
 				953EDC9D302FC69E0008FEA7 /* LabelElement.swift in Sources */,
 				953EDC9E302FC69E0008FEA7 /* LabelPage.swift in Sources */,
@@ -6327,6 +6362,7 @@
 				3E6619E6218EBD334ACEA5B2 /* SuggestionChipConfigurationView.swift in Sources */,
 				0245346935012513A7E61B89 /* SuggestionChipElement.swift in Sources */,
 				1F75DF7E573004B25A38513B /* SuggestionChipPage.swift in Sources */,
+				FCC624D730C2B6D900E459C3 /* ChatInputPage.swift in Sources */,
 				953ED99A302FC3330008FEA7 /* UserDefaultsWrapper.swift in Sources */,
 				0C21D678E5228FB6019DECFC /* CheckboxPickerConfiguration.swift in Sources */,
 				08224754A9DE8C595EB660D6 /* CheckboxPickerElement.swift in Sources */,
@@ -6372,6 +6408,7 @@
 				15BBE8EBC90D96497F4467F1 /* RadioPickerElement.swift in Sources */,
 				19B33C5BA421E5FC26043A51 /* CheckboxPage.swift in Sources */,
 				A1A56F609A601DC9820F2362 /* ToolBarBottomPage.swift in Sources */,
+				FCC624E230C2B71E00E459C3 /* ChatInputElement.swift in Sources */,
 				078C8C020FD6F3ED092B17FF /* DesignToolboxDisclosureGroup.swift in Sources */,
 				0109A0415101CD90820FA608 /* ColoredSurfacePage.swift in Sources */,
 				AFE6E083E537385C23176829 /* AlertMessageConfigurationView.swift in Sources */,
@@ -6428,6 +6465,7 @@
 				953EDA61302FC4A20008FEA7 /* PasswordInputElement.swift in Sources */,
 				953EDA62302FC4A20008FEA7 /* PasswordInputPage.swift in Sources */,
 				953EDA66302FC4A20008FEA7 /* CheckboxConfiguration.swift in Sources */,
+				FCC624D330C2B68000E459C3 /* ChatInputConfigurationModel.swift in Sources */,
 				953EDA67302FC4A20008FEA7 /* CheckboxElement.swift in Sources */,
 				953EDA68302FC4A20008FEA7 /* CheckboxPage.swift in Sources */,
 				953EDA69302FC4A20008FEA7 /* CheckboxIndeterminateConfiguration.swift in Sources */,
@@ -6536,6 +6574,7 @@
 				953EDACB302FC4A20008FEA7 /* LinkPage.swift in Sources */,
 				953EDACC302FC4A20008FEA7 /* ComponentsPage.swift in Sources */,
 				953EDACD302FC4A20008FEA7 /* TypographyElements.swift in Sources */,
+				FCC624E330C2B71E00E459C3 /* ChatInputElement.swift in Sources */,
 				953EDACE302FC4A20008FEA7 /* DisplayElement.swift in Sources */,
 				953EDACF302FC4A20008FEA7 /* DisplayPage.swift in Sources */,
 				953EDAD0302FC4A20008FEA7 /* DisplayConfigurationView.swift in Sources */,
@@ -6624,6 +6663,7 @@
 				953EDB1B302FC4A20008FEA7 /* ElevationTokenElement.swift in Sources */,
 				953EDB1C302FC4A20008FEA7 /* ElevationTokenPage.swift in Sources */,
 				953EDB1D302FC4A20008FEA7 /* NamedGrid.swift in Sources */,
+				FCC624D830C2B6D900E459C3 /* ChatInputPage.swift in Sources */,
 				953EDB1E302FC4A20008FEA7 /* GridTokenElement.swift in Sources */,
 				953EDB1F302FC4A20008FEA7 /* GridTokenPage.swift in Sources */,
 				953EDB20302FC4A20008FEA7 /* OpacityIllustration.swift in Sources */,
@@ -6773,6 +6813,7 @@
 				953EDB94302FC5A60008FEA7 /* BadgeIconPage.swift in Sources */,
 				953EDB95302FC5A60008FEA7 /* BadgeIconElement.swift in Sources */,
 				953EDB96302FC5A60008FEA7 /* BadgeStandardConfigurationView.swift in Sources */,
+				FCC624D030C2B68000E459C3 /* ChatInputConfigurationModel.swift in Sources */,
 				953EDB97302FC5A60008FEA7 /* BadgeStandardPage.swift in Sources */,
 				953EDB98302FC5A60008FEA7 /* BadgeStandardElement.swift in Sources */,
 				953EDB99302FC5A60008FEA7 /* BadgeElements.swift in Sources */,
@@ -6904,6 +6945,7 @@
 				953EDC04302FC5A60008FEA7 /* NamedColor+Surface.swift in Sources */,
 				953EDC05302FC5A60008FEA7 /* ColorTokenElement.swift in Sources */,
 				953EDC06302FC5A60008FEA7 /* ColorTokenPage.swift in Sources */,
+				FCC624D530C2B6D900E459C3 /* ChatInputPage.swift in Sources */,
 				953EDC07302FC5A60008FEA7 /* SpaceTokenCommonIllustration.swift in Sources */,
 				953EDC08302FC5A60008FEA7 /* SpaceBasicTokenIllustrations.swift in Sources */,
 				953EDC09302FC5A60008FEA7 /* SpaceGapTokenIllustrations.swift in Sources */,
@@ -6949,6 +6991,7 @@
 				953EDC31302FC5A60008FEA7 /* String+extension.swift in Sources */,
 				953EDC32302FC5A60008FEA7 /* WebView.swift in Sources */,
 				953EDC33302FC5A60008FEA7 /* Bundle+extension.swift in Sources */,
+				FCC624E530C2B71E00E459C3 /* ChatInputElement.swift in Sources */,
 				953EDC34302FC5A60008FEA7 /* View+extensions.swift in Sources */,
 				953EDC35302FC5A60008FEA7 /* TVOSShims.swift in Sources */,
 				953EDC36302FC5A60008FEA7 /* DesignToolbox.swift in Sources */,
@@ -7956,7 +7999,7 @@
 			isa = XCRemoteSwiftPackageReference;
 			repositoryURL = "https://github.com/Orange-OpenSource/ouds-ios";
 			requirement = {
-				branch = develop;
+				branch = "1790-in-library-implement-chat-input-component";
 				kind = branch;
 			};
 		};

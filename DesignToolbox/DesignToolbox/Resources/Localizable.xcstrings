@@ -2536,6 +2536,168 @@
       },
       "shouldTranslate" : false
     },
+    "app_components_chatInput_bottomIconButtonCount_tech" : {
+      "comment" : "Component - ChatInput",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bottom icon button %@"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bottom icon button %@"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bottom icon button %@"
+          }
+        }
+      },
+      "shouldTranslate" : false
+    },
+    "app_components_chatInput_firstBottomIconButton_a11y" : {
+      "comment" : "Component - ChatInput",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "First bottom icon button"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Premier bouton du bas"
+          }
+        }
+      }
+    },
+    "app_components_chatInput_lastBottomIconAction_tech" : {
+      "comment" : "Component - ChatInput",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Last bottom icon action"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Last bottom icon action"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Last bottom icon action"
+          }
+        }
+      },
+      "shouldTranslate" : false
+    },
+    "app_components_chatInput_secondBottomIconButton_a11y" : {
+      "comment" : "Component - ChatInput",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "الزر الثاني من الأسفل"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Second bottom icon button"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Deuxième bouton du bas"
+          }
+        }
+      }
+    },
+    "app_components_chatInput_tech" : {
+      "comment" : "Component - ChatInput",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ChatInput"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ChatInput"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ChatInput"
+          }
+        }
+      },
+      "shouldTranslate" : false
+    },
+    "app_components_chatInput_thirdBottomIconButton_a11y" : {
+      "comment" : "Component - ChatInput",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "الزر الثالث من الأسفل"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Third bottom icon button"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Troisième bouton du bas"
+          }
+        }
+      }
+    },
+    "app_components_chatIpnut_description_text" : {
+      "comment" : "Component - ChatInput",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Description"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Description"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Description"
+          }
+        }
+      }
+    },
     "app_components_checkbox_checkbox_description_text" : {
       "comment" : "Component - Checkbox",
       "extractionState" : "manual",

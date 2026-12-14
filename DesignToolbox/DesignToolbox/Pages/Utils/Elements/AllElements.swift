@@ -73,7 +73,11 @@ enum AllElements {
             BadgeElements(),
             BulletListElement(),
             ButtonElement(),
+<<<<<<< HEAD
             CardElements(),
+=======
+            ChatInputElement(),
+>>>>>>> 8329f7849 (feat: add configuraito of chat input)
             CheckboxElements(),
             ChipElements(),
             ColoredSurfaceElement(),
@@ -100,7 +104,11 @@ enum AllElements {
             BadgeElements(),
             BulletListElement(),
             ButtonElement(),
+<<<<<<< HEAD
             CardElements(),
+=======
+            ChatInputElement(),
+>>>>>>> 8329f7849 (feat: add configuraito of chat input)
             CheckboxElements(),
             ChipElements(),
             ColoredSurfaceElement(),

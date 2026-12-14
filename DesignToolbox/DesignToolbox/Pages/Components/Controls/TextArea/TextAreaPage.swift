@@ -52,24 +52,12 @@ struct TextAreaDemo: View {
                      text: $configurationModel.text,
                      placeholder: configurationModel.placeholderText,
                      helperText: configurationModel.computedHelperText,
-                     helperLink: helperLink,
+                     helperLink: configurationModel.helperLink(openUrlAction: openUrl),
                      isOutlined: configurationModel.isOutlined,
                      constrainedMaxWidth: configurationModel.constrainedMaxWidth,
                      constrainedMaxHeight: configurationModel.constrainedMaxHeight,
                      status: configurationModel.computedStatus)
             .showSkeleton(isVisible: configurationModel.showSkeleton)
-    }
-
-    private var helperLink: OUDSTextArea.Helperlink? {
-        guard !configurationModel.helperLinkText.isEmpty,
-              let url = URL(string: "https://unified-design-system.orange.com/")
-        else {
-            return nil
-        }
-
-        return .init(text: configurationModel.helperLinkText) {
-            openUrl.callAsFunction(url)
-        }
     }
 }
 

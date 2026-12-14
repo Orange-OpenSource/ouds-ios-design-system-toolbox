@@ -63,7 +63,7 @@ enum TextAreaStatus: DesignToolboxEnumLocalizedRepresentable {
 // MARK: - TextArea Configuration Model
 
 /// The model shared between `TextAreaConfigurationView` and `TextAreaDemo`.
-final class TextAreaConfigurationModel: ComponentConfiguration {
+class TextAreaConfigurationModel: ComponentConfiguration {
 
     // MARK: Stored properties
 
@@ -181,6 +181,19 @@ final class TextAreaConfigurationModel: ComponentConfiguration {
             return try AttributedString(markdown: helperText)
         } catch {
             return AttributedString("Supposed to be valid Markdown")
+        }
+    }
+
+    @MainActor
+    func helperLink(openUrlAction: OpenURLAction) -> OUDSTextArea.Helperlink? {
+        guard !helperLinkText.isEmpty,
+              let url = URL(string: "https://unified-design-system.orange.com/")
+        else {
+            return nil
+        }
+
+        return .init(text: helperLinkText) {
+            openUrlAction.callAsFunction(url)
         }
     }
 
