@@ -51,6 +51,7 @@ struct ChatInputDemo: View {
                       helperText: configurationModel.computedHelperText,
                       helperLink: configurationModel.helperLink(openUrlAction: openUrl),
                       bottomIconButton: configurationModel.bottomIconButtons(from: theme),
+                      bottomContent: bottomContent,
                       isOutlined: configurationModel.isOutlined,
                       constrainedMaxWidth: configurationModel.constrainedMaxWidth,
                       constrainedMaxHeight: configurationModel.constrainedMaxHeight,
@@ -59,5 +60,13 @@ struct ChatInputDemo: View {
             // Send action here
         }
         .showSkeleton(isVisible: configurationModel.showSkeleton)
+    }
+
+    var bottomContent: AnyView? {
+        if configurationModel.hasBottomContent {
+            AnyView(OUDSLabel(text: "Content"))
+        } else {
+            nil
+        }
     }
 }

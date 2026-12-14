@@ -2561,6 +2561,24 @@
       },
       "shouldTranslate" : false
     },
+    "app_components_chatInput_description_text" : {
+      "comment" : "Component - Chat Input",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Chat input is a UI element that enables users to compose and send messages within a conversational interface."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Un Chat input (ou zone de chat) est un élément d\\'interface qui permet aux utilisateurs de rédiger et d\\'envoyer des messages au sein d\\'une interface conversationnelle.</string>"
+          }
+        }
+      }
+    },
     "app_components_chatInput_firstBottomIconButton_a11y" : {
       "comment" : "Component - ChatInput",
       "localizations" : {
@@ -3429,6 +3447,31 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Background"
+          }
+        }
+      },
+      "shouldTranslate" : false
+    },
+    "app_components_common_bottomSlot_tech" : {
+      "comment" : "Component - Common",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bottom slot"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bottom slot"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bottom slot"
           }
         }
       },
@@ -5307,31 +5350,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Bold label"
-          }
-        }
-      },
-      "shouldTranslate" : false
-    },
-    "app_components_listItem_bottomSlot_tech" : {
-      "comment" : "Component - List item",
-      "extractionState" : "manual",
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Bottom slot"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Bottom slot"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Bottom slot"
           }
         }
       },

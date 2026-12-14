@@ -22,6 +22,10 @@ final class ChatInputConfigurationModel: TextAreaConfigurationModel {
     static let minBottomIconButtonCount = 0
     static let maxBottomIconButtonCount = 3
 
+    @Published var hasBottomContent: Bool {
+        didSet { updateCode() }
+    }
+
     @Published var bottomIconButtonCount: Int {
         didSet { updateCode() }
     }
@@ -34,6 +38,7 @@ final class ChatInputConfigurationModel: TextAreaConfigurationModel {
 
     override init() {
 
+        hasBottomContent = false
         bottomIconButtonCount = Self.minBottomIconButtonCount
         lastBottomIconAppearance = .tintedIcon
 
@@ -113,6 +118,8 @@ struct ChatInputConfigurationView: View {
                                selection: $configurationModel.lastBottomIconAppearance,
                                chips: DefinedStatusIcons.chips)
                     .disabled(configurationModel.bottomIconButtonCount == 0)
+
+                OUDSSwitchItem("app_components_common_bottomSlot_tech", isOn: $configurationModel.hasBottomContent)
 
                 OUDSChipPicker(title: "app_components_common_status_tech",
                                selection: $configurationModel.status,

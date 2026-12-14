@@ -181,7 +181,7 @@ struct ListItemTextsConfiguration: View {
 
             OUDSSwitchItem("app_components_listItem_textSlot_tech", isOn: $configurationModel.hasSlot)
 
-            OUDSSwitchItem("app_components_listItem_bottomSlot_tech", isOn: $configurationModel.hasBottomSlot)
+            OUDSSwitchItem("app_components_common_bottomSlot_tech", isOn: $configurationModel.hasBottomSlot)
         }
         .padding(.horizontal, theme.spaces.fixedMedium)
     }
