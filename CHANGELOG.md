@@ -6,6 +6,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased](https://github.com/Orange-OpenSource/ouds-ios/compare/4.0.0...develop)
 
+### Added
+
+- [Library] `line tabs` and `contained tabs` components (Orange-OpenSource/ouds-ios#410) 
+
 ### Changed
 
 - [DesignToolbox] RubyGem dependency `fastlane` from v2.241.2 to v2.243.0
@@ -26,9 +30,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - [Library] `action card` component (Orange-OpenSource/ouds-ios#1868)
 - [Library] `card` component (Orange-OpenSource/ouds-ios#533)
 - [Library] `alert banner` component (Orange-OpenSource/ouds-ios#1665)
-- [DesignToolbox] A Tabs page with Tabs line and Tabs contained subpages (names are not translated), justified distribution, four layouts, trailing badges/tags, rich labels, skeleton, grid/sticky settings, an item-count stepper, neutral inline-alert content per selected tab, data-builder examples and snapshot test coverage
-- [DesignToolbox] A Tabs page with line and contained examples, justified and start-aligned distributions, optional previous/next buttons, an expandable tab, four layouts, trailing badges/tags, rich labels, skeleton, grid/sticky settings, data-builder examples and snapshot test coverage
-- [DesignToolbox] A Tabs page with line and contained examples, justified and start-aligned distributions, optional previous/next buttons, four layouts, trailing badges/tags, rich labels, skeleton, grid/sticky settings, data-builder examples and snapshot test coverage
 - [DesignToolbox] Change some initial settings of components (Orange-OpenSource/ouds-ios#1906)
 - [DesignToolbox] Tag and inline alert for draft and WIP status of components (Orange-OpenSource/ouds-ios#1850)
 - [Library] `action list item` component (Orange-OpenSource/ouds-ios#1771)
