@@ -59,8 +59,8 @@ open class TabsSnapshotsTestsTestCase: XCTestCase {
                 SnapshotGridCell(caption: "Previous disabled / Next enabled") {
                     AnyView(self.scrollableTabs(contained: contained, previous: true, next: true))
                 },
-                SnapshotGridCell(caption: "RTL / Expanded") {
-                    AnyView(self.scrollableTabs(contained: contained, previous: true, next: true, expanded: true)
+                SnapshotGridCell(caption: "RTL") {
+                    AnyView(self.scrollableTabs(contained: contained, previous: true, next: true)
                         .environment(\.layoutDirection, .rightToLeft))
                 },
             ]
@@ -71,14 +71,11 @@ open class TabsSnapshotsTestsTestCase: XCTestCase {
     @MainActor @ViewBuilder private func scrollableTabs(
         contained: Bool,
         previous: Bool,
-        next: Bool,
-        expanded: Bool = false) -> some View
+        next: Bool) -> some View
     {
         let distribution = OUDSTabsDistribution.startAligned(showsPreviousButton: previous, showsNextButton: next)
         let items = (0 ..< 5).map { index in
-            OUDSTabItem(tag: index,
-                        label: .raw("Section \(index + 1)"),
-                        type: index == 0 ? .expand(isExpanded: .constant(expanded)) : .default)
+            OUDSTabItem(tag: index, label: .raw("Section \(index + 1)"))
         }
         if contained {
             OUDSContainedTabs(selection: .constant(0), tabs: items, distribution: distribution)

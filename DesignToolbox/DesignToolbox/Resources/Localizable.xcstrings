@@ -7555,34 +7555,6 @@
         "fr" : { "stringUnit" : { "state" : "translated", "value" : "Afficher le bouton Suivant" } }
       }
     },
-    "app_components_tabs_itemType" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : { "stringUnit" : { "state" : "translated", "value" : "Last tab type" } },
-        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Type du dernier onglet" } }
-      }
-    },
-    "app_components_tabs_defaultType" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : { "stringUnit" : { "state" : "translated", "value" : "Default" } },
-        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Par défaut" } }
-      }
-    },
-    "app_components_tabs_expandType" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : { "stringUnit" : { "state" : "translated", "value" : "Expand" } },
-        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Dépliable" } }
-      }
-    },
-    "app_components_tabs_expandedContent" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : { "stringUnit" : { "state" : "translated", "value" : "Additional tab content" } },
-        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Contenu supplémentaire de l’onglet" } }
-      }
-    },
     "app_components_tabs_details" : {
       "extractionState" : "manual",
       "localizations" : {

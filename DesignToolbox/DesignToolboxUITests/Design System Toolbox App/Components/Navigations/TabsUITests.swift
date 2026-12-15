@@ -16,7 +16,7 @@ import XCTest
 // swiftlint:disable required_deinit
 
 final class TabsUITests: AppTestCase {
-    @MainActor func testStartAlignedControlsAndExpandKeepTheSelectedTab() {
+    @MainActor func testStartAlignedControlsScrollWithoutChangingSelection() {
         let app = launchApp()
         goToComponentsSheet(app)
         let tabs = app.buttons["Tabs"].firstMatch
@@ -34,7 +34,6 @@ final class TabsUITests: AppTestCase {
         XCTAssertFalse(next.exists)
         tapOtherElement(withA11yIdentifier: "tabs_config_show_previous", app)
         tapOtherElement(withA11yIdentifier: "tabs_config_show_next", app)
-        tapButton(withWording: "app_components_tabs_expandType", app)
 
         XCTAssertTrue(previous.waitForExistence(timeout: 5))
         XCTAssertFalse(previous.isEnabled)
@@ -45,17 +44,19 @@ final class TabsUITests: AppTestCase {
         XCTAssertFalse(next.isEnabled)
         XCTAssertTrue(previous.isEnabled)
 
-        let expandableTab = app.buttons["tabs_item_3"].firstMatch
-        XCTAssertEqual(expandableTab.value as? String, wording(for: "core_tabs_collapsed_a11y"))
-        expandableTab.tap()
-        XCTAssertEqual(expandableTab.value as? String, wording(for: "core_tabs_expanded_a11y"))
-        XCTAssertFalse(expandableTab.isSelected)
-
         for _ in 0 ..< 4 where previous.isEnabled {
             previous.tap()
         }
         XCTAssertFalse(previous.isEnabled)
-        isButton(withAccessibleIdentifier: "tabs_item_0", selected: true, app)
+        XCTAssertTrue(next.isEnabled)
+
+        let labelFormat = wording(for: "app_components_tabs_scrollLabel")
+        let first = app.buttons[String(format: labelFormat, "1")].firstMatch
+        let second = app.buttons[String(format: labelFormat, "2")].firstMatch
+        XCTAssertTrue(first.isSelected)
+        second.tap()
+        XCTAssertTrue(second.isSelected)
+        XCTAssertFalse(first.isSelected)
     }
 }
 
