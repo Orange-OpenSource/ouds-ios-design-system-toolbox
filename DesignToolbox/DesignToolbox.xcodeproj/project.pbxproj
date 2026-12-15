@@ -82,6 +82,11 @@
 		07AA1100FF0000000000AB02 /* TextAreaElement.swift in Sources */ = {isa = PBXBuildFile; fileRef = 07AA1100FF0000000000AA02 /* TextAreaElement.swift */; };
 		07AA1100FF0000000000AB03 /* TextAreaConfigurationView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 07AA1100FF0000000000AA01 /* TextAreaConfigurationView.swift */; };
 		07AA1100FF0000000000AB10 /* TextAreaSnapshotsTestsTestCase.swift in Sources */ = {isa = PBXBuildFile; fileRef = 07AA1100FF0000000000AA10 /* TextAreaSnapshotsTestsTestCase.swift */; };
+		07AA1100FF0000000000AC10 /* ChatInputSnapshotsTestsTestCase.swift in Sources */ = {isa = PBXBuildFile; fileRef = 07AA1100FF0000000000AD10 /* ChatInputSnapshotsTestsTestCase.swift */; };
+		07AA1100FF0000000000AC11 /* OrangeTheme+ChatInputSnapshotsTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 07AA1100FF0000000000AD11 /* OrangeTheme+ChatInputSnapshotsTests.swift */; };
+		07AA1100FF0000000000AC12 /* OrangeCompactTheme+ChatInputSnapshotsTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 07AA1100FF0000000000AD12 /* OrangeCompactTheme+ChatInputSnapshotsTests.swift */; };
+		07AA1100FF0000000000AC13 /* SoshTheme+ChatInputSnapshotsTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 07AA1100FF0000000000AD13 /* SoshTheme+ChatInputSnapshotsTests.swift */; };
+		07AA1100FF0000000000AC14 /* WireframeTheme+ChatInputSnapshotsTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 07AA1100FF0000000000AD14 /* WireframeTheme+ChatInputSnapshotsTests.swift */; };
 		07AA1100FF0000000000AB11 /* OrangeTheme+TextAreaSnapshotsTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 07AA1100FF0000000000AA11 /* OrangeTheme+TextAreaSnapshotsTests.swift */; };
 		07AA1100FF0000000000AB12 /* OrangeCompactTheme+TextAreaSnapshotsTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 07AA1100FF0000000000AA12 /* OrangeCompactTheme+TextAreaSnapshotsTests.swift */; };
 		07AA1100FF0000000000AB13 /* SoshTheme+TextAreaSnapshotsTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 07AA1100FF0000000000AA13 /* SoshTheme+TextAreaSnapshotsTests.swift */; };
@@ -1915,6 +1920,11 @@
 		07AA1100FF0000000000AA02 /* TextAreaElement.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TextAreaElement.swift; sourceTree = "<group>"; };
 		07AA1100FF0000000000AA03 /* TextAreaPage.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TextAreaPage.swift; sourceTree = "<group>"; };
 		07AA1100FF0000000000AA10 /* TextAreaSnapshotsTestsTestCase.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TextAreaSnapshotsTestsTestCase.swift; sourceTree = "<group>"; };
+		07AA1100FF0000000000AD10 /* ChatInputSnapshotsTestsTestCase.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChatInputSnapshotsTestsTestCase.swift; sourceTree = "<group>"; };
+		07AA1100FF0000000000AD11 /* OrangeTheme+ChatInputSnapshotsTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "OrangeTheme+ChatInputSnapshotsTests.swift"; sourceTree = "<group>"; };
+		07AA1100FF0000000000AD12 /* OrangeCompactTheme+ChatInputSnapshotsTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "OrangeCompactTheme+ChatInputSnapshotsTests.swift"; sourceTree = "<group>"; };
+		07AA1100FF0000000000AD13 /* SoshTheme+ChatInputSnapshotsTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "SoshTheme+ChatInputSnapshotsTests.swift"; sourceTree = "<group>"; };
+		07AA1100FF0000000000AD14 /* WireframeTheme+ChatInputSnapshotsTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "WireframeTheme+ChatInputSnapshotsTests.swift"; sourceTree = "<group>"; };
 		07AA1100FF0000000000AA11 /* OrangeTheme+TextAreaSnapshotsTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "OrangeTheme+TextAreaSnapshotsTests.swift"; sourceTree = "<group>"; };
 		07AA1100FF0000000000AA12 /* OrangeCompactTheme+TextAreaSnapshotsTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "OrangeCompactTheme+TextAreaSnapshotsTests.swift"; sourceTree = "<group>"; };
 		07AA1100FF0000000000AA13 /* SoshTheme+TextAreaSnapshotsTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "SoshTheme+TextAreaSnapshotsTests.swift"; sourceTree = "<group>"; };
@@ -3635,6 +3645,7 @@
 				518EC0A72E1FF2C000FC77E4 /* RadioButtonSnapshotsTestsTestCase.swift */,
 				518EC0AF2E1FF2E800FC77E4 /* SwitchSnapshotsTestsTestCase.swift */,
 				07AA1100FF0000000000AA10 /* TextAreaSnapshotsTestsTestCase.swift */,
+				07AA1100FF0000000000AD10 /* ChatInputSnapshotsTestsTestCase.swift */,
 				072BB4532E68937E00A4DF2D /* TextInputSnapshotsTestsTestCase.swift */,
 				9596D20F2F7D7E5700DB6136 /* PinCodeInputSnapshotsTestsTestCase.swift */,
 				FCF02BB32F30E4A600F2013F /* PasswordInputSnapshotsTestsTestCase.swift */,
@@ -3651,6 +3662,7 @@
 				518EC0992E1FF28300FC77E4 /* SoshTheme+RadioButtonSnapshotsTests.swift */,
 				518EC09A2E1FF28300FC77E4 /* SoshTheme+SwitchSnapshotsTests.swift */,
 				07AA1100FF0000000000AA13 /* SoshTheme+TextAreaSnapshotsTests.swift */,
+				07AA1100FF0000000000AD13 /* SoshTheme+ChatInputSnapshotsTests.swift */,
 				072BB4552E69704C00A4DF2D /* SoshTheme+TextInputSnapshotsTests.swift */,
 				FCF02BB52F30EC4B00F2013F /* SoshTheme+PasswordInputSnapshotsTests.swift */,
 			);
@@ -3665,6 +3677,7 @@
 				518EC0732E1FF23800FC77E4 /* OrangeTheme+RadioButtonSnapshotsTests.swift */,
 				518EC0742E1FF23800FC77E4 /* OrangeTheme+SwitchSnapshotsTests.swift */,
 				07AA1100FF0000000000AA11 /* OrangeTheme+TextAreaSnapshotsTests.swift */,
+				07AA1100FF0000000000AD11 /* OrangeTheme+ChatInputSnapshotsTests.swift */,
 				072BB4572E69726D00A4DF2D /* OrangeTheme+TextInputSnapshotsTests.swift */,
 				9596D2112F7D80D000DB6136 /* OrangeTheme+PinCodeInputSnapshotsTests.swift */,
 				FCF02BB72F30EC7700F2013F /* OrangeTheme+PasswordInputSnapshotsTests.swift */,
@@ -3682,6 +3695,7 @@
 				51A2175A2E325ED500562BE0 /* OrangeCompactTheme+RadioButtonSnapshotsTests.swift */,
 				51A2175B2E325ED500562BE0 /* OrangeCompactTheme+SwitchSnapshotsTests.swift */,
 				07AA1100FF0000000000AA12 /* OrangeCompactTheme+TextAreaSnapshotsTests.swift */,
+				07AA1100FF0000000000AD12 /* OrangeCompactTheme+ChatInputSnapshotsTests.swift */,
 				072BB4592E6972B200A4DF2D /* OrangeCompactTheme+TextInputSnapshotsTests.swift */,
 			);
 			path = Controls;
@@ -3696,6 +3710,7 @@
 				51A2176B2E325F7F00562BE0 /* WireframeTheme+RadioButtonSnapshotsTests.swift */,
 				51A2176C2E325F7F00562BE0 /* WireframeTheme+SwitchSnapshotsTests.swift */,
 				07AA1100FF0000000000AA14 /* WireframeTheme+TextAreaSnapshotsTests.swift */,
+				07AA1100FF0000000000AD14 /* WireframeTheme+ChatInputSnapshotsTests.swift */,
 				072BB45D2E69733500A4DF2D /* WireframeTheme+TextInputSnapshotsTests.swift */,
 				FCF02BBB2F30ECAB00F2013F /* WireframeTheme+PasswordInputSnapshotsTests.swift */,
 			);
@@ -5631,6 +5646,7 @@
 				518EC0772E1FF23800FC77E4 /* OrangeTheme+CheckboxSnapshotsTests.swift in Sources */,
 				072BB45A2E6972B200A4DF2D /* OrangeCompactTheme+TextInputSnapshotsTests.swift in Sources */,
 				07AA1100FF0000000000AB12 /* OrangeCompactTheme+TextAreaSnapshotsTests.swift in Sources */,
+				07AA1100FF0000000000AC12 /* OrangeCompactTheme+ChatInputSnapshotsTests.swift in Sources */,
 				518EC0782E1FF23800FC77E4 /* OrangeTheme+DividerSnapshotsTests.swift in Sources */,
 				FCF02BB42F30E4A600F2013F /* PasswordInputSnapshotsTestsTestCase.swift in Sources */,
 				518EC0792E1FF23800FC77E4 /* OrangeTheme+LinkSnapshotsTests.swift in Sources */,
@@ -5642,6 +5658,7 @@
 				FCDD1BD230B71C64004FA1F2 /* CardConfigurationModel.swift in Sources */,
 				95D6AAD12F9BC59C00A0F83A /* NamedColor+Decorative.swift in Sources */,
 				07AA1100FF0000000000AB14 /* WireframeTheme+TextAreaSnapshotsTests.swift in Sources */,
+				07AA1100FF0000000000AC14 /* WireframeTheme+ChatInputSnapshotsTests.swift in Sources */,
 				51A217622E325ED500562BE0 /* OrangeCompactTheme+SwitchSnapshotsTests.swift in Sources */,
 				5115808A2E730E0600DFFE4E /* OUDSTheme+Name.swift in Sources */,
 				51A2177E2E325FE600562BE0 /* WireframeTheme+TokensColorSnapshotsTests.swift in Sources */,
@@ -5654,6 +5671,7 @@
 				51417C212E1BF57F000266C8 /* TokensSizeSnapshotsTestsTestCase.swift in Sources */,
 				072BB4582E69726D00A4DF2D /* OrangeTheme+TextInputSnapshotsTests.swift in Sources */,
 				07AA1100FF0000000000AB11 /* OrangeTheme+TextAreaSnapshotsTests.swift in Sources */,
+				07AA1100FF0000000000AC11 /* OrangeTheme+ChatInputSnapshotsTests.swift in Sources */,
 				518EC0A82E1FF2C000FC77E4 /* BadgeSnapshotsTestsTestCase.swift in Sources */,
 				2971398B4F696AD82004185B /* SkeletonSnapshotsTestsTestCase.swift in Sources */,
 				457F2FE5F1B9680A8819E472 /* OrangeTheme+SkeletonSnapshotsTests.swift in Sources */,
@@ -5678,6 +5696,7 @@
 				079B4A182E49C7790039FC26 /* OrangeTheme+TagSnapshotsTests.swift in Sources */,
 				072BB4542E68937E00A4DF2D /* TextInputSnapshotsTestsTestCase.swift in Sources */,
 				07AA1100FF0000000000AB10 /* TextAreaSnapshotsTestsTestCase.swift in Sources */,
+				07AA1100FF0000000000AC10 /* ChatInputSnapshotsTestsTestCase.swift in Sources */,
 				51E015A12E2AA82C00A86512 /* OrangeCompactTheme+TokensColorSnapshotsTests.swift in Sources */,
 				FCF02BB82F30EC7700F2013F /* OrangeTheme+PasswordInputSnapshotsTests.swift in Sources */,
 				950288A82EEC629300510C32 /* NamedSize+MinWidth.swift in Sources */,
@@ -5709,6 +5728,7 @@
 				51A906002E842834003F3E0E /* ColorSchemeSelectionButton.swift in Sources */,
 				072BB4562E69704C00A4DF2D /* SoshTheme+TextInputSnapshotsTests.swift in Sources */,
 				07AA1100FF0000000000AB13 /* SoshTheme+TextAreaSnapshotsTests.swift in Sources */,
+				07AA1100FF0000000000AC13 /* SoshTheme+ChatInputSnapshotsTests.swift in Sources */,
 				FCDECD98303EDCA00069D50A /* DesignToolboxProgressControl.swift in Sources */,
 				07CC9AF22DB0F7DD001BC929 /* SwitchConfiguration.swift in Sources */,
 				51A2175D2E325ED500562BE0 /* OrangeCompactTheme+ButtonSnapshotsTests.swift in Sources */,
