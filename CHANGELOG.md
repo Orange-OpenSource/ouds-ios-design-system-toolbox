@@ -22,6 +22,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - [DesignToolbox] GitHub Actions `ruby/setup-ruby` action from v1.338.0 to v1.349.0
 - [DesignToolbox] GitHub Actions `actions/dependency-review-action` from v5.0.0 to v5.0.1
 
+### Fixed
+
+- [Library] When zoom is activated, label is truncated in `text area` and `chat input` (Orange-OpenSource/ouds-ios#1935)
+
 ## [4.0.0](https://github.com/Orange-OpenSource/ouds-ios/compare/3.3.0...4.0.0) - 2026-12-14
 
 ### Added
