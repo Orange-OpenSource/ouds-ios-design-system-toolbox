@@ -38,6 +38,7 @@ struct ChatInputPage: View {
 struct ChatInputDemo: View {
 
     // MARK: - Stored properties
+
     @StateObject var configurationModel: ChatInputConfigurationModel
     @Environment(\.openURL) private var openUrl
     @Environment(\.theme) private var theme
@@ -51,10 +52,10 @@ struct ChatInputDemo: View {
                       helperText: configurationModel.computedHelperText,
                       helperLink: configurationModel.helperLink(openUrlAction: openUrl),
                       bottomIconButton: configurationModel.bottomIconButtons(from: theme),
-                      bottomContent: bottomContent,
+                      bottomSlot: bottomSlot,
                       isOutlined: configurationModel.isOutlined,
                       constrainedMaxWidth: configurationModel.constrainedMaxWidth,
-                      constrainedMaxHeight: configurationModel.constrainedMaxHeight,
+                      numberOfLinesBeforeScroll: configurationModel.numberOfLinesBeforeScroll,
                       status: configurationModel.computedStatus)
         {
             // Send action here
@@ -62,7 +63,9 @@ struct ChatInputDemo: View {
         .showSkeleton(isVisible: configurationModel.showSkeleton)
     }
 
-    var bottomContent: AnyView? {
+    // MARK: - Helper
+
+    private var bottomSlot: AnyView? {
         if configurationModel.hasBottomContent {
             AnyView(OUDSLabel(text: "Content"))
         } else {

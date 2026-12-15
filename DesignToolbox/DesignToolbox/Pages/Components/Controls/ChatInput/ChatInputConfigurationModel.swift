@@ -34,13 +34,17 @@ final class ChatInputConfigurationModel: TextAreaConfigurationModel {
         didSet { updateCode() }
     }
 
+    @Published var numberOfLinesBeforeScroll: Int {
+        didSet { updateCode() }
+    }
+
     // MARK: Initializer
 
     override init() {
-
         hasBottomContent = false
         bottomIconButtonCount = Self.minBottomIconButtonCount
         lastBottomIconAppearance = .tintedIcon
+        numberOfLinesBeforeScroll = OUDSChatInput.MaxLines
 
         super.init()
         placeholderText = ""
@@ -51,7 +55,29 @@ final class ChatInputConfigurationModel: TextAreaConfigurationModel {
     // MARK: Helpers
 
     override func updateCode() {
-        code = ""
+        code =
+            """
+            OUDSChatInput(\(labelPattern)\(textPattern)\(placeholderPattern)\(helperTextPattern)\(helperLinkPattern)\(bottomIconPattern)\(bottomSlotPattern)\(outlinedPattern)\(constrainedMaxWidthPattern)\(constrainedMaxHeightPattern)\(statusPattern)) {
+                snedMessage(text)
+            }
+            \(skeletonPattern)
+            """
+    }
+
+    private var bottomIconPattern: String {
+        let buttonPättern =
+            """
+            , bottomIconButton:
+               [ OUDSChatInput.BottomIconButton(image: asset1) {},
+                 OUDSChatInput.BottomIconButton(image: asset2) {},
+               ]
+            """
+
+        return bottomIconButtonCount > 0 ? buttonPättern : ""
+    }
+
+    private var bottomSlotPattern: String {
+        hasBottomContent ? ", bottomSlot: someView()" : ""
     }
 
     @MainActor
@@ -104,7 +130,13 @@ struct ChatInputConfigurationView: View {
 
                 OUDSSwitchItem("app_components_common_constrainedMaxWidth_tech", isOn: $configurationModel.constrainedMaxWidth)
 
-                OUDSSwitchItem("app_components_common_constrainedMaxHeight_tech", isOn: $configurationModel.constrainedMaxHeight)
+                Stepper("app_components_chatInput_maxLines_tech" <- "\($configurationModel.numberOfLinesBeforeScroll.wrappedValue)",
+                        value: $configurationModel.numberOfLinesBeforeScroll,
+                        in: 2 ... OUDSChatInput.MaxLines,
+                        step: 1)
+                    .padding(.vertical, theme.spaces.fixedMedium)
+                    .gridMargin(.horizontal)
+                    .labelStrongMedium(theme)
 
                 Stepper("app_components_chatInput_bottomIconButtonCount_tech" <- "\($configurationModel.bottomIconButtonCount.wrappedValue)",
                         value: $configurationModel.bottomIconButtonCount,

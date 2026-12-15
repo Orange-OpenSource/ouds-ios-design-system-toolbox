@@ -2621,6 +2621,29 @@
       },
       "shouldTranslate" : false
     },
+    "app_components_chatInput_maxLines_tech" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Max lines %@"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Max lines %@"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Max lines %@"
+          }
+        }
+      }
+    },
     "app_components_chatInput_secondBottomIconButton_a11y" : {
       "comment" : "Component - ChatInput",
       "localizations" : {

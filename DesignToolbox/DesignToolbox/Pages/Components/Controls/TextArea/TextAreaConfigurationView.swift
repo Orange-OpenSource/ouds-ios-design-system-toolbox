@@ -238,23 +238,23 @@ class TextAreaConfigurationModel: ComponentConfiguration {
 
     // swiftlint:enable line_length
 
-    private var skeletonPattern: String {
+    var skeletonPattern: String {
         showSkeleton ? ".showSkeleton(isVisible: true)" : ""
     }
 
-    private var labelPattern: String {
+    var labelPattern: String {
         "label: \"\(label)\""
     }
 
-    private var textPattern: String {
+    var textPattern: String {
         ", text: $text"
     }
 
-    private var placeholderPattern: String {
+    var placeholderPattern: String {
         placeholderText.isEmpty ? "" : ", placeholder: \"\(placeholderText)\""
     }
 
-    private var helperTextPattern: String {
+    var helperTextPattern: String {
         switch helperMode {
         case .none:
             ""
@@ -267,23 +267,23 @@ class TextAreaConfigurationModel: ComponentConfiguration {
         }
     }
 
-    private var helperLinkPattern: String {
+    var helperLinkPattern: String {
         helperLinkText.isEmpty ? "" : ", helperLink: .init(text: \"\(helperLinkText)\") {}"
     }
 
-    private var outlinedPattern: String {
+    var outlinedPattern: String {
         isOutlined ? ", isOutlined: true" : ""
     }
 
-    private var constrainedMaxWidthPattern: String {
+    var constrainedMaxWidthPattern: String {
         constrainedMaxWidth ? ", constrainedMaxWidth: true" : ""
     }
 
-    private var constrainedMaxHeightPattern: String {
+    var constrainedMaxHeightPattern: String {
         constrainedMaxHeight ? ", constrainedMaxHeight: true" : ""
     }
 
-    private var statusPattern: String {
+    var statusPattern: String {
         switch status {
         case .enabled:
             ""
