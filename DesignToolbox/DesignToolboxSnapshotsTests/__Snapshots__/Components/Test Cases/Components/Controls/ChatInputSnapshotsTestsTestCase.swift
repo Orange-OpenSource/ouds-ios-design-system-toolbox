@@ -155,8 +155,7 @@ struct TestChatInputView: View {
                       bottomIconButton: bottomIconButtons,
                       bottomSlot: bottomSlot,
                       isOutlined: outlined,
-                      numberOfLinesBeforeScroll: numberOfLinesBeforeScroll)
-        {}
+                      numberOfLinesBeforeScroll: numberOfLinesBeforeScroll) {}
             .padding(.horizontal, 12)
     }
 

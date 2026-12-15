@@ -8,7 +8,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
-- [Library] `chat input` component (Orange-OpenSource/ouds-ios#1790
+- [Library] `chat input` component (Orange-OpenSource/ouds-ios#1790)
 
 ### Changed
 

@@ -14,6 +14,7 @@
 import OUDSSwiftUI
 import SwiftUI
 
+// swiftlint:disable type_name
 // swiftlint:disable required_deinit
 
 // MARK: - Test Cases
@@ -41,3 +42,4 @@ final class OrangeCompactThemeChatInputSnapshotsTests: ChatInputSnapshotsTestsTe
 }
 
 // swiftlint:enable required_deinit
+// swiftlint:enable type_name

@@ -55,6 +55,7 @@ final class ChatInputConfigurationModel: TextAreaConfigurationModel {
 
     // MARK: Helpers
 
+    // swiftlint:disable line_length
     override func updateCode() {
         code =
             """
@@ -64,6 +65,8 @@ final class ChatInputConfigurationModel: TextAreaConfigurationModel {
             \(skeletonPattern)
             """
     }
+
+    // swiftlint:enable line_length
 
     private var bottomIconPattern: String {
         let buttonPättern =
@@ -122,6 +125,7 @@ struct ChatInputConfigurationView: View {
 
     @Environment(\.theme) private var theme
 
+    // swiftlint:disable closure_body_length
     var body: some View {
         VStack(alignment: .leading, spacing: theme.spaces.fixedMedium) {
             VStack(alignment: .leading, spacing: theme.spaces.fixedNone) {
@@ -204,5 +208,6 @@ struct ChatInputConfigurationView: View {
             }
         }
     }
+    // swiftlint:enable closure_body_length
 }
 #endif

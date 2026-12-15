@@ -142,12 +142,6 @@ struct MainView: View {
                 }
             }
             .accentColor(theme.button.colorContentMinimalEnabled)
-            .toolbarBackground(
-                Color.blue,
-                for: .tabBar)
-            .toolbarBackground(
-                .visible,
-                for: .tabBar)
         } else {
             defaultLiquidGlassSearchTabBar
         }
@@ -173,12 +167,6 @@ struct MainView: View {
             }
         }
         .accentColor(theme.button.colorContentMinimalEnabled)
-        .toolbarBackground(
-            Color.blue,
-            for: .tabBar)
-        .toolbarBackground(
-            .visible,
-            for: .tabBar)
     }
 
     @available(iOS 18, *)
@@ -204,12 +192,6 @@ struct MainView: View {
                 }
             }
             .accentColor(theme.button.colorContentMinimalEnabled)
-            .toolbarBackground(
-                Color.blue,
-                for: .tabBar)
-            .toolbarBackground(
-                .visible,
-                for: .tabBar)
         } else {
             defaultSearchTabBar
         }
