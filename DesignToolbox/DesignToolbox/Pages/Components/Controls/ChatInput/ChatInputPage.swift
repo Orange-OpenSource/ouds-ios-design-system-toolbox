@@ -10,6 +10,7 @@
 // Authors: See CONTRIBUTORS.txt
 // Software description: A SwiftUI components library with code examples for Orange Unified Design System
 //
+
 #if !os(tvOS)
 import OUDSSwiftUI
 import SwiftUI
@@ -37,13 +38,10 @@ struct ChatInputPage: View {
 
 struct ChatInputDemo: View {
 
-    // MARK: - Stored properties
-
     @StateObject var configurationModel: ChatInputConfigurationModel
-    @Environment(\.openURL) private var openUrl
-    @Environment(\.theme) private var theme
 
-    // MARK: - Body
+    @Environment(\.theme) private var theme
+    @Environment(\.openURL) private var openUrl
 
     var body: some View {
         OUDSChatInput(label: configurationModel.label,
@@ -51,7 +49,7 @@ struct ChatInputDemo: View {
                       placeholder: configurationModel.placeholderText,
                       helperText: configurationModel.computedHelperText,
                       helperLink: configurationModel.helperLink(openUrlAction: openUrl),
-                      bottomIconButton: configurationModel.bottomIconButtons(from: theme),
+                      bottomButtons: configurationModel.bottomButtons(from: theme),
                       bottomSlot: bottomSlot,
                       isOutlined: configurationModel.isOutlined,
                       constrainedMaxWidth: configurationModel.constrainedMaxWidth,
@@ -62,8 +60,6 @@ struct ChatInputDemo: View {
         }
         .showSkeleton(isVisible: configurationModel.showSkeleton)
     }
-
-    // MARK: - Helper
 
     private var bottomSlot: AnyView? {
         if configurationModel.hasBottomContent {

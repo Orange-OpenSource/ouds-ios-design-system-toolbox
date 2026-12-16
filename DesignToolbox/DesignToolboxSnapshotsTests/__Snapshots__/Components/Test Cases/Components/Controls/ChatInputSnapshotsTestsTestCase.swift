@@ -24,7 +24,7 @@ import XCTest
 ///
 /// Axes kept as separate files (= filename):
 ///   - `numberOfLinesBeforeScroll`: 1 grid with one cell per number of lines.
-///   - `bottomContent`: 1 grid with `bottomIconButton` and `bottomSlot` combinations.
+///   - `bottomContent`: 1 grid with `bottomButtons` and `bottomSlot` combinations.
 ///
 /// Axes folded into the `bottomContent` grid:
 ///   - `outlined` (2 columns) × bottom content (4 rows).
@@ -48,7 +48,7 @@ open class ChatInputSnapshotsTestsTestCase: XCTestCase {
 
     /// Tests the `numberOfLinesBeforeScroll` parameter with a long text.
     @MainActor private func testChatInputNumberOfLinesBeforeScroll(theme: OUDSTheme, interfaceStyle: UIUserInterfaceStyle) {
-        let lines = [1, 3, OUDSChatInput.MaxLines]
+        let lines = [1, 3, OUDSChatInput.maxLines]
         let cells: [SnapshotGridCell<AnyView>] = lines.map { numberOfLines in
             SnapshotGridCell(caption: "numberOfLinesBeforeScroll: \(numberOfLines)") {
                 AnyView(
@@ -69,7 +69,7 @@ open class ChatInputSnapshotsTestsTestCase: XCTestCase {
                    name: "NumberOfLinesBeforeScroll")
     }
 
-    /// Tests the `bottomIconButton` and `bottomSlot` parameters.
+    /// Tests the `bottomButtons` and `bottomSlot` parameters.
     @MainActor private func testChatInputBottomContent(theme: OUDSTheme, interfaceStyle: UIUserInterfaceStyle) {
         var cells: [SnapshotGridCell<AnyView>] = []
         for bottomContent in TestChatInputView.BottomContent.allCases {
@@ -77,7 +77,7 @@ open class ChatInputSnapshotsTestsTestCase: XCTestCase {
                 cells.append(SnapshotGridCell(caption: "\(bottomContent.rawValue)\n\(outlined ? "outlined" : "filled")") {
                     AnyView(
                         OUDSThemeableView(theme: theme) {
-                            TestChatInputView(numberOfLinesBeforeScroll: OUDSChatInput.MaxLines,
+                            TestChatInputView(numberOfLinesBeforeScroll: OUDSChatInput.maxLines,
                                               outlined: outlined,
                                               bottomContent: bottomContent)
                         })
@@ -96,6 +96,7 @@ open class ChatInputSnapshotsTestsTestCase: XCTestCase {
 
     // MARK: - Helpers
 
+    // swiftlint:disable function_parameter_count
     @MainActor private func assertGrid(cells: [SnapshotGridCell<AnyView>],
                                        columns: Int,
                                        cellSize: CGSize,
@@ -123,13 +124,14 @@ open class ChatInputSnapshotsTestsTestCase: XCTestCase {
                            named: name,
                            testName: testName)
     }
+    // swiftlint:enable function_parameter_count
 }
 
 // swiftlint:enable required_deinit
 
 // MARK: - Test Chat Input View
 
-struct TestChatInputView: View {
+private struct TestChatInputView: View {
 
     /// Combinations of bottom icon buttons and bottom slot.
     enum BottomContent: String, CaseIterable {
@@ -152,7 +154,7 @@ struct TestChatInputView: View {
     var body: some View {
         OUDSChatInput(label: "Label",
                       text: $text,
-                      bottomIconButton: bottomIconButtons,
+                      bottomButtons: bottomButtons,
                       bottomSlot: bottomSlot,
                       isOutlined: outlined,
                       numberOfLinesBeforeScroll: numberOfLinesBeforeScroll) {}
@@ -169,11 +171,11 @@ struct TestChatInputView: View {
         bottomContent == .slot || bottomContent == .iconsAndSlot
     }
 
-    private var bottomIconButtons: [OUDSChatInput.BottomIconButton] {
+    private var bottomButtons: [OUDSChatInput.IconButton] {
         guard hasIcons else { return [] }
         return (0 ..< 3).map { index in
             let image = OUDSImage(asset: Image.defaultImage(), accessibilityLabel: "Action \(index + 1)")
-            return OUDSChatInput.BottomIconButton(image: image) {}
+            return OUDSChatInput.IconButton(image: image) {}
         }
     }
 

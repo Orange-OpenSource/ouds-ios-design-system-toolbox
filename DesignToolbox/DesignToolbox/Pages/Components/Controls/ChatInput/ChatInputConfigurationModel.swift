@@ -20,14 +20,14 @@ import SwiftUI
 /// The model shared between `ChatInputConfigurationView` and `ChatInputPage` view.
 final class ChatInputConfigurationModel: TextAreaConfigurationModel {
 
-    static let minBottomIconButtonCount = 0
-    static let maxBottomIconButtonCount = 3
+    static let minIconButtonCount = 0
+    static let maxIconButtonCount = 3
 
     @Published var hasBottomContent: Bool {
         didSet { updateCode() }
     }
 
-    @Published var bottomIconButtonCount: Int {
+    @Published var bottomButtonsCount: Int {
         didSet { updateCode() }
     }
 
@@ -43,9 +43,9 @@ final class ChatInputConfigurationModel: TextAreaConfigurationModel {
 
     override init() {
         hasBottomContent = false
-        bottomIconButtonCount = Self.minBottomIconButtonCount
+        bottomButtonsCount = Self.minIconButtonCount
         lastBottomIconAppearance = .tintedIcon
-        numberOfLinesBeforeScroll = OUDSChatInput.MaxLines
+        numberOfLinesBeforeScroll = OUDSChatInput.maxLines
 
         super.init()
         placeholderText = ""
@@ -55,52 +55,69 @@ final class ChatInputConfigurationModel: TextAreaConfigurationModel {
 
     // MARK: Helpers
 
-    // swiftlint:disable line_length
     override func updateCode() {
+        // TextArea's optional patterns include a leading comma and space.
+        let optionalArguments = [
+            textPattern, placeholderPattern, helperTextPattern, helperLinkPattern,
+            bottomIconPattern, bottomSlotPattern, outlinedPattern, constrainedMaxWidthPattern,
+            maxLinesPattern, statusPattern,
+        ]
+        let arguments = [labelPattern] + optionalArguments.filter { !$0.isEmpty }.map { String($0.dropFirst(2)) }
+        let formattedArguments = arguments.joined(separator: ",\n    ")
         code =
             """
-            OUDSChatInput(\(labelPattern)\(textPattern)\(placeholderPattern)\(helperTextPattern)\(helperLinkPattern)\(bottomIconPattern)\(bottomSlotPattern)\(outlinedPattern)\(constrainedMaxWidthPattern)\(constrainedMaxHeightPattern)\(statusPattern)) {
-                snedMessage(text)
+            OUDSChatInput(
+                \(formattedArguments)
+            ) {
+                sendMessage(text)
             }
-            \(skeletonPattern)
-            """
+            """ + (skeletonPattern.isEmpty ? "" : "\n\(skeletonPattern)")
     }
 
-    // swiftlint:enable line_length
-
     private var bottomIconPattern: String {
-        let buttonPättern =
-            """
-            , bottomIconButton:
-               [ OUDSChatInput.BottomIconButton(image: asset1) {},
-                 OUDSChatInput.BottomIconButton(image: asset2) {},
-               ]
-            """
-
-        return bottomIconButtonCount > 0 ? buttonPättern : ""
+        guard bottomButtonsCount > 0 else { return "" }
+        let buttons = (1 ... bottomButtonsCount).map { "        .init(image: asset\($0)) {}," }
+        return ", bottomButtons: [\n\(buttons.joined(separator: "\n"))\n    ]"
     }
 
     private var bottomSlotPattern: String {
-        hasBottomContent ? ", bottomSlot: someView()" : ""
+        hasBottomContent ? ", bottomSlot: AnyView(someView())" : ""
+    }
+
+    private var maxLinesPattern: String {
+        numberOfLinesBeforeScroll == OUDSChatInput.maxLines ? "" : ", numberOfLinesBeforeScroll: \(numberOfLinesBeforeScroll)"
+    }
+
+    override var statusPattern: String {
+        switch status {
+        case .error:
+            ", status: .error(message: .raw(\(String(reflecting: errorText))))"
+        case .richError:
+            ", status: .error(message: .rich(yourAttributedString))"
+        case .loading where progressVariant == .indeterminate:
+            ", status: .loading()"
+        default:
+            super.statusPattern
+        }
     }
 
     @MainActor
-    func bottomIconButtons(from theme: OUDSTheme) -> [OUDSChatInput.BottomIconButton] {
-        if bottomIconButtonCount > 0 {
-            var buttons = [OUDSChatInput.BottomIconButton]()
-            for i in 0 ... bottomIconButtonCount - 1 {
+    func bottomButtons(from theme: OUDSTheme) -> [OUDSChatInput.IconButton] {
+        if bottomButtonsCount > 0 {
+            var buttons = [OUDSChatInput.IconButton]()
+            for i in 0 ... bottomButtonsCount - 1 {
 
-                let isTinted = i != bottomIconButtonCount - 1 || lastBottomIconAppearance == .tintedIcon
+                let isTinted = i != bottomButtonsCount - 1 || lastBottomIconAppearance == .tintedIcon
                 let renderingMode: Image.TemplateRenderingMode = (isTinted ? .template : .original)
                 let asset = (isTinted ? Image.defaultImage(prefixedBy: theme.name) : Image.placeholderImage())
 
                 let accessibilityLabel: String? = switch i {
                 case 0:
-                    String(localized: "app_components_chatInput_firstBottomIconButton_a11y")
+                    String(localized: "app_components_chatInput_firstIconButton_a11y")
                 case 1:
-                    String(localized: "app_components_chatInput_secondBottomIconButton_a11y")
+                    String(localized: "app_components_chatInput_secondIconButton_a11y")
                 case 2:
-                    String(localized: "app_components_chatInput_thirdBottomIconButton_a11y")
+                    String(localized: "app_components_chatInput_thirdIconButton_a11y")
                 default:
                     nil
                 }
@@ -108,7 +125,7 @@ final class ChatInputConfigurationModel: TextAreaConfigurationModel {
                 let image = OUDSImage(asset: asset,
                                       accessibilityLabel: accessibilityLabel,
                                       renderingMode: renderingMode)
-                let button = OUDSChatInput.BottomIconButton(image: image) {}
+                let button = OUDSChatInput.IconButton(image: image) {}
                 buttons.append(button)
             }
 
@@ -137,15 +154,15 @@ struct ChatInputConfigurationView: View {
 
                 Stepper("app_components_chatInput_maxLines_tech" <- "\($configurationModel.numberOfLinesBeforeScroll.wrappedValue)",
                         value: $configurationModel.numberOfLinesBeforeScroll,
-                        in: 2 ... OUDSChatInput.MaxLines,
+                        in: 2 ... OUDSChatInput.maxLines,
                         step: 1)
                     .padding(.vertical, theme.spaces.fixedMedium)
                     .gridMargin(.horizontal)
                     .labelStrongMedium(theme)
 
-                Stepper("app_components_chatInput_bottomIconButtonCount_tech" <- "\($configurationModel.bottomIconButtonCount.wrappedValue)",
-                        value: $configurationModel.bottomIconButtonCount,
-                        in: ChatInputConfigurationModel.minBottomIconButtonCount ... ChatInputConfigurationModel.maxBottomIconButtonCount,
+                Stepper("app_components_chatInput_bottomButtonsCount_tech" <- "\($configurationModel.bottomButtonsCount.wrappedValue)",
+                        value: $configurationModel.bottomButtonsCount,
+                        in: ChatInputConfigurationModel.minIconButtonCount ... ChatInputConfigurationModel.maxIconButtonCount,
                         step: 1)
                     .padding(.vertical, theme.spaces.fixedMedium)
                     .gridMargin(.horizontal)
@@ -154,7 +171,7 @@ struct ChatInputConfigurationView: View {
                 OUDSChipPicker(title: "app_components_chatInput_lastBottomIconAction_tech",
                                selection: $configurationModel.lastBottomIconAppearance,
                                chips: DefinedStatusIcons.chips)
-                    .disabled(configurationModel.bottomIconButtonCount == 0)
+                    .disabled(configurationModel.bottomButtonsCount == 0)
 
                 OUDSSwitchItem("app_components_common_bottomSlot_tech", isOn: $configurationModel.hasBottomContent)
 
