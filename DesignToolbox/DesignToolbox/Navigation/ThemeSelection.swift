@@ -23,25 +23,41 @@ extension OUDSTheme: @retroactive Identifiable, @retroactive Hashable {
 
     /// The text displayed in submenus of the theme selector
     var description: String {
+
         if self is WhiteLabelTheme {
             return "White Label (example)"
         }
+
         if self is WireframeTheme {
             return WireframeTheme.name
         }
+
         if self is SoshTheme {
             return SoshTheme.name
         }
-        if tuning == Tuning.OrangeFrance {
-            return "Orange France"
-        }
-        if tuning == Tuning.MaxIt {
-            return "Max it"
-        }
-        if tuning == Tuning.OrangeBusiness {
-            return "Orange Business"
-        }
-        return "Default"
+
+        return name
+        /*
+         if self is WhiteLabelTheme {
+             return "White Label (example)"
+         }
+         if self is WireframeTheme {
+             return WireframeTheme.name
+         }
+         if self is SoshTheme {
+             return SoshTheme.name
+         }
+         if tuning == Tuning.OrangeFrance {
+             return "Orange France"
+         }
+         if tuning == Tuning.MaxIt {
+             return "Max it"
+         }
+         if tuning == Tuning.OrangeBusiness {
+             return "Orange Business"
+         }
+         return "Default"
+         */
     }
 
     // MARK: Identifiable
@@ -58,10 +74,10 @@ extension OUDSTheme: @retroactive Identifiable, @retroactive Hashable {
 
         var constructedId = String(describing: Self.self)
         if self is OrangeTheme {
-            constructedId = OrangeTheme.name
+            constructedId = name
         }
         if self is OrangeCompactTheme {
-            constructedId = OrangeCompactTheme.name
+            constructedId = name
         }
         if tuning == Tuning.OrangeFrance {
             constructedId += constructedId + " (Orange France)"
@@ -112,13 +128,13 @@ extension OUDSTheme: @retroactive Identifiable, @retroactive Hashable {
 
         // Init all themes
 
-        let orangeFranceOrangeTheme = OrangeTheme(fontFamily: Self.localizedHelveticaFont(), tuning: Tuning.OrangeFrance)
-        let orangeBusinessOrangeTheme = OrangeTheme(fontFamily: Self.localizedHelveticaFont(), tuning: Tuning.OrangeBusiness)
-        let maxItOrangeTheme = OrangeTheme(fontFamily: Self.localizedHelveticaFont(), tuning: Tuning.MaxIt)
+        let orangeFranceOrangeTheme = OrangeTheme(name: "Orange France", fontFamily: Self.localizedHelveticaFont(), tuning: Tuning.OrangeFrance)
+        let orangeBusinessOrangeTheme = OrangeTheme(name: "Orange Business", fontFamily: Self.localizedHelveticaFont(), tuning: Tuning.OrangeBusiness)
+        let maxItOrangeTheme = OrangeTheme(name: "MaxIt", fontFamily: Self.localizedHelveticaFont(), tuning: Tuning.MaxIt)
 
-        let orangeFranceOrangeCompactTheme = OrangeCompactTheme(fontFamily: Self.localizedHelveticaFont(), tuning: Tuning.OrangeFrance)
-        let orangeBusinessOrangeCompactTheme = OrangeCompactTheme(fontFamily: Self.localizedHelveticaFont(), tuning: Tuning.OrangeBusiness)
-        let maxItOrangeCompactTheme = OrangeCompactTheme(fontFamily: Self.localizedHelveticaFont(), tuning: Tuning.MaxIt)
+        let orangeFranceOrangeCompactTheme = OrangeCompactTheme(name: "Orange France", fontFamily: Self.localizedHelveticaFont(), tuning: Tuning.OrangeFrance)
+        let orangeBusinessOrangeCompactTheme = OrangeCompactTheme(name: "Orange Business", fontFamily: Self.localizedHelveticaFont(), tuning: Tuning.OrangeBusiness)
+        let maxItOrangeCompactTheme = OrangeCompactTheme(name: "MaxIt", fontFamily: Self.localizedHelveticaFont(), tuning: Tuning.MaxIt)
 
         let soshTheme = SoshTheme()
         let wireframeTheme = WireframeTheme()
