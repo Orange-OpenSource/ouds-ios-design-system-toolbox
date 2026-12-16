@@ -1600,7 +1600,6 @@
 		9BE4501DA005F5355EE516BA /* WireframeTheme+CategoricalTagSnapshotsTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = FEAB3F6FAB739D2F3DB5D7E6 /* WireframeTheme+CategoricalTagSnapshotsTests.swift */; };
 		9C8471DD889606435A7485F4 /* ActionListItemPage.swift in Sources */ = {isa = PBXBuildFile; fileRef = 02389909CA0A2F6EEE0E2CA1 /* ActionListItemPage.swift */; };
 		A1A56F609A601DC9820F2362 /* ToolBarBottomPage.swift in Sources */ = {isa = PBXBuildFile; fileRef = FC6AFD3A2F850344004615AF /* ToolBarBottomPage.swift */; };
-		A2191D6822B747AE83A74D74 /* TabsUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = A2191D6922B747AE83A74D74 /* TabsUITests.swift */; };
 		A2AACEEF1AC4DCE1B9F731E4 /* SnapshotGrid.swift in Sources */ = {isa = PBXBuildFile; fileRef = AC6E45E0A92D7AA8CC9E2B9D /* SnapshotGrid.swift */; };
 		A376C025FACDED5D972A3183 /* TypographySnapshotsTestsTestCase.swift in Sources */ = {isa = PBXBuildFile; fileRef = E4290B1CFB4757FCE35AC129 /* TypographySnapshotsTestsTestCase.swift */; };
 		AA835D7064B1A1CB5A4342C2 /* DesignToolboxEnumRepresentable.swift in Sources */ = {isa = PBXBuildFile; fileRef = FC6D5C782FBA6A4700FB013C /* DesignToolboxEnumRepresentable.swift */; };
@@ -2311,7 +2310,6 @@
 		99E56BB1A7437ED3D0C6AD4D /* BodyConfigurationView.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = BodyConfigurationView.swift; sourceTree = "<group>"; };
 		9C22E78EC14595AED9F86834 /* LabelPage.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = LabelPage.swift; sourceTree = "<group>"; };
 		9DE7816042224234211499EE /* CodeView.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = CodeView.swift; sourceTree = "<group>"; };
-		A2191D6922B747AE83A74D74 /* TabsUITests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TabsUITests.swift; sourceTree = "<group>"; };
 		A425022F5F538288197DB5C1 /* CategoricalTagSnapshotsTestCase.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = CategoricalTagSnapshotsTestCase.swift; sourceTree = "<group>"; };
 		AASRCH001FILEREF00000001 /* SearchPage.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SearchPage.swift; sourceTree = "<group>"; };
 		AC6E45E0A92D7AA8CC9E2B9D /* SnapshotGrid.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SnapshotGrid.swift; sourceTree = "<group>"; };
@@ -3475,7 +3473,6 @@
 			isa = PBXGroup;
 			children = (
 				51F49C872E57444F00D50BC4 /* Controls */,
-				A2191D7022B747AE83A74D74 /* Navigations */,
 			);
 			path = Components;
 			sourceTree = "<group>";
@@ -4564,14 +4561,6 @@
 			name = Components;
 			sourceTree = "<group>";
 		};
-		A2191D7022B747AE83A74D74 /* Navigations */ = {
-			isa = PBXGroup;
-			children = (
-				A2191D6922B747AE83A74D74 /* TabsUITests.swift */,
-			);
-			path = Navigations;
-			sourceTree = "<group>";
-		};
 		AASRCH002GROUP000000001 /* Search */ = {
 			isa = PBXGroup;
 			children = (
@@ -4614,6 +4603,45 @@
 				9E2297E9BD65646990A23978 /* Components */,
 			);
 			name = Pages;
+			sourceTree = "<group>";
+		};
+		D7AB00000000000000000009 /* Tabs */ = {
+			isa = PBXGroup;
+			children = (
+				D7AB0000000000000000000A /* Common */,
+				D7AB0000000000000000000B /* Line */,
+				D7AB0000000000000000000C /* Contained */,
+				D7AB00000000000000000000 /* TabsElements.swift */,
+			);
+			path = Tabs;
+			sourceTree = "<group>";
+		};
+		D7AB0000000000000000000A /* Common */ = {
+			isa = PBXGroup;
+			children = (
+				D7AB00000000000000000007 /* TabsConfigurationModel.swift */,
+				D7AB00000000000000000008 /* TabsConfigurationView.swift */,
+				D7AB00000000000000000006 /* TabsDemo.swift */,
+			);
+			path = Common;
+			sourceTree = "<group>";
+		};
+		D7AB0000000000000000000B /* Line */ = {
+			isa = PBXGroup;
+			children = (
+				D7AB0000000000000000000D /* LineTabsElement.swift */,
+				D7AB0000000000000000000E /* LineTabsPage.swift */,
+			);
+			path = Line;
+			sourceTree = "<group>";
+		};
+		D7AB0000000000000000000C /* Contained */ = {
+			isa = PBXGroup;
+			children = (
+				D7AB0000000000000000000F /* ContainedTabsElement.swift */,
+				D7AB00000000000000000010 /* ContainedTabsPage.swift */,
+			);
+			path = Contained;
 			sourceTree = "<group>";
 		};
 		E6344DCC05749C2C950826BC /* ProgressIndicator */ = {
@@ -5056,45 +5084,6 @@
 				FCFD7963302CC8AF00D78731 /* StaticListItemView.swift */,
 			);
 			path = ListItem;
-			sourceTree = "<group>";
-		};
-		D7AB00000000000000000009 /* Tabs */ = {
-			isa = PBXGroup;
-			children = (
-				D7AB0000000000000000000A /* Common */,
-				D7AB0000000000000000000B /* Line */,
-				D7AB0000000000000000000C /* Contained */,
-				D7AB00000000000000000000 /* TabsElements.swift */,
-			);
-			path = Tabs;
-			sourceTree = "<group>";
-		};
-		D7AB0000000000000000000A /* Common */ = {
-			isa = PBXGroup;
-			children = (
-				D7AB00000000000000000007 /* TabsConfigurationModel.swift */,
-				D7AB00000000000000000008 /* TabsConfigurationView.swift */,
-				D7AB00000000000000000006 /* TabsDemo.swift */,
-			);
-			path = Common;
-			sourceTree = "<group>";
-		};
-		D7AB0000000000000000000B /* Line */ = {
-			isa = PBXGroup;
-			children = (
-				D7AB0000000000000000000D /* LineTabsElement.swift */,
-				D7AB0000000000000000000E /* LineTabsPage.swift */,
-			);
-			path = Line;
-			sourceTree = "<group>";
-		};
-		D7AB0000000000000000000C /* Contained */ = {
-			isa = PBXGroup;
-			children = (
-				D7AB0000000000000000000F /* ContainedTabsElement.swift */,
-				D7AB00000000000000000010 /* ContainedTabsPage.swift */,
-			);
-			path = Contained;
 			sourceTree = "<group>";
 		};
 /* End PBXGroup section */
@@ -6229,7 +6218,6 @@
 				51F676EF2E0D681700C15CB6 /* SwitchItemUITests.swift in Sources */,
 				51F676E42E0D63C100C15CB6 /* CheckboxItemIndeterminateUITests.swift in Sources */,
 				515EE9A02E2132E300A60E96 /* ChipsPickerUITests.swift in Sources */,
-				A2191D6822B747AE83A74D74 /* TabsUITests.swift in Sources */,
 				51F676EA2E0D66EB00C15CB6 /* RadioItemUITests.swift in Sources */,
 				51F676DE2E0D567700C15CB6 /* CheckboxUITests.swift in Sources */,
 				51F676E22E0D61FE00C15CB6 /* CheckboxIndeterminateUITests.swift in Sources */,

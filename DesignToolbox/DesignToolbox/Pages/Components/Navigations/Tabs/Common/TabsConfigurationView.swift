@@ -24,33 +24,44 @@ struct TabsConfigurationView: View {
     var body: some View {
         VStack {
             OUDSChipPicker(title: "app_components_common_layout_tech", selection: $configuration.layout, chips: TabsDemoLayout.chips)
+
             if configuration.layout.hasAsset {
-                OUDSChipPicker(title: "app_components_tabs_assetType", selection: $configuration.assetType, chips: [
+                OUDSChipPicker(title: "app_components_tabs_assetType_tech", selection: $configuration.assetType, chips: [
                     .init(tag: .tintedIcon, layout: .text(text: "app_components_common_icon_tech".localized())),
                     .init(tag: .image, layout: .text(text: "app_components_common_rawImage_tech".localized())),
                 ])
             }
-            OUDSChipPicker(title: "app_components_tabs_distribution", selection: $configuration.distribution, chips: TabsDemoDistribution.chips)
+
+            OUDSChipPicker(title: "app_components_tabs_distribution_tech", selection: $configuration.distribution, chips: TabsDemoDistribution.chips)
+
             OUDSSwitchItem("app_common_enabled_tech", isOn: $configuration.enabled)
+
             if configuration.distribution == .startAligned {
-                OUDSSwitchItem("app_components_tabs_showPrevious", isOn: $configuration.showsPreviousButton)
-                    .accessibilityIdentifier("tabs_config_show_previous")
-                OUDSSwitchItem("app_components_tabs_showNext", isOn: $configuration.showsNextButton)
-                    .accessibilityIdentifier("tabs_config_show_next")
+                OUDSSwitchItem("app_components_tabs_showPrevious_tech", isOn: $configuration.showsPreviousButton)
+                OUDSSwitchItem("app_components_tabs_showNexts_tech", isOn: $configuration.showsNextButton)
             }
+
             OUDSSwitchItem("app_components_common_skeleton_tech", isOn: $configuration.showSkeleton)
-            OUDSSwitchItem("app_components_tabs_gridMargin", isOn: $configuration.gridMargin)
+
+            OUDSSwitchItem("app_components_tabs_gridMargin_tech", isOn: $configuration.gridMargin)
+
             if configuration.gridMargin {
-                OUDSSwitchItem("app_components_tabs_sticky", isOn: $configuration.stickyBackground)
+                OUDSSwitchItem("app_components_tabs_sticky_tech", isOn: $configuration.stickyBackground)
             }
-            OUDSSwitchItem("app_components_tabs_divider", isOn: $configuration.hasDivider)
+
+            OUDSSwitchItem("app_components_tabs_divider_tech", isOn: $configuration.hasDivider)
+
             if configuration.layout.hasText {
-                OUDSSwitchItem("app_components_tabs_strongLabel", isOn: $configuration.strongLabel)
+                OUDSSwitchItem("app_components_tabs_strongLabel_tech", isOn: $configuration.strongLabel)
                 OUDSChipPicker(title: "app_components_common_textMode_tech", selection: $configuration.textMode, chips: TextualContentMode.chips)
             }
-            OUDSChipPicker(title: "app_components_tabs_indicator", selection: $configuration.indicator, chips: TabsDemoIndicator.chips)
+
+            OUDSChipPicker(title: "app_components_tabs_indicator_tech", selection: $configuration.indicator, chips: TabsDemoIndicator.chips)
+
             editContent
+
             indicatorOptions
+
             #if !os(tvOS)
             Stepper(
                 "app_components_common_itemCount_label" <- "\(configuration.count)",
@@ -75,7 +86,7 @@ struct TabsConfigurationView: View {
             case .standardBadge, .countBadge:
                 DesignToolboxTextField(text: $configuration.badgeAccessibilityLabel,
                                        label: "app_components_tabs_badgeAccessibilityLabel",
-                                       prompt: "app_components_tabs_notifications")
+                                       prompt: "app_components_tabs_notifications_tech")
                 if configuration.indicator == .countBadge {
                     DesignToolboxTextField(text: $configuration.badgeCountText, label: "app_components_badge_count_tech")
                         .numberPadKeyboard()
@@ -93,11 +104,6 @@ struct TabsConfigurationView: View {
             EmptyView()
         case .standardBadge, .countBadge:
             OUDSChipPicker(title: "app_components_common_status_tech", selection: $configuration.badgeStatus, chips: OUDSBadgeStandard.Status.chips)
-            let hint = configuration.indicator == .standardBadge ? "app_components_tabs_standardBadgeOptions" : "app_components_tabs_countBadgeOptions"
-            Text(verbatim: hint.localized())
-                .bodyDefaultSmall(theme)
-                .frame(maxWidth: .infinity, alignment: .leading)
-                .gridMargin(.horizontal)
         case .tag:
             TabsTagOptions(model: configuration.tagModel)
         }
@@ -111,6 +117,7 @@ private struct TabsTagOptions: View {
 
     var body: some View {
         OUDSSwitchItem("app_components_common_loader_tech", isOn: $model.isLoading)
+
         if model.isLoading {
             OUDSChipPicker(title: "app_components_progressIndicator_variant_tech",
                            selection: $model.progressVariant,
@@ -127,6 +134,7 @@ private struct TabsTagOptions: View {
                 OUDSSwitchItem("app_components_common_flipIcon_tech", isOn: $model.flipIcon)
             }
         }
+
         OUDSChipPicker(title: "app_components_tag_shape_tech", selection: $model.shape, chips: OUDSTag.Shape.chips)
         OUDSChipPicker(title: "app_components_common_size_tech", selection: $model.size, chips: OUDSTag.Size.chips)
     }

@@ -61,7 +61,7 @@ final class TabsConfigurationModel: ComponentConfiguration {
         didSet { updateCode() }
     }
 
-    @Published var badgeAccessibilityLabel = "app_components_tabs_notifications".localized() {
+    @Published var badgeAccessibilityLabel = "app_components_tabs_notifications_tech".localized() {
         didSet { updateCode() }
     }
 
@@ -149,7 +149,7 @@ final class TabsConfigurationModel: ComponentConfiguration {
 
     private var badgeLabel: String {
         badgeAccessibilityLabel.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
-            ? "app_components_tabs_notifications".localized()
+            ? "app_components_tabs_notifications_tech".localized()
             : badgeAccessibilityLabel
     }
 
@@ -179,7 +179,8 @@ final class TabsConfigurationModel: ComponentConfiguration {
 
     @MainActor func items(for theme: OUDSTheme) -> [OUDSTabItem<Int>] {
         let label: OUDSTextualContent = usesRichLabel
-            ? .rich(AttributedString.from(text: tabLabel, foregroundColor: .blue))
+            // swiftlint:disable:next force_try
+            ? .rich(try! AttributedString(markdown: tabLabel))
             : .raw(tabLabel)
         let description = tabDescription.map(OUDSTextualContent.raw)
         let image = layout.hasAsset ? tabImage : nil
@@ -270,9 +271,9 @@ enum TabsDemoDistribution: DesignToolboxEnumLocalizedRepresentable {
     var wordingKey: String {
         switch self {
         case .justified:
-            "app_components_tabs_justified"
+            "app_components_tabs_justified_tech"
         case .startAligned:
-            "app_components_tabs_startAligned"
+            "app_components_tabs_startAligned_tech"
         }
     }
 }
@@ -280,7 +281,7 @@ enum TabsDemoDistribution: DesignToolboxEnumLocalizedRepresentable {
 // MARK: - Tabs Demo Layout
 
 enum TabsDemoLayout: String, DesignToolboxEnumRepresentable {
-    case textOnly, textAndLeadingAsset, textAndTopAsset, assetOnly
+    case textOnly, textLeadingAsset, textTopAsset, assetOnly
 
     var hasAsset: Bool { self != .textOnly }
     var hasText: Bool { self != .assetOnly }
@@ -289,10 +290,10 @@ enum TabsDemoLayout: String, DesignToolboxEnumRepresentable {
         switch self {
         case .textOnly:
             .textOnly
-        case .textAndLeadingAsset:
-            .textAndLeadingAsset
-        case .textAndTopAsset:
-            .textAndTopAsset
+        case .textLeadingAsset:
+            .textLeadingAsset
+        case .textTopAsset:
+            .textTopAsset
         case .assetOnly:
             .assetOnly
         }
@@ -307,13 +308,13 @@ enum TabsDemoIndicator: String, DesignToolboxEnumLocalizedRepresentable {
     var wordingKey: String {
         switch self {
         case .none:
-            "app_components_tabs_noIndicator"
+            "app_components_tabs_noIndicator_tech"
         case .standardBadge:
-            "app_components_tabs_standardBadge"
+            "app_components_tabs_standardBadge_tech"
         case .countBadge:
-            "app_components_tabs_countBadge"
+            "app_components_tabs_countBadge_tech"
         case .tag:
-            "app_components_tabs_tag"
+            "app_components_tabs_tag_tech"
         }
     }
 }

@@ -17,11 +17,14 @@ import XCTest
 
 // swiftlint:disable required_deinit
 
+// MARK: - Test Cases
+
 /// Shared coverage for line and contained tabs. Four-cell grids cover interaction,
 /// distribution, reading direction and trailing indicators.
 open class TabsSnapshotsTestsTestCase: XCTestCase {
+
     @MainActor func testTabs(theme: OUDSTheme, interfaceStyle: UIUserInterfaceStyle) {
-        let layouts: [OUDSTabsLayout] = [.textOnly, .textAndLeadingAsset, .textAndTopAsset, .assetOnly]
+        let layouts: [OUDSTabsLayout] = [.textOnly, .textLeadingAsset, .textTopAsset, .assetOnly]
         for contained in [false, true] {
             for (layoutIndex, layout) in layouts.enumerated() {
                 let cells = (0 ..< 4).map { index in
@@ -68,11 +71,7 @@ open class TabsSnapshotsTestsTestCase: XCTestCase {
         }
     }
 
-    @MainActor @ViewBuilder private func scrollableTabs(
-        contained: Bool,
-        previous: Bool,
-        next: Bool) -> some View
-    {
+    @MainActor @ViewBuilder private func scrollableTabs(contained: Bool, previous: Bool, next: Bool) -> some View {
         let distribution = OUDSTabsDistribution.startAligned(showsPreviousButton: previous, showsNextButton: next)
         let items = (0 ..< 5).map { index in
             OUDSTabItem(tag: index, label: .raw("Section \(index + 1)"))

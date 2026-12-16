@@ -4,16 +4,6 @@
     "" : {
       "shouldTranslate" : false
     },
-    "%@ %lld" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "new",
-            "value" : "%1$@ %2$lld"
-          }
-        }
-      }
-    },
     "app_about_accessibilityStatement_label" : {
       "comment" : "About screen",
       "extractionState" : "manual",
@@ -7352,30 +7342,14 @@
       },
       "shouldTranslate" : false
     },
-    "app_components_tabs_add" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Add tab"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Ajouter un onglet"
-          }
-        }
-      }
-    },
-    "app_components_tabs_assetType" : {
+    "app_components_tabs_assetType_tech" : {
+      "comment" : "Component - Tabs",
       "extractionState" : "manual",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "نوع العنصر المرئي"
+            "value" : "Asset type"
           }
         },
         "en" : {
@@ -7387,29 +7361,14 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Type d’élément visuel"
+            "value" : "Asset type"
           }
         }
-      }
-    },
-    "app_components_tabs_badge" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Notification badge"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Badge de notification"
-          }
-        }
-      }
+      },
+      "shouldTranslate" : false
     },
     "app_components_tabs_badgeAccessibilityLabel" : {
+      "comment" : "Component - Tabs",
       "extractionState" : "manual",
       "localizations" : {
         "ar" : {
@@ -7427,24 +7386,31 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Libellé du badge pour le lecteur d’écran"
+            "value" : "Libellé du badge à vocaliser"
           }
         }
       }
     },
     "app_components_tabs_containedDescription" : {
+      "comment" : "Component - Tabs",
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "تتيح للمستخدمين التنقل بين طرق عرض أو أقسام مترابطة ضمن حاوية أو مساحة محتوى محددة.\nويعمل مظهرها -الذي يضم العناصر داخل إطار واحد- على تجميع علامات التبويب بصرياً في حاوية مشتركة، مما يفصلها بوضوح عن المحتوى المحيط بها."
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Contained tabs switch between related sections within a screen using backgrounds and borders to distinguish each tab."
+            "value" : "Allows users to switch between related views or sections within a defined container or content area.\nIts contained appearance visually groups the tabs within a shared container, clearly separating them from the surrounding content."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Les onglets contenus permettent de naviguer entre les sections d'un écran, en distinguant chaque onglet par un fond et des bordures."
+            "value" : "Permet aux utilisateurs de basculer entre des vues ou des sections associées au sein d’un conteneur ou d’une zone de contenu définie.\nSon apparence intégrée regroupe visuellement les onglets dans un conteneur commun, les distinguant ainsi clairement du contenu environnant."
           }
         }
       }
@@ -7455,8 +7421,8 @@
       "localizations" : {
         "ar" : {
           "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Tabs contained"
+            "state" : "translated",
+            "value" : "Contained tabs"
           }
         },
         "en" : {
@@ -7467,16 +7433,23 @@
         },
         "fr" : {
           "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Tabs contained"
+            "state" : "translated",
+            "value" : "Contained tabs"
           }
         }
       },
       "shouldTranslate" : false
     },
-    "app_components_tabs_countBadge" : {
+    "app_components_tabs_countBadge_tech" : {
+      "comment" : "Component - Tabs",
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Count badge"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -7486,37 +7459,22 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Badge compteur"
+            "value" : "Count badge"
           }
         }
-      }
+      },
+      "shouldTranslate" : false
     },
-    "app_components_tabs_countBadgeOptions" : {
+    "app_components_tabs_description" : {
+      "comment" : "Component - Tabs",
       "extractionState" : "manual",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "الحجم ثابت: ‎.medium‎. الأعداد من 0 إلى 255؛ ما فوق 99 يظهر بالشكل ‎+99‎."
+            "value" : "تتيح علامات التبويب التنقل بين الأقسام ذات الصلة داخل الشاشة. اختر السطر أو الخيار المضمن."
           }
         },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Fixed size: .medium. Enter a count from 0 to 255. Values above 99 display as +99."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Taille fixe : .medium. Saisissez une valeur de 0 à 255. Au-delà de 99, le badge affiche +99."
-          }
-        }
-      }
-    },
-    "app_components_tabs_description" : {
-      "extractionState" : "manual",
-      "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -7526,31 +7484,21 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Les onglets permettent de naviguer entre les sections d'un écran. Choisissez la variante line ou contained."
+            "value" : "Les onglets permettent de passer d’une section associée à une autre au sein d’un écran. Optez pour la variante « line tabs » ou la variante « contained tabs »."
           }
         }
       }
     },
-    "app_components_tabs_details" : {
+    "app_components_tabs_distribution_tech" : {
+      "comment" : "Component - Tabs",
       "extractionState" : "manual",
       "localizations" : {
-        "en" : {
+        "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Details"
+            "value" : "Distribution"
           }
         },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Détails"
-          }
-        }
-      }
-    },
-    "app_components_tabs_distribution" : {
-      "extractionState" : "manual",
-      "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -7563,11 +7511,19 @@
             "value" : "Distribution"
           }
         }
-      }
+      },
+      "shouldTranslate" : false
     },
-    "app_components_tabs_divider" : {
+    "app_components_tabs_divider_tech" : {
+      "comment" : "Component - Tabs",
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Divider"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -7577,14 +7533,22 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Séparateur"
+            "value" : "Divider"
           }
         }
-      }
+      },
+      "shouldTranslate" : false
     },
-    "app_components_tabs_gridMargin" : {
+    "app_components_tabs_gridMargin_tech" : {
+      "comment" : "Component - Tabs",
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Grid margins (full width)"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -7594,31 +7558,22 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Marges de grille (pleine largeur)"
+            "value" : "Grid margins (full width)"
           }
         }
-      }
+      },
+      "shouldTranslate" : false
     },
-    "app_components_tabs_icons" : {
+    "app_components_tabs_indicator_tech" : {
+      "comment" : "Component - Tabs",
       "extractionState" : "manual",
       "localizations" : {
-        "en" : {
+        "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Icons"
+            "value" : "Trailing indicator"
           }
         },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Icônes"
-          }
-        }
-      }
-    },
-    "app_components_tabs_indicator" : {
-      "extractionState" : "manual",
-      "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -7628,14 +7583,22 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Indicateur en fin d'onglet"
+            "value" : "Trailing indicator"
           }
         }
-      }
+      },
+      "shouldTranslate" : false
     },
-    "app_components_tabs_justified" : {
+    "app_components_tabs_justified_tech" : {
+      "comment" : "Component - Tabs",
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Justified"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -7645,41 +7608,32 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Justifiée"
+            "value" : "Justified"
           }
         }
-      }
-    },
-    "app_components_tabs_leadingAsset" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Text and leading asset"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Texte et élément visuel avant"
-          }
-        }
-      }
+      },
+      "shouldTranslate" : false
     },
     "app_components_tabs_lineDescription" : {
+      "comment" : "Component - Tabs",
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "تتيح للمستخدمين التنقل بين طرق العرض أو الأقسام ذات الصلة داخل صفحة ما، أو في سياق منتج أو تطبيق (كما يمكن استخدامها ضمن صفحة واحدة أو داخل مساحة محتوى محددة).\nويساعد مظهرها المعتمد على الخط السفلي في دمج علامات التبويب (tabs) ضمن بنية الصفحة أو المحتوى، دون الحاجة إلى وضعها داخل إطار أو حاوية."
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Line tabs switch between related sections within a screen, with an underline indicating the selected tab."
+            "value" : "Allows users to navigate between related views or sections within a page, a product or application context (it can also be used within a page or within a defined content area).\nIts underline appearance integrates the tabs into the page or content structure, without enclosing them in a container."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Les onglets soulignés permettent de naviguer entre les sections d'un écran. Un trait indique l'onglet sélectionné."
+            "value" : "Permet aux utilisateurs de naviguer entre des vues ou des sections associées au sein d’une page, d’un produit ou du contexte d’une application (cet élément peut également être utilisé au sein d’une page ou d’une zone de contenu définie).\nSon apparence, caractérisée par un soulignement, intègre les onglets à la structure de la page ou du contenu, sans les enfermer dans un conteneur."
           }
         }
       }
@@ -7690,7 +7644,7 @@
       "localizations" : {
         "ar" : {
           "stringUnit" : {
-            "state" : "needs_review",
+            "state" : "translated",
             "value" : "Tabs line"
           }
         },
@@ -7702,16 +7656,23 @@
         },
         "fr" : {
           "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Tabs line"
+            "state" : "translated",
+            "value" : "Line tabs"
           }
         }
       },
       "shouldTranslate" : false
     },
-    "app_components_tabs_noIndicator" : {
+    "app_components_tabs_noIndicator_tech" : {
+      "comment" : "Component - Tabs",
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "None"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -7721,18 +7682,20 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Aucun"
+            "value" : "None"
           }
         }
-      }
+      },
+      "shouldTranslate" : false
     },
-    "app_components_tabs_notifications" : {
+    "app_components_tabs_notifications_tech" : {
+      "comment" : "Component - Tabs",
       "extractionState" : "manual",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "إشعارات"
+            "value" : "Notifications"
           }
         },
         "en" : {
@@ -7747,62 +7710,19 @@
             "value" : "Notifications"
           }
         }
-      }
-    },
-    "app_components_tabs_overview" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Overview"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Aperçu"
-          }
-        }
-      }
-    },
-    "app_components_tabs_remove" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Remove tab"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Retirer un onglet"
-          }
-        }
-      }
-    },
-    "app_components_tabs_scrollable" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Scrollable tabs"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Onglets défilants"
-          }
-        }
-      }
+      },
+      "shouldTranslate" : false
     },
     "app_components_tabs_selected" : {
+      "comment" : "Component - Tabs",
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "تم عرض علامة التبويب %@"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -7817,9 +7737,16 @@
         }
       }
     },
-    "app_components_tabs_showNext" : {
+    "app_components_tabs_showNext_tech" : {
+      "comment" : "Component - Tabs",
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Show Next button"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -7829,14 +7756,22 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Afficher le bouton Suivant"
+            "value" : "Show Next button"
           }
         }
-      }
+      },
+      "shouldTranslate" : false
     },
-    "app_components_tabs_showPrevious" : {
+    "app_components_tabs_showPrevious_tech" : {
+      "comment" : "Component - Tabs",
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Show Previous button"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -7846,14 +7781,22 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Afficher le bouton Précédent"
+            "value" : "Show Previous button"
           }
         }
-      }
+      },
+      "shouldTranslate" : false
     },
-    "app_components_tabs_standardBadge" : {
+    "app_components_tabs_standardBadge_tech" : {
+      "comment" : "Component - Tabs",
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Standard badge"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -7863,37 +7806,22 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Badge standard"
+            "value" : "Standard badge"
           }
         }
-      }
+      },
+      "shouldTranslate" : false
     },
-    "app_components_tabs_standardBadgeOptions" : {
+    "app_components_tabs_startAligned_tech" : {
+      "comment" : "Component - Tabs",
       "extractionState" : "manual",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "الحجم ثابت: ‎.extraSmall‎."
+            "value" : "Start aligned"
           }
         },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Fixed size: .extraSmall."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Taille fixe : .extraSmall."
-          }
-        }
-      }
-    },
-    "app_components_tabs_startAligned" : {
-      "extractionState" : "manual",
-      "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -7903,14 +7831,22 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Alignée au début"
+            "value" : "Start aligned"
           }
         }
-      }
+      },
+      "shouldTranslate" : false
     },
-    "app_components_tabs_sticky" : {
+    "app_components_tabs_sticky_tech" : {
+      "comment" : "Component - Tabs",
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sticky background"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -7920,14 +7856,22 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Fond de style sticky"
+            "value" : "Sticky background"
           }
         }
-      }
+      },
+      "shouldTranslate" : false
     },
-    "app_components_tabs_strongLabel" : {
+    "app_components_tabs_strongLabel_tech" : {
+      "comment" : "Component - Tabs",
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Strong labels"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -7937,14 +7881,22 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Libellés forts"
+            "value" : "Strong labels"
           }
         }
-      }
+      },
+      "shouldTranslate" : false
     },
-    "app_components_tabs_tag" : {
+    "app_components_tabs_tag_tech" : {
+      "comment" : "Component - Tabs",
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tag"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -7954,12 +7906,14 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Étiquette"
+            "value" : "Tag"
           }
         }
-      }
+      },
+      "shouldTranslate" : false
     },
     "app_components_tabs_tagLabel" : {
+      "comment" : "Component - Tabs",
       "extractionState" : "manual",
       "localizations" : {
         "ar" : {
@@ -7983,6 +7937,7 @@
       }
     },
     "app_components_tabs_tagLabelField" : {
+      "comment" : "Component - Tabs",
       "extractionState" : "manual",
       "localizations" : {
         "ar" : {
@@ -8000,12 +7955,13 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Libellé du tag"
+            "value" : "Tag label"
           }
         }
       }
     },
     "app_components_tabs_tech" : {
+      "comment" : "Component - Tabs",
       "extractionState" : "manual",
       "localizations" : {
         "ar" : {
@@ -8028,40 +7984,6 @@
         }
       },
       "shouldTranslate" : false
-    },
-    "app_components_tabs_topAsset" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Text and top asset"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Texte et élément visuel au-dessus"
-          }
-        }
-      }
-    },
-    "app_components_tabs_topIcon" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Icons above labels"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Icônes au-dessus des libellés"
-          }
-        }
-      }
     },
     "app_components_tag_categoricalTag_description_text" : {
       "comment" : "Component - Categorical tag",

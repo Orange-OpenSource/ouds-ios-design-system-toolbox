@@ -43,10 +43,12 @@ struct TabsElements: DesignToolboxElement {
 private struct TabsIllustration: View {
 
     var body: some View {
-        OUDSLineTabs(selection: .constant(0), hasDivider: true) {
-            OUDSTabItem(tag: 0, label: .raw("Label"))
-            OUDSTabItem(tag: 1, label: .raw("Label"))
-            OUDSTabItem(tag: 2, label: .raw("Label"))
+        VStack {
+            OUDSLineTabs(selection: .constant(0), hasDivider: true) {
+                OUDSTabItem(tag: 0, label: .raw("Label"))
+                OUDSTabItem(tag: 1, label: .raw("Label"))
+                OUDSTabItem(tag: 2, label: .raw("Label"))
+            }
         }
     }
 }
