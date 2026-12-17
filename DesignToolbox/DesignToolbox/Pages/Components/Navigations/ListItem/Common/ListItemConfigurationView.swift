@@ -40,18 +40,14 @@ struct ListItemConfiguration: View {
     @ObservedObject var configurationModel: ListItemConfigurationModel
     @State var configuration: Configuration = .global
 
-    @Environment(\.theme) private var theme
-
     // MARK: - Body
 
     var body: some View {
-        Picker("app_common_configuration_label", selection: $configuration) {
-            ForEach(Configuration.allCases, id: \.self) { configuration in
-                Text(configuration.description.localized()).tag(configuration)
-            }
-        }
-        .pickerStyle(.segmented)
-        .padding(.horizontal, theme.spaces.fixedSmall)
+        OUDSContainedTabs(
+            selection: $configuration,
+            tabs: Configuration.allCases.map { section in
+                OUDSTabItem(tag: section, label: .raw(section.description.localized()))
+            })
 
         switch configuration {
         case .global:
