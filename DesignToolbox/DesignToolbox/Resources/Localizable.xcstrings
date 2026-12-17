@@ -2536,6 +2536,223 @@
       },
       "shouldTranslate" : false
     },
+    "app_components_chatInput_bottomButtonsCount_tech" : {
+      "comment" : "Component - Chat Input",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bottom icon buttons (%@)"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bottom icon buttons (%@)"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bottom icon buttons (%@)"
+          }
+        }
+      },
+      "shouldTranslate" : false
+    },
+    "app_components_chatInput_description_text" : {
+      "comment" : "Component - Chat Input",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "تُعد خانة إدخال الدردشة عنصراً من عناصر واجهة المستخدم، يتيح للمستخدمين صياغة الرسائل وإرسالها ضمن واجهة تفاعلية قائمة على المحادثة."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Chat input is a UI element that enables users to compose and send messages within a conversational interface."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Un Chat input (ou zone de chat) est un élément d'interface qui permet aux utilisateurs de rédiger et d'envoyer des messages au sein d'une interface conversationnelle."
+          }
+        }
+      }
+    },
+    "app_components_chatInput_firstIconButton_a11y" : {
+      "comment" : "Component - Chat Input",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "زر الأيقونة الأول"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "First icon button"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "1er bouton avec une icône"
+          }
+        }
+      }
+    },
+    "app_components_chatInput_lastBottomIconAction_tech" : {
+      "comment" : "Component - ChatInput",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Last bottom icon action"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Last bottom icon action"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Last bottom icon action"
+          }
+        }
+      },
+      "shouldTranslate" : false
+    },
+    "app_components_chatInput_maxLines_tech" : {
+      "comment" : "Component - Chat Input",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Max lines (%@)"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Max lines (%@)"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Max lines (%@)"
+          }
+        }
+      },
+      "shouldTranslate" : false
+    },
+    "app_components_chatInput_secondIconButton_a11y" : {
+      "comment" : "Component - Chat Input",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "زر الأيقونة الثاني"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Second icon button"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "2ème bouton avec une icône"
+          }
+        }
+      }
+    },
+    "app_components_chatInput_tech" : {
+      "comment" : "Component - Chat Input",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Chat Input"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Chat Input"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Chat Input"
+          }
+        }
+      },
+      "shouldTranslate" : false
+    },
+    "app_components_chatInput_thirdIconButton_a11y" : {
+      "comment" : "Component - Chat Input",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "زر الأيقونة الثالث"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Third icon button"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "3ème bouton avec une icône"
+          }
+        }
+      }
+    },
+    "app_components_chatIpnut_description_text" : {
+      "comment" : "Component - Chat Input",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Description"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Description"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Description"
+          }
+        }
+      }
+    },
     "app_components_checkbox_checkbox_description_text" : {
       "comment" : "Component - Checkbox",
       "extractionState" : "manual",
@@ -3267,6 +3484,31 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Background"
+          }
+        }
+      },
+      "shouldTranslate" : false
+    },
+    "app_components_common_bottomSlot_tech" : {
+      "comment" : "Component - Common",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bottom slot"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bottom slot"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bottom slot"
           }
         }
       },
@@ -5145,31 +5387,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Bold label"
-          }
-        }
-      },
-      "shouldTranslate" : false
-    },
-    "app_components_listItem_bottomSlot_tech" : {
-      "comment" : "Component - List item",
-      "extractionState" : "manual",
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Bottom slot"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Bottom slot"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Bottom slot"
           }
         }
       },

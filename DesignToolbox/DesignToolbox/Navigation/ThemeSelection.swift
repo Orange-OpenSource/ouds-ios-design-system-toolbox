@@ -58,10 +58,10 @@ extension OUDSTheme: @retroactive Identifiable, @retroactive Hashable {
 
         var constructedId = String(describing: Self.self)
         if self is OrangeTheme {
-            constructedId = OrangeTheme.name
+            constructedId = name
         }
         if self is OrangeCompactTheme {
-            constructedId = OrangeCompactTheme.name
+            constructedId = name
         }
         if tuning == Tuning.OrangeFrance {
             constructedId += constructedId + " (Orange France)"

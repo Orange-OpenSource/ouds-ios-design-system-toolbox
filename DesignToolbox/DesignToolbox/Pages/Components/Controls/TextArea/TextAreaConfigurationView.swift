@@ -63,7 +63,7 @@ enum TextAreaStatus: DesignToolboxEnumLocalizedRepresentable {
 // MARK: - TextArea Configuration Model
 
 /// The model shared between `TextAreaConfigurationView` and `TextAreaDemo`.
-final class TextAreaConfigurationModel: ComponentConfiguration {
+class TextAreaConfigurationModel: ComponentConfiguration {
 
     // MARK: Stored properties
 
@@ -184,6 +184,19 @@ final class TextAreaConfigurationModel: ComponentConfiguration {
         }
     }
 
+    @MainActor
+    func helperLink(openUrlAction: OpenURLAction) -> OUDSTextArea.Helperlink? {
+        guard !helperLinkText.isEmpty,
+              let url = URL(string: "https://unified-design-system.orange.com/")
+        else {
+            return nil
+        }
+
+        return .init(text: helperLinkText) {
+            openUrlAction.callAsFunction(url)
+        }
+    }
+
     // MARK: Computed status
 
     /// Returns the `OUDSTextArea.Status` value to pass to the component
@@ -225,23 +238,23 @@ final class TextAreaConfigurationModel: ComponentConfiguration {
 
     // swiftlint:enable line_length
 
-    private var skeletonPattern: String {
+    var skeletonPattern: String {
         showSkeleton ? ".showSkeleton(isVisible: true)" : ""
     }
 
-    private var labelPattern: String {
+    var labelPattern: String {
         "label: \"\(label)\""
     }
 
-    private var textPattern: String {
+    var textPattern: String {
         ", text: $text"
     }
 
-    private var placeholderPattern: String {
+    var placeholderPattern: String {
         placeholderText.isEmpty ? "" : ", placeholder: \"\(placeholderText)\""
     }
 
-    private var helperTextPattern: String {
+    var helperTextPattern: String {
         switch helperMode {
         case .none:
             ""
@@ -254,23 +267,23 @@ final class TextAreaConfigurationModel: ComponentConfiguration {
         }
     }
 
-    private var helperLinkPattern: String {
+    var helperLinkPattern: String {
         helperLinkText.isEmpty ? "" : ", helperLink: .init(text: \"\(helperLinkText)\") {}"
     }
 
-    private var outlinedPattern: String {
+    var outlinedPattern: String {
         isOutlined ? ", isOutlined: true" : ""
     }
 
-    private var constrainedMaxWidthPattern: String {
+    var constrainedMaxWidthPattern: String {
         constrainedMaxWidth ? ", constrainedMaxWidth: true" : ""
     }
 
-    private var constrainedMaxHeightPattern: String {
+    var constrainedMaxHeightPattern: String {
         constrainedMaxHeight ? ", constrainedMaxHeight: true" : ""
     }
 
-    private var statusPattern: String {
+    var statusPattern: String {
         switch status {
         case .enabled:
             ""
