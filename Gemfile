@@ -37,7 +37,7 @@ gem 'fastlane', '2.243.0'
 gem 'fastlane-plugin-changelog', '0.16.0'
 gem 'fastlane-plugin-mattermost', '1.3.2'
 gem 'json', '2.21.2'
-gem 'net-http', '0.11.0'
+gem 'net-http', '0.11.1'
 gem 'xcode-install', '2.8.1'
 
 # Magic
