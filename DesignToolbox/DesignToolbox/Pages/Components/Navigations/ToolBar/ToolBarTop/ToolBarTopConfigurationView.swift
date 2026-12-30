@@ -97,22 +97,12 @@ final class ToolBarTopConfigurationModel: ToolBarConfigurationModel {
         if largeTitle { arguments.append("hasLargeTitle: true") }
         if !subTitle.isEmpty { arguments.append("subtitle: \"\(subTitle)\"") }
         if principalType == .none, !accessibilityLabel.isEmpty { arguments.append("accessibilityLabel: \"\(accessibilityLabel)\"") }
-        if !leadingItemsPattern.isEmpty {
-            arguments.append(
-                """
-                leadingItems: {
-                  \(leadingItemsPattern)
-                }
-                """)
+        if let leading = itemsArgumentPattern(leadingItemsPattern, named: "leadingItems") {
+            arguments.append(leading)
         }
         if principalType != .none { arguments.append("principalItem: \(principalItemPattern)") }
-        if !trailingItemPattern.isEmpty {
-            arguments.append(
-                """
-                trailingItems: {
-                   \(trailingItemPattern)
-                }
-                """)
+        if let trailing = itemsArgumentPattern(trailingItemPattern, named: "trailingItems") {
+            arguments.append(trailing)
         }
 
         code = """

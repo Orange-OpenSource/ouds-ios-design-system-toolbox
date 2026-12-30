@@ -292,7 +292,7 @@ open class ToolBarConfigurationModel: ComponentConfiguration {
 
     private func labelActionPattern(isEnabled: Bool, isEmphasized: Bool) -> String {
         let emphasizedPattern = isEmphasized ? ", emphasized: true" : ""
-        return "OUDSToolBarItem(action: .label(\"Label\"\(emphasizedPattern)\(actionPattern(isEnabled: isEnabled))))"
+        return toolBarItemPattern(action: ".label(\"Label\"\(emphasizedPattern)\(actionPattern(isEnabled: isEnabled)))")
     }
 
     private var badgeTypePattern: String {
@@ -307,11 +307,42 @@ open class ToolBarConfigurationModel: ComponentConfiguration {
     }
 
     private func iconActionPattern(isEnabled: Bool, showBadgeParameter: Bool) -> String {
-        if showBadgeParameter {
-            "OUDSToolBarItem(action: .icon(asset: Image(\"ic_heart\"), accessibilityLabel: \"dumb_label_key\"\(badgeTypePattern)\(actionPattern(isEnabled: isEnabled))))"
-        } else {
-            "OUDSToolBarItem(action: .icon(asset: Image(\"ic_heart\"), accessibilityLabel: \"dumb_label_key\"\(actionPattern(isEnabled: isEnabled))))"
+        let badgePattern = showBadgeParameter ? badgeTypePattern : ""
+        return toolBarItemPattern(action: ".icon(asset: Image(\"ic_heart\"), accessibilityLabel: \"dumb_label_key\"\(badgePattern)\(actionPattern(isEnabled: isEnabled)))")
+    }
+
+    private func toolBarItemPattern(action: String) -> String {
+        let defaultItem = "OUDSToolBarItem(action: \(action))"
+        let style: String
+
+        switch ios26ButtonStyle {
+        case .default:
+            return defaultItem
+        case .prominent:
+            style = ".prominent"
+        case .tinted:
+            style = ".tinted"
         }
+
+        // The styled initializer is available on iOS 26+ only.
+        return """
+        if #available(iOS 26, *) {
+            OUDSToolBarItem(action: \(action), style: \(style))
+        } else {
+            \(defaultItem)
+        }
+        """
+    }
+
+    func itemsArgumentPattern(_ items: String, named name: String) -> String? {
+        guard !items.isEmpty else { return nil }
+
+        let indentedItems = items.split(separator: "\n").map { "    \($0)" }.joined(separator: "\n")
+        return """
+        \(name): {
+        \(indentedItems)
+        }
+        """
     }
 
     private func actionPattern(type: LeadingTrailingType, isEnabled: Bool, isEmphasized: Bool = false, showBadgeParameter: Bool = false) -> String {

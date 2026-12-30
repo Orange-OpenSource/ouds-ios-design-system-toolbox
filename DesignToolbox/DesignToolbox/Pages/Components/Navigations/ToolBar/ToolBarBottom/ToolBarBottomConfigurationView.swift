@@ -55,21 +55,11 @@ final class ToolBarBottomConfigurationModel: ToolBarConfigurationModel {
 
     private var items: String {
         if groupedItems {
-            return "groupedItems: \(leadingItemsPattern)"
+            return itemsArgumentPattern(leadingItemsPattern, named: "groupedItems") ?? "groupedItems: { [] }"
         } else {
-            let leading = leadingItemsPattern.isEmpty ? "" :
-                """
-                leadingItems: {
-                  \(leadingItemsPattern)
-                }
-                """
-            let trailing = trailingItemPattern.isEmpty ? "" :
-                """
-                , trailingItems: {
-                   \(trailingItemPattern)
-                }
-                """
-            return "\(leading)\(trailing)"
+            let leading = itemsArgumentPattern(leadingItemsPattern, named: "leadingItems")
+            let trailing = itemsArgumentPattern(trailingItemPattern, named: "trailingItems")
+            return [leading, trailing].compactMap { $0 }.joined(separator: ", ")
         }
     }
 

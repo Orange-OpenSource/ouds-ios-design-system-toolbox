@@ -302,6 +302,7 @@
 		51E015A42E2AA82C00A86512 /* OrangeCompactTheme+TokensSizeSnapshotsTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 51E015972E2AA82C00A86512 /* OrangeCompactTheme+TokensSizeSnapshotsTests.swift */; };
 		51E5999D2E26AC2A002BCB27 /* UserDefaultsWrapper.swift in Sources */ = {isa = PBXBuildFile; fileRef = 51E5999C2E26AC24002BCB27 /* UserDefaultsWrapper.swift */; };
 		51E599B72E27EE3B002BCB27 /* StringTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 51E599B32E27EDD0002BCB27 /* StringTests.swift */; };
+		A63E4B162C6CE81F00AC27E1 /* ToolBarConfigurationTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = A63E4B152C6CE81F00AC27E1 /* ToolBarConfigurationTests.swift */; };
 		51EB73952DBFDDF600F37FEC /* CheckboxPickerUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 51EB737F2DBFD4BB00F37FEC /* CheckboxPickerUITests.swift */; };
 		51EB73962DBFDDF600F37FEC /* AppTestCase.swift in Sources */ = {isa = PBXBuildFile; fileRef = 51EB737B2DBFD26000F37FEC /* AppTestCase.swift */; };
 		51F676D32E0C413700C15CB6 /* RadioPickerUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 51F676D22E0C413700C15CB6 /* RadioPickerUITests.swift */; };
@@ -2110,6 +2111,7 @@
 		51E5999C2E26AC24002BCB27 /* UserDefaultsWrapper.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UserDefaultsWrapper.swift; sourceTree = "<group>"; };
 		51E599A72E27ED5F002BCB27 /* DesignToolboxUnitTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = DesignToolboxUnitTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		51E599B32E27EDD0002BCB27 /* StringTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StringTests.swift; sourceTree = "<group>"; };
+		A63E4B152C6CE81F00AC27E1 /* ToolBarConfigurationTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ToolBarConfigurationTests.swift; sourceTree = "<group>"; };
 		51EB737B2DBFD26000F37FEC /* AppTestCase.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppTestCase.swift; sourceTree = "<group>"; };
 		51EB737F2DBFD4BB00F37FEC /* CheckboxPickerUITests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CheckboxPickerUITests.swift; sourceTree = "<group>"; };
 		51EB73842DBFDC5500F37FEC /* DesignToolboxUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = DesignToolboxUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
@@ -3382,6 +3384,7 @@
 			isa = PBXGroup;
 			children = (
 				51E599B42E27EDD0002BCB27 /* Utils */,
+				A63E4B152C6CE81F00AC27E1 /* ToolBarConfigurationTests.swift */,
 			);
 			path = DesignToolboxUnitTests;
 			sourceTree = "<group>";
@@ -6078,6 +6081,7 @@
 				953EDD2D302FC96F0008FEA7 /* String+extension.swift in Sources */,
 				953EDD2C302FC9480008FEA7 /* Image+extensions.swift in Sources */,
 				51E599B72E27EE3B002BCB27 /* StringTests.swift in Sources */,
+				A63E4B162C6CE81F00AC27E1 /* ToolBarConfigurationTests.swift in Sources */,
 				955A40DB2EC788CE001D7F84 /* Image+extensions Tests.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
