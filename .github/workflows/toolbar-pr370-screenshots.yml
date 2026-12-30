@@ -1,0 +1,82 @@
+name: Capture toolbar code previews (PR 370)
+
+on:
+  push:
+    branches:
+      - '1941-pr-previews/simulator'
+
+permissions:
+  contents: read
+
+jobs:
+  capture:
+    runs-on: xcode-27
+    timeout-minutes: 30
+    steps:
+      - name: Checkout the capture branch
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Set up Xcode
+        run: sudo xcode-select -s /Applications/Xcode_27.1.0.app/Contents/Developer
+      - name: Prepare temporary capture launch route
+        run: python3 pr-previews/1941/prepare-simulator.py
+      - name: Select and boot an available iOS simulator
+        shell: bash
+        run: |
+          set -euo pipefail
+          xcrun simctl list devices available --json > "$RUNNER_TEMP/devices.json"
+          python3 - "$RUNNER_TEMP/devices.json" <<'PY' >> "$GITHUB_ENV"
+          import json, sys
+          data = json.load(open(sys.argv[1]))["devices"]
+          options = []
+          for runtime, devices in data.items():
+              if ".iOS-" not in runtime:
+                  continue
+              version = tuple(map(int, runtime.rsplit(".iOS-", 1)[1].split("-")))
+              if version < (26,):
+                  continue
+              for d in devices:
+                  if d.get("isAvailable") and ("iPad" in d["name"] or "iPhone" in d["name"]):
+                      options.append(("iPad" in d["name"], "13-inch" in d["name"], version, d["name"], d["udid"]))
+          if not options:
+              raise SystemExit("No iOS 26+ simulator found")
+          _, _, _, name, udid = max(options)
+          print("SIMULATOR_UUID=" + udid)
+          print("SIMULATOR_NAME=" + name)
+          PY
+      - name: Build actual Toolbox app
+        shell: bash
+        run: |
+          set -euo pipefail
+          if ! xcrun simctl list devices booted | grep -q "$SIMULATOR_UUID"; then
+            xcrun simctl boot "$SIMULATOR_UUID"
+          fi
+          xcrun simctl bootstatus "$SIMULATOR_UUID" -b
+          xcrun simctl status_bar "$SIMULATOR_UUID" override --time "9:41" --dataNetwork wifi --wifiMode active --wifiBars 3 --batteryState unplugged --batteryLevel 100
+          xcodebuild -workspace DesignToolbox/DesignToolbox.xcworkspace -scheme DesignToolbox -configuration Debug -destination "id=$SIMULATOR_UUID" -derivedDataPath "$RUNNER_TEMP/toolbar-build" CODE_SIGNING_ALLOWED=NO build
+      - name: Capture the six actual simulator screens
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/toolbar-captures"
+          app=$(find "$RUNNER_TEMP/toolbar-build/Build/Products/Debug-iphonesimulator" -maxdepth 1 -name '*.app' -print -quit)
+          test -d "$app"
+          bundle_id=$(/usr/libexec/PlistBuddy -c 'Print CFBundleIdentifier' "$app/Info.plist")
+          xcrun simctl install "$SIMULATOR_UUID" "$app"
+          for toolbar in top bottom; do
+            for style in default prominent tinted; do
+              xcrun simctl terminate "$SIMULATOR_UUID" "$bundle_id" || true
+              SIMCTL_CHILD_TOOLBAR_CAPTURE="$toolbar-$style" xcrun simctl launch "$SIMULATOR_UUID" "$bundle_id" -AppleLanguages '(en)' -AppleLocale 'en_US'
+              sleep 4
+              xcrun simctl io "$SIMULATOR_UUID" screenshot "$RUNNER_TEMP/toolbar-captures/toolbar-$toolbar-$style.png"
+            done
+          done
+          ls -lh "$RUNNER_TEMP/toolbar-captures"
+      - name: Upload screenshots
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: toolbar-simulator-screenshots-pr370
+          path: ${{ runner.temp }}/toolbar-captures/*.png
+          if-no-files-found: error
+          retention-days: 7
