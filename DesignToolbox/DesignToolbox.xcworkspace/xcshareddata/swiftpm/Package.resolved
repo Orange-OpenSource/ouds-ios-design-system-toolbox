@@ -15,8 +15,8 @@
       "kind" : "remoteSourceControl",
       "location" : "https://github.com/Orange-OpenSource/ouds-ios",
       "state" : {
-        "branch" : "develop",
-        "revision" : "4f1177d14f1890007991f070f278d07828a8ff31"
+        "branch" : "410-in-library-add-tabs-segmented-controls-component",
+        "revision" : "6d65818fcbd5419548854680f0cd75a44a6ccefa"
       }
     },
     {

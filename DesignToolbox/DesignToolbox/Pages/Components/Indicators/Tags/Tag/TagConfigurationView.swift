@@ -151,10 +151,11 @@ final class TagConfigurationModel: ComponentConfiguration {
     // MARK: Component Configuration
 
     var listItemTagCode: String {
+        let label = String(reflecting: label)
         if isLoading {
-            return "OUDSTag(loadingLabel: \"\(label)\"\(progressPattern)\(shapePattern)\(sizePattern))"
+            return "OUDSTag(loadingLabel: \(label)\(progressPattern)\(shapePattern)\(sizePattern))"
         }
-        return "OUDSTag(label: \"\(label)\"\(statusPattern)\(appearancePattern)\(shapePattern)\(sizePattern))"
+        return "OUDSTag(label: \(label)\(statusPattern)\(appearancePattern)\(shapePattern)\(sizePattern))"
     }
 
     override func updateCode() {
